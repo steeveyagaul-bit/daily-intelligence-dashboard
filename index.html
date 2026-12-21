@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日信息差看板 · Personal Intelligence Dashboard · 2026-12-21</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root, [data-theme="dark"] {
+      --background: #0d1117;
+      --card: #161b22;
+      --card-border: #21262d;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --placeholder: #6e7681;
+      --primary: #58a6ff;
+      --primary-foreground: #0d1117;
+      --secondary: #21262d;
+      --secondary-foreground: #c9d1d9;
+      --link: #58a6ff;
+      --success: #3fb950;
+      --warning: #d29922;
+      --error: #f85149;
+      --chart-1: #58a6ff;
+      --chart-2: #a371f7;
+      --chart-3: #3fb950;
+      --chart-4: #d29922;
+    }
+    [data-theme="light"] {
+      --background: #f6f8fa;
+      --card: #ffffff;
+      --card-border: #e5e7eb;
+      --border: #d0d7de;
+      --foreground: #1f2328;
+      --muted-foreground: #656d76;
+      --placeholder: #8c959f;
+      --primary: #0969da;
+      --primary-foreground: #ffffff;
+      --secondary: #f0f2f5;
+      --secondary-foreground: #24292f;
+      --link: #0969da;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --error: #cf222e;
+      --chart-1: #0969da;
+      --chart-2: #8250df;
+      --chart-3: #1a7f37;
+      --chart-4: #9a6700;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .fb-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .badge-t1 { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); background-color: color-mix(in srgb, var(--success) 10%, transparent); }
+    .badge-t2 { color: var(--link); border-color: color-mix(in srgb, var(--link) 45%, transparent); background-color: color-mix(in srgb, var(--link) 10%, transparent); }
+    .badge-t3 { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); background-color: color-mix(in srgb, var(--warning) 10%, transparent); }
+    .score-high { color: var(--error); border-color: color-mix(in srgb, var(--error) 45%, transparent); background-color: color-mix(in srgb, var(--error) 10%, transparent); }
+    .score-mid { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); background-color: color-mix(in srgb, var(--warning) 10%, transparent); }
+    .score-low { color: var(--muted-foreground); border-color: var(--border); background-color: var(--secondary); }
+    .panel-soft { background-color: color-mix(in srgb, var(--background) 65%, var(--card)); }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            DAILY INTELLIGENCE
+          </span>
+          <span>·</span>
+          <span>每日 09:00 自动更新 (Asia/Tokyo)</span>
+          <span>·</span>
+          <span>2026-12-21（周一）</span>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">每日信息差看板</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          信息差优先 · 影响与判断前置 · 来源核验精简后置 · 真实配图与数据图表直读
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="themeBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition">
+          ☀ 浅色模式
+        </button>
+        <button id="exportBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition">
+          导出反馈 JSON (<span id="fbCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Navigation -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-[var(--border)]" id="mainTabs">
+      <button data-tab="overview" class="tab-btn tab-active whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-[var(--border)] bg-[var(--card)] transition">每日总览</button>
+      <button data-tab="A" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">A. 科研与工程</button>
+      <button data-tab="B" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">B. AI 与数字工具</button>
+      <button data-tab="C" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">C. 宏观与金融</button>
+      <button data-tab="D" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">D. 政策产业与全球</button>
+      <button data-tab="radar" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">机会雷达</button>
+      <button data-tab="timeline" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">趋势追踪</button>
+      <button data-tab="research" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">深度研究</button>
+      <button data-tab="weekly" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">每周复盘</button>
+    </nav>
+
+    <!-- Main Dynamic View -->
+    <main id="viewContainer" class="space-y-5"></main>
+
+    <!-- Bottom Compact Filter & Stats Strip -->
+    <section class="pt-4 border-t border-[var(--border)] space-y-3">
+      <div id="filterBar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜索标题、信息差、分析、来源..."
+            class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
+          />
+          <select id="credFilter" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
+            <option value="all">全部可信度</option>
+            <option value="T1">T1 一手</option>
+            <option value="T2">T2 二手</option>
+            <option value="T3">T3 待核实</option>
+          </select>
+          <select id="fbFilter" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
+            <option value="all">全部反馈</option>
+            <option value="valuable">有价值</option>
+            <option value="track">继续跟踪</option>
+            <option value="research">深入研究</option>
+            <option value="low">无价值</option>
+          </select>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] font-mono">
+          S = 0.30R + 0.25N + 0.25I + 0.20U
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="kpiStrip"></div>
+
+      <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-[var(--muted-foreground)] pt-1">
+        <span>GitHub Pages 独立部署 · 历史库：intelligence_history.json · 反馈保存于本地浏览器</span>
+        <span>来源可信度（T1/T2/T3）独立标注 · 2026-12-21</span>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const CHANNEL_NAMES = {
+      A: 'A. 科研与工程技术',
+      B: 'B. AI 与数字工具',
+      C: 'C. 宏观经济与金融',
+      D: 'D. 政策、产业与全球'
+    };
+
+    const CRED_META = {
+      T1: { label: 'T1 一手', cls: 'badge-t1' },
+      T2: { label: 'T2 二手', cls: 'badge-t2' },
+      T3: { label: 'T3 待核实', cls: 'badge-t3' }
+    };
+
+    /* Fallback inline SVG illustrations (used when a news site blocks hotlinking) */
+    function channelIconSvg(ch) {
+      const icons = {
+        A: `<svg viewBox="0 0 120 76" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="76" fill="color-mix(in srgb, var(--chart-1) 14%, var(--background))"/>
+              <circle cx="92" cy="22" r="24" fill="color-mix(in srgb, var(--chart-1) 20%, transparent)"/>
+              <path d="M18 58 L38 36 L58 46 L82 22 L102 30" fill="none" stroke="var(--chart-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="38" cy="36" r="3.5" fill="var(--chart-1)"/>
+              <circle cx="58" cy="46" r="3.5" fill="var(--chart-2)"/>
+              <circle cx="82" cy="22" r="4" fill="var(--chart-1)"/>
+              <text x="12" y="20" font-size="11" font-weight="700" fill="var(--foreground)">SCI &amp; ENG</text>
+              <text x="12" y="68" font-size="10" fill="var(--muted-foreground)">科研与工程</text>
+            </svg>`,
+        B: `<svg viewBox="0 0 120 76" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="76" fill="color-mix(in srgb, var(--chart-2) 14%, var(--background))"/>
+              <rect x="74" y="16" width="32" height="32" rx="8" fill="none" stroke="var(--chart-2)" stroke-width="2"/>
+              <circle cx="90" cy="32" r="6" fill="var(--chart-2)"/>
+              <path d="M62 24 H74 M62 32 H74 M62 40 H74 M90 48 V58" stroke="var(--chart-2)" stroke-width="2" stroke-linecap="round"/>
+              <text x="12" y="20" font-size="11" font-weight="700" fill="var(--foreground)">AI &amp; TOOLS</text>
+              <text x="12" y="68" font-size="10" fill="var(--muted-foreground)">模型与开源</text>
+            </svg>`,
+        C: `<svg viewBox="0 0 120 76" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="76" fill="color-mix(in srgb, var(--chart-3) 14%, var(--background))"/>
+              <rect x="20" y="42" width="12" height="16" rx="2" fill="color-mix(in srgb, var(--chart-3) 45%, transparent)"/>
+              <rect x="38" y="34" width="12" height="24" rx="2" fill="color-mix(in srgb, var(--chart-3) 65%, transparent)"/>
+              <rect x="56" y="26" width="12" height="32" rx="2" fill="var(--chart-3)"/>
+              <rect x="74" y="38" width="12" height="20" rx="2" fill="color-mix(in srgb, var(--chart-3) 55%, transparent)"/>
+              <rect x="92" y="20" width="12" height="38" rx="2" fill="var(--success)"/>
+              <text x="12" y="20" font-size="11" font-weight="700" fill="var(--foreground)">MACRO</text>
+              <text x="12" y="69" font-size="10" fill="var(--muted-foreground)">利率与市场</text>
+            </svg>`,
+        D: `<svg viewBox="0 0 120 76" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="76" fill="color-mix(in srgb, var(--chart-4) 14%, var(--background))"/>
+              <circle cx="88" cy="36" r="21" fill="none" stroke="var(--chart-4)" stroke-width="1.8"/>
+              <ellipse cx="88" cy="36" rx="10" ry="21" fill="none" stroke="var(--chart-4)" stroke-width="1.2"/>
+              <path d="M67 36 H109 M71 26 H105 M71 46 H105" stroke="var(--chart-4)" stroke-width="1.2"/>
+              <circle cx="88" cy="29" r="3" fill="var(--error)"/>
+              <text x="12" y="20" font-size="11" font-weight="700" fill="var(--foreground)">GLOBAL</text>
+              <text x="12" y="68" font-size="10" fill="var(--muted-foreground)">政策与地缘</text>
+            </svg>`
+      };
+      return icons[ch] || icons.D;
+    }
+
+    function renderThumb(imageUrl, ch, alt, boxClass) {
+      if (!imageUrl) {
+        return `<div class="${boxClass} overflow-hidden rounded-lg border border-[var(--border)]">${channelIconSvg(ch)}</div>`;
+      }
+      const fallbackId = 'fb-' + Math.random().toString(36).slice(2, 9);
+      return `
+        <div class="${boxClass} relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--secondary)]">
+          <img
+            src="${esc(imageUrl)}"
+            alt="${esc(alt)}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('${fallbackId}').style.display='block';"
+          />
+          <div id="${fallbackId}" style="display:none" class="w-full h-full">${channelIconSvg(ch)}</div>
+        </div>
+      `;
+    }
+
+    const CHANNEL_COVERS = {
+      A: 'https://www.ukri.org/wp-content/uploads/2026/12/GettyImages-2232868596-750x500.jpg',
+      B: 'https://research.meta.ai/articles/muse-glimmer-1-5/hero/blog-header-light-v2.webp',
+      C: 'https://www.ecb.europa.eu/press/shared/img/socialmedia/social-default.jpg?0ef1632c35edede913681bb76af694a4',
+      D: 'https://www.brookings.edu/wp-content/uploads/2026/12/GettyImages-2308737807-e1797632143941.jpg?quality=50&w=1500'
+    };
+
+    function miniDataVisual(id) {
+      if (id === 'sig-inner-mongolia-dc') {
+        return `
+          <div class="p-3 rounded-lg panel-soft border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold">图表：内蒙古 AI 数据中心「承诺 vs 已交付」(GW)</span>
+              <span class="text-[var(--muted-foreground)]">落差约 8.5×</span>
+            </div>
+            <svg viewBox="0 0 420 74" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <text x="0" y="18" font-size="12" fill="var(--muted-foreground)">内蒙古总量</text>
+              <rect x="86" y="7" width="272" height="14" rx="4" fill="color-mix(in srgb, var(--primary) 22%, transparent)"/>
+              <rect x="86" y="7" width="32" height="14" rx="4" fill="var(--primary)"/>
+              <text x="364" y="18" font-size="12" font-weight="600" fill="var(--foreground)">4 / 34 GW</text>
+              <text x="0" y="44" font-size="12" fill="var(--muted-foreground)">乌兰察布</text>
+              <rect x="86" y="33" width="200" height="14" rx="4" fill="color-mix(in srgb, var(--chart-2) 22%, transparent)"/>
+              <rect x="86" y="33" width="16" height="14" rx="4" fill="var(--chart-2)"/>
+              <text x="292" y="44" font-size="12" font-weight="600" fill="var(--foreground)">2 / 25 GW（投运 1.3）</text>
+              <rect x="86" y="57" width="10" height="10" rx="2" fill="var(--primary)"/>
+              <text x="100" y="66" font-size="12" fill="var(--muted-foreground)">已交付 / 建成</text>
+              <rect x="196" y="57" width="10" height="10" rx="2" fill="color-mix(in srgb, var(--primary) 25%, transparent)"/>
+              <text x="210" y="66" font-size="12" fill="var(--muted-foreground)">规划承诺容量</text>
+            </svg>
+          </div>`;
+      }
+      if (id === 'sig-carbon-budget-2026') {
+        return `
+          <div class="p-3 rounded-lg panel-soft border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold">图表：2026 主要经济体碳排放预计同比变化</span>
+              <span class="text-[var(--muted-foreground)]">1.5°C 剩余预算 1,500 亿吨</span>
+            </div>
+            <svg viewBox="0 0 420 96" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <line x1="180" y1="6" x2="180" y2="88" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="0" y="20" font-size="12" fill="var(--foreground)">印度</text>
+              <rect x="180" y="10" width="132" height="12" rx="3" fill="var(--error)"/>
+              <text x="318" y="20" font-size="12" fill="var(--error)" font-weight="600">+4.4%</text>
+              <text x="0" y="38" font-size="12" fill="var(--foreground)">中国</text>
+              <rect x="153" y="28" width="27" height="12" rx="3" fill="var(--success)"/>
+              <text x="112" y="38" font-size="12" fill="var(--success)" font-weight="600">-0.9%</text>
+              <text x="0" y="56" font-size="12" fill="var(--foreground)">日本</text>
+              <rect x="150" y="46" width="30" height="12" rx="3" fill="var(--success)"/>
+              <text x="109" y="56" font-size="12" fill="var(--success)" font-weight="600">-1.0%</text>
+              <text x="0" y="74" font-size="12" fill="var(--foreground)">美国</text>
+              <rect x="141" y="64" width="39" height="12" rx="3" fill="var(--success)"/>
+              <text x="100" y="74" font-size="12" fill="var(--success)" font-weight="600">-1.3%</text>
+              <text x="0" y="92" font-size="12" fill="var(--foreground)">欧盟</text>
+              <rect x="135" y="82" width="45" height="12" rx="3" fill="var(--success)"/>
+              <text x="94" y="92" font-size="12" fill="var(--success)" font-weight="600">-1.5%</text>
+            </svg>
+          </div>`;
+      }
+      if (id === 'sig-central-banks-hawkish') {
+        return `
+          <div class="p-3 rounded-lg panel-soft border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold">图表：主要央行政策利率对比（2026 年 12 月）</span>
+              <span class="text-[var(--muted-foreground)]">偏鹰收官</span>
+            </div>
+            <svg viewBox="0 0 420 84" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <text x="0" y="18" font-size="12" fill="var(--foreground)">Fed 美联储</text>
+              <rect x="104" y="7" width="230" height="13" rx="3" fill="var(--chart-1)"/>
+              <text x="340" y="18" font-size="12" font-weight="600" fill="var(--foreground)">4.00–4.25%</text>
+              <text x="0" y="38" font-size="12" fill="var(--foreground)">BoE 英央行</text>
+              <rect x="104" y="27" width="220" height="13" rx="3" fill="var(--chart-2)"/>
+              <text x="330" y="38" font-size="12" font-weight="600" fill="var(--foreground)">4.00%</text>
+              <text x="0" y="58" font-size="12" fill="var(--foreground)">ECB 欧央行</text>
+              <rect x="104" y="47" width="151" height="13" rx="3" fill="var(--chart-3)"/>
+              <text x="261" y="58" font-size="12" font-weight="600" fill="var(--foreground)">2.75% (12/23生效)</text>
+              <text x="0" y="78" font-size="12" fill="var(--foreground)">BoJ 日央行</text>
+              <rect x="104" y="67" width="82" height="13" rx="3" fill="var(--warning)"/>
+              <text x="192" y="78" font-size="12" font-weight="600" fill="var(--foreground)">1.50% (1995新高)</text>
+            </svg>
+          </div>`;
+      }
+      if (id === 'sig-meta-muse-15') {
+        return `
+          <div class="p-3 rounded-lg panel-soft border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">模型规模</div><div class="font-bold text-sm">29.6B Dense</div></div>
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">运行内存门槛</div><div class="font-bold text-sm text-[var(--success)]">32 GB 本地</div></div>
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">上下文窗口</div><div class="font-bold text-sm">1M Tokens</div></div>
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">开源协议</div><div class="font-bold text-sm text-[var(--link)]">Apache 2.0</div></div>
+          </div>`;
+      }
+      if (id === 'sig-jp-security-2026') {
+        return `
+          <div class="p-3 rounded-lg panel-soft border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">五年防卫开支（2027 起）</div><div class="font-bold text-sm">¥66.3 万亿</div></div>
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">较 2022 方案增幅</div><div class="font-bold text-sm text-[var(--warning)]">+54%</div></div>
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">修订节奏</div><div class="font-bold text-sm">提前 1 年</div></div>
+            <div class="space-y-0.5"><div class="text-[var(--muted-foreground)]">技术焦点</div><div class="font-bold text-sm text-[var(--link)]">AI · 无人系统</div></div>
+          </div>`;
+      }
+      if (id === 'sig-who-mers-china') {
+        return `
+          <div class="p-3 rounded-lg panel-soft border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold">图表：乌鲁木齐 MERS 接触者 14 天医学观察进度（截至 12/16）</span>
+              <span class="text-[var(--success)] font-medium">281 / 367 完成（无异常）</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full bg-[var(--success)]" style="width: 76.6%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>已完成观察：281 人（76.6%）</span>
+              <span>待继续观察：86 人（含密接追踪）</span>
+            </div>
+          </div>`;
+      }
+      return '';
+    }
+
+    const SIGNALS = [
+      {
+        id: 'sig-meta-muse-15',
+        channel: 'B',
+        image: 'https://research.meta.ai/articles/muse-glimmer-1-5/hero/blog-header-light-v2.webp',
+        title: 'Meta 开源 Muse Glimmer 1.5：32GB 内存可离线运行 1M 上下文编程 Agent',
+        source: 'Meta AI / Hugging Face / VentureBeat',
+        url: 'https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs',
+        cred: 'T1',
+        R: 95, N: 92, I: 86, U: 90,
+        deltaAnalysis: '首次将百万上下文强编程 Agent 下移至 32GB 消费级笔记本与单卡 PC（含 29.6B 权重、4-bit 量化与 muse-inference 本地推理包），打破「长上下文强 Agent 必依赖云端」的共识。',
+        impactAnalysis: '短期显著降低隐私代码库与科研本地部署门槛；中长期加速「云端规划 + 本地执行」双层工作流普及，利好 32GB+ 统一内存设备与本地工具链。',
+        judgmentLine: '若真实编码完成率接近官方宣称，32GB 统一内存笔记本将成为离线 Agent 基准配置（注：多文件复杂重构表现仍待第三方实测）。',
+        credLine: 'T1 一手原始证据（Meta AI / HF / VentureBeat，12/18 发生 · 12/20 发布）— 权重与 Apache 2.0 协议已确认，实测性能待社区验证。',
+        nextAction: '关注本周社区在 32GB Mac / 单卡环境下的 SWE 基准实测与 Ollama 适配。',
+        tags: ['top5', 'opportunity', 'deep']
+      },
+      {
+        id: 'sig-jp-security-2026',
+        channel: 'D',
+        image: 'https://www.brookings.edu/wp-content/uploads/2026/12/GettyImages-2308737807-e1797632143941.jpg?quality=50&w=1500',
+        title: '日本提前一年修订国家安全与防卫战略，2027 起五年防卫开支 66.3 万亿日元',
+        source: 'Japan Times / The Guardian / Al Jazeera',
+        url: 'https://www.japantimes.co.jp/news/2026/12/20/japan/politics/china-protests-japans-new-security-documents/',
+        cred: 'T2',
+        R: 92, N: 85, I: 94, U: 86,
+        deltaAnalysis: '比原定 2027 年末提前一年启动修订，预算增 54% 且明确把 AI 与无人系统列为重点；易被忽略的是文件中还包含对关键民用基础设施与供应链韧性的长期投入。',
+        impactAnalysis: '短期推高东亚外交摩擦与日本国内政治辩论；中长期持续拉动日本本土国防科技、AI/通信基建、半导体及供应链安全投资。',
+        judgmentLine: '东亚安全重构已进入财政预算锁定阶段，后续核心看点是财源方案（增税或发债）对日元与日债的传导。',
+        credLine: 'T2 权威二手资料（Japan Times / 卫报 / 半岛电视台，12/18 批准 · 12/20 中方抗议与日本多地集会）— 预算细节待国会审议确认。',
+        nextAction: '持续追踪日本国会防卫预算与财源法案审议进程。',
+        tags: ['top5']
+      },
+      {
+        id: 'sig-who-mers-china',
+        channel: 'D',
+        image: '',
+        title: 'WHO 通报中国乌鲁木齐 3 例 MERS 确诊病例（含 1 例死亡）',
+        source: 'WHO DON638',
+        url: 'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638',
+        cred: 'T1',
+        R: 78, N: 96, I: 82, U: 95,
+        deltaAnalysis: '2015 年以来中国首次报告 MERS，且 3 例均无外出旅行史、骆驼接触史及彼此直接流调关联——与传统输入性特征不同；易被忽略的是 281/367 名接触者已完成 14 天观察无异常。',
+        impactAnalysis: '短期引发公共卫生监测警惕，暂未显现跨境航运与经济冲击；长期影响取决于是否发现未知宿主或院内隐匿传播链。',
+        judgmentLine: '目前属「低扩散迹象、但溯源异常值得保持关注」的早期信号，暂无需过度恐慌。',
+        credLine: 'T1 一手原始证据（WHO 疾病暴发新闻 DON638，12/18 中方通报 · 12/20 发布）— 确诊数字已确认，感染源仍待溯源。',
+        nextAction: '仅跟进 WHO 风险评估更新与剩余 86 名接触者观察结果。',
+        tags: ['top5']
+      },
+      {
+        id: 'sig-inner-mongolia-dc',
+        channel: 'A',
+        image: '',
+        title: 'SemiAnalysis：内蒙古约 34 GW 承诺 AI 数据中心目前仅交付约 4 GW',
+        source: 'SemiAnalysis / AI Weekly',
+        url: 'https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias',
+        cred: 'T2',
+        R: 88, N: 90, I: 84, U: 80,
+        deltaAnalysis: '纸面规划与实际交付落差达 8.5 倍（乌兰察布 25 GW 仅建成 2 GW / 投运 1.3 GW），仅约 7 GW 处于明确施工时间表内，纠偏「规划即产能」的常见误区。',
+        impactAnalysis: '短期修正对中国算力上线斜率的乐观预期；中长期强化电网改造、储能、散热与高能效推理芯片的硬约束价值。',
+        judgmentLine: '「电力与并网周期」已成为全球（中美共同）AI 基建的物理上限，2028 年交付能否翻三倍取决于 2027 年电源与指标落地。',
+        credLine: 'T2 权威研究机构估算（SemiAnalysis，12/20 发布）— 核心节点产能为产业链与公开数据测算值，非官方统一统计。',
+        nextAction: '纳入「算力与能源约束」专题，对比北美电网排队周期。',
+        tags: ['top5', 'opportunity', 'deep']
+      },
+      {
+        id: 'sig-carbon-budget-2026',
+        channel: 'A',
+        image: 'https://www.ukri.org/wp-content/uploads/2026/12/GettyImages-2232868596-750x500.jpg',
+        title: '2026 全球碳预算：化石燃料排放初降，但土地利用反弹推高总排放至 433 亿吨',
+        source: 'Earth System Science Data / ScienceDaily',
+        url: 'https://www.sciencedaily.com/releases/2026/12/261208005303.htm',
+        cred: 'T1',
+        R: 84, N: 82, I: 88, U: 70,
+        deltaAnalysis: '中美欧日化石排放预计同步回落，但东南亚泥炭火与土地利用排放反弹至 51 亿吨，使 1.5°C 剩余碳预算缩至 1,500 亿吨（不足 4 年）；新型 CDR 年抵消量不足化石排放 30 分钟。',
+        impactAnalysis: '推动地学与气候政策从「只盯能源排放」转向土地利用遥感监测（MRV）与低成本规模化 CDR 技术攻关。',
+        judgmentLine: '清洁能源替代已奏效，但强厄尔尼诺驱动的自然碳汇波动正成为下一步最大变量。',
+        credLine: 'T1 一手期刊研究（Earth System Science Data，12/13 转引）— 大气 CO2 达 427.7 ppm 已确认，2027 陆地碳汇滞后影响待观测。',
+        nextAction: '关注高置信度 CDR 核查方法学论文与 Google 2026 专项资助。',
+        tags: ['top5', 'opportunity']
+      },
+      {
+        id: 'sig-ai-math-formal',
+        channel: 'A',
+        image: '',
+        title: 'AI 形式化证明加速：Beal 猜想 Lean 证明获报独立核验',
+        source: 'kingy.ai Tracker',
+        url: 'https://kingy.ai/mathematics-science-breakthrough-tracker/',
+        cred: 'T2',
+        R: 86, N: 88, I: 80, U: 72,
+        deltaAnalysis: 'AI 辅助 Lean 形式化突破声明密集出现，但证据等级高度分化；易被忽略的是「通过机器验证」并不自动等价于人类学界确认陈述无误。',
+        impactAnalysis: '短期推动科研与高可靠软件采用 Lean / AnTT 校验器；中长期形成「LLM 生成 + 形式化校验」新研发范式。',
+        judgmentLine: '「可验证 AI 科研」比单纯「生成论文」更具长期可靠性，但亟需建立定理陈述对齐评审规范。',
+        credLine: 'T2 权威追踪整理（kingy.ai，12/20 更新）— Nature 系列为同行评审，多数 AI 数学手稿仍属预印本待核验。',
+        nextAction: '跟进顶刊对 AI 辅助形式化手稿的正式评审结论。',
+        tags: ['opportunity', 'deep']
+      },
+      {
+        id: 'sig-noc-subsea-cable',
+        channel: 'A',
+        image: '',
+        title: '英国国家海洋中心（NOC）：海底光缆耦合研究打造「自校准海洋观测网」',
+        source: 'National Oceanography Centre',
+        url: 'https://www.noc.ac.uk/news/new-research-undersea-cables-and-their-interactions-seabed-could-pave-way-self-aware-ocean',
+        cred: 'T1',
+        R: 80, N: 84, I: 76, U: 60,
+        deltaAnalysis: '复用既有海底通信光缆即可构建低成本行星级海洋/地震预警传感器，同时具备海缆损伤与人为破坏监测双重价值。',
+        impactAnalysis: '短期吸引光纤传感（DAS）与海洋地学关注；中长期推动「感知-通信一体化」全球海洋监测网络落地。',
+        judgmentLine: '属于典型的「低噪音、高长期复利」交叉学科工程信号，商用推广关键在运营商数据共享机制。',
+        credLine: 'T1 一手机构发布（英国国家海洋中心 NOC，11–12 月进展）— 科研机理已公布，商用部署尚待验证。',
+        nextAction: '存档关注《公海条约》框架下的后续观测合作案例。',
+        tags: ['opportunity']
+      },
+      {
+        id: 'sig-oist-glow',
+        channel: 'A',
+        image: '',
+        title: 'OIST 在 Nature Communications 发表余辉发光材料新机制研究',
+        source: 'OIST / ScienceDaily',
+        url: 'https://www.sciencedaily.com/releases/2026/12/261218015834.htm',
+        cred: 'T1',
+        R: 66, N: 78, I: 68, U: 75,
+        deltaAnalysis: '针对暗光余辉材料效率与时长难以兼顾的痛点，提出更高效的调控机制。',
+        impactAnalysis: '主要为功能材料与光电子领域提供学术参考，远期可切入无源标识与低功耗传感。',
+        judgmentLine: '仍处于早期机理阶段，距离工程量产尚远。',
+        credLine: 'T1 一手同行评审（Nature Communications，12/18 发表 · ScienceDaily 12/21 转引）— 工业成本未见评估。',
+        nextAction: '常规存档备用。',
+        tags: []
+      },
+      {
+        id: 'sig-prime-bun-ai',
+        channel: 'B',
+        image: '',
+        title: 'Agent 工具链降本提速：INTELLECT-4 发布，Bun 1.5 使 Claude Code 内存降 40%',
+        source: 'Emergent News Desk',
+        url: 'https://emergent.sh/news/bun-aot-compiler-claude-code-reports-less-memory',
+        cred: 'T2',
+        R: 84, N: 80, I: 72, U: 88,
+        deltaAnalysis: 'Coding Agent 竞争正从「模型榜首」延伸到「运行时内存、启动速度与 Token 成本」；同期 Grok 在 Grok Build 中占比从 39% 降至 19%。',
+        impactAnalysis: '提升终端类 Agent 并发稳定性并降低长期使用成本，模型替换摩擦明显减小。',
+        judgmentLine: 'Agent 生态正步入「工程降本增效」阶段，运行时与上下文压缩层愈发关键。',
+        credLine: 'T2 科技摘要媒体（Emergent News Desk，12/20）— 跨平台兼容性仍待社区实测。',
+        nextAction: '关注 Bun 1.5 正式版 release notes。',
+        tags: []
+      },
+      {
+        id: 'sig-central-banks-hawkish',
+        channel: 'C',
+        image: 'https://www.ecb.europa.eu/press/shared/img/socialmedia/social-default.jpg?0ef1632c35edede913681bb76af694a4',
+        title: '全球主要央行 12 月偏鹰「收官」：Fed 4.00%–4.25%、ECB 2.75%、BoJ 1.50%',
+        source: 'Federal Reserve / ECB / TMGM',
+        url: 'https://www.ecb.europa.eu/press/press_conference/html/index.en.html',
+        cred: 'T1',
+        R: 88, N: 72, I: 95, U: 76,
+        deltaAnalysis: '打破「2026 年末转向宽松」预期，三大央行同步偏鹰，且英国央行 5-4 维持 4% 暗示最快 2 月仍可能加息。',
+        impactAnalysis: '短期支撑短端收益率并导致欧/日汇率预期兑现回调；中长期持续抬高高杠杆与成长股折现率压力。',
+        judgmentLine: '能源冲击推高通胀预期是三大央行共同掣肘，2027 Q1 需防「二次紧缩」风险。',
+        credLine: 'T1 一手央行决议（Fed 12/9 · ECB 12/17 · BoJ 12/18）— 官方利率决议已确认，2027 路径取决于油价与通胀。',
+        nextAction: '重点观察 12/23 ECB 新利率生效日欧债与欧元波动。',
+        tags: []
+      },
+      {
+        id: 'sig-nikkei-futures',
+        channel: 'C',
+        image: '',
+        title: '日经 225 收报 60,482.35（区间 58,600–61,500），美股期货圣诞周小幅走高',
+        source: 'Investtech / Admiral Markets / Investing.com',
+        url: 'https://www.investtech.com/main/market.php?MarketID=992&product=38',
+        cred: 'T2',
+        R: 86, N: 62, I: 76, U: 90,
+        deltaAnalysis: '市场普遍期待「圣诞行情」，但日经技术面已跌破此前上升通道下轨且圣诞周流动性变薄，易放大局部波动。',
+        impactAnalysis: '短期（伦交所 12/24 半日市）需防低成交脉冲；AI 与航天权重股（ANT、SPCX、NVDA）仍主导交易情绪。',
+        judgmentLine: '假期低流动性环境下重仓位纪律、少追情绪脉冲更为稳妥。',
+        credLine: 'T2 市场数据与技术简报（Investtech / Investing.com，12/20–21）— 收盘数据可靠，后续走势受油价影响。',
+        nextAction: '观察周一亚太开盘与原油反应。',
+        tags: []
+      },
+      {
+        id: 'sig-un-caretaker',
+        channel: 'D',
+        image: 'https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b27d99b-1797773723.jpg?resize=770%2C513&quality=80',
+        title: '联合国安理会周一开会，拟确认 Catherine Pollard 为临时秘书长',
+        source: 'Al Jazeera',
+        url: 'https://www.aljazeera.com/news/2026/12/20/us-senate-scraps-trumps-colombia-ambassador-pick-stalls-saudi-nomination',
+        cred: 'T2',
+        R: 62, N: 85, I: 70, U: 92,
+        deltaAnalysis: '古特雷斯 12/31 任满前未选出继任者，联合国罕见进入看守过渡期，折射大国协调难度显著上升。',
+        impactAnalysis: '可能推迟 2027 年初多项气候、AI 治理与人道援助多边议程。',
+        judgmentLine: '多边机制碎片化加剧，看守期持续时间仍不明朗。',
+        credLine: 'T2 权威媒体（Al Jazeera 援引外交官，12/20）— 待周一安理会正式公告确认。',
+        nextAction: '留意周一正式决议声明。',
+        tags: []
+      },
+      {
+        id: 'sig-hormuz-t3',
+        channel: 'D',
+        image: '',
+        title: '伊朗称霍尔木兹海峡 4 艘油轮爆炸起火（暂未获独立核实）',
+        source: 'Al Arabiya / Reuters / Xinhua',
+        url: 'https://english.alarabiya.net/News/middle-east/2026/12/19/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-iran-state-media-says',
+        cred: 'T3',
+        R: 72, N: 88, I: 90, U: 88,
+        deltaAnalysis: '即便部分属实，也足以推高海运保费与原油风险溢价，但目前仅有伊朗单方通报。',
+        impactAnalysis: '短期扰动周一原油与油运板块情绪；若演化为长期封锁风险，将推高欧美通胀预期并掣肘央行。',
+        judgmentLine: '高冲击但低可信度阶段，暂不据此做方向性判断，先等交叉证据。',
+        credLine: 'T3 待核实线索（伊朗单方通报，12/19；路透社明确注称暂无法独立核实）— 船只归属与受损程度未确认。',
+        nextAction: '等待国际海事监测通报与油价开盘反馈。',
+        tags: ['top5']
+      }
+    ];
+
+    const GITHUB_TRENDING = [
+      { name: 'walidboulanouar/freefall', stars: 36080, lang: 'Python', desc: 'OpenAI Skydive 开源替代：macOS 语音 + 屏幕操控 Agent', url: 'https://github.com/walidboulanouar/freefall' },
+      { name: 'anthropics/rattle', stars: 25644, lang: 'Rust', desc: 'Anthropic 研究预览：依赖类型系统语言 + 形式化 x86 模型（未维护/未审计）', url: 'https://github.com/anthropics/rattle' },
+      { name: 'the-shop/mitnc', stars: 12080, lang: 'License', desc: '新晋高星开源协议 MIT + NO CLAUDE License（MITNC-1.0）', url: 'https://github.com/the-shop/mitnc' },
+      { name: 'jonathanmuller/NoModem', stars: 7584, lang: 'C', desc: '在 $5 ESP32-S3 上无需基带与 SIM 实现软件定义 LTE', url: 'https://github.com/jonathanmuller/NoModem' },
+      { name: 'azakhary/humanoit', stars: 5408, lang: 'JS', desc: '开源 3D 角色雕刻、毛发梳理、服装设计与动画编辑器', url: 'https://github.com/azakhary/humanoit' },
+      { name: 'lymvista/DeskDive', stars: 4506, lang: 'Rust', desc: '10–14 MB 跨平台桌面 Agent，<6 ms 截图 + stdio MCP', url: 'https://github.com/lymvista/DeskDive' },
+      { name: 'SirilLM/siri-llm', stars: 2387, lang: 'JS', desc: '将 Siri 通用问答和画图替换为自定义大模型', url: 'https://github.com/SirilLM/siri-llm' },
+      { name: 'Bndrwe/bob', stars: 2365, lang: 'Python', desc: '面向 AI Agent 的单文件（1.15 MB、零依赖）3D 建模与路径追踪', url: 'https://github.com/Bndrwe/bob' }
+    ];
+
+    const TIMELINE_EVENTS = [
+      {
+        title: '端侧大模型与本地编程 Agent 密集开源',
+        channel: 'B', status: '加速演进', cred: 'T1', next: '第三方独立基准测试（编码完成率与能耗）',
+        steps: [
+          { date: '12/17', text: 'Mistral 发布 Mistral 5 Flash（422B）与 Nano（95B）开源权重预览。' },
+          { date: '12/18', text: 'Meta 以 Apache 2.0 开源 Muse Glimmer 1.5（29.6B，32GB 内存跑 1M 上下文）。' },
+          { date: '12/19', text: 'AMD 宣布 Ryzen AI Max+ PRO 495 本地跑 DeepSeek V4.1 Flash（32 tok/s）；Google 开源 SpannerCG。' },
+          { date: '12/20', text: 'Prime Intellect 发布 INTELLECT-4；Bun 1.5 据报使 Claude Code 内存降 40%。' }
+        ]
+      },
+      {
+        title: '日本提前修订国家安全与防卫战略',
+        channel: 'D', status: '持续追踪', cred: 'T2', next: '2027 年度防卫预算与财源方案国会审议',
+        steps: [
+          { date: '12/18', text: '内阁提前一年批准修订三份安保核心文件，2027 起五年预算 ¥66.3 万亿（+54%）。' },
+          { date: '12/18', text: '中方批评违背专守防卫原则；前一日就日台经贸框架协议提出抗议。' },
+          { date: '12/20', text: '中方再次正式提出抗议；日本多地民众举行反对修订集会。' }
+        ]
+      },
+      {
+        title: '主要央行 2026 年 12 月偏鹰「收官周」',
+        channel: 'C', status: '阶段落地', cred: 'T1', next: '12/23 ECB 新利率生效后流动性与汇率变化',
+        steps: [
+          { date: '12/09', text: '美联储加息 25bp 至 4.00%–4.25%（年内第二次）。' },
+          { date: '12/17', text: 'ECB 加息 25bp 至 2.75%（12/23 生效）；英央行 5-4 维持 4%。' },
+          { date: '12/18', text: '日本央行 7-2 加息 25bp 至 1.50%（1995 年新高）。' }
+        ]
+      },
+      {
+        title: 'WHO 通报中国乌鲁木齐 3 例 MERS 病例',
+        channel: 'D', status: '待溯源', cred: 'T1', next: '感染源调查结果与 WHO 风险评估更新',
+        steps: [
+          { date: '12/18', text: '国家疾控局通报 3 例确诊病例（含 1 例死亡），为 2015 年以来首次。' },
+          { date: '12/20', text: 'WHO 发布 DON638：281/367 名接触者已完成 14 天观察无异常。' }
+        ]
+      }
+    ];
+
+    const DEEP_TOPICS = [
+      { title: '专题一：端侧 Agent 与本地算力的临界点', status: '研究进行中', channel: 'B', why: '32GB 笔记本与 192GB Mini PC 可离线跑 30B–763B 量化模型，正推动「云端规划 + 本地执行」双层架构。', questions: ['Muse Glimmer 1.5 在真实多文件重构中的错误率如何？', 'Bun 1.5 与 SpannerCG 能压低多少单次会话成本？'] },
+      { title: '专题二：AI 算力扩建中的电力与并网硬约束', status: '待补充北美数据', channel: 'A', why: '内蒙古 34 GW 承诺仅交付 4 GW 的落差表明，决定 2027–2028 算力供给的不只是芯片，更是电源与并网速度。', questions: ['对比北美 PJM/ERCOT 排队周期与内蒙古交付弹性？', '推理能效比（token/W）将如何重塑硬件格局？'] },
+      { title: '专题三：「LLM + 形式化验证」的可信研发范式', status: '持续积累', channel: 'A', why: '从 anthropics/rattle 到 Lean 证明 Beal 猜想，形式化校验器正成为约束 AI 幻觉的核心基础设施。', questions: ['哪些工程模块（加密、压缩、解析器）最先具备 ROI？', '如何自动校验「定理陈述对齐」？'] }
+    ];
+
+    const WEEKLY_REVIEW = {
+      week: '2026-W51（12/15 – 12/21）',
+      trends: ['端侧 Agent 推理门槛急剧下移（32GB 笔记本 / 192GB Mini PC）', '主要央行年末集体偏鹰（Fed / ECB / BoJ 均加息）', 'AI 辅助形式化验证（Lean / AnTT / Rattle）从数学向系统软件下沉'],
+      verifiedOrRevised: ['【已验证】央行周未转向宽松，ECB 与 BoJ 均如期加息 25bp。', '【已修正】化石排放达峰 ≠ 总排放下降（土地利用反弹推高总量至 433 亿吨）。'],
+      nextWeekWatch: ['12/21 联合国安理会确认临时秘书长人选', '12/23 ECB 新存款利率 2.75% 生效', '圣诞缩短交易周内原油与科技股（ANT / SPCX / NVDA）波动', 'WHO 对乌鲁木齐 MERS 病例溯源更新']
+    };
+
+    const STORAGE_KEY = 'pid_feedback_v1';
+    let feedbackMap = {};
+    try { feedbackMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { feedbackMap = {}; }
+
+    let activeTab = 'overview';
+
+    function calcScore(s) { return Math.round((0.30 * s.R + 0.25 * s.N + 0.25 * s.I + 0.20 * s.U) * 10) / 10; }
+    function scoreClass(val) { return val >= 75 ? 'score-high' : (val >= 60 ? 'score-mid' : 'score-low'); }
+    function esc(str) { return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function updateFbCount() { document.getElementById('fbCount').textContent = Object.keys(feedbackMap).length; }
+
+    function renderKPIs() {
+      const enriched = SIGNALS.map(s => ({ ...s, S: calcScore(s) }));
+      const items = [
+        { label: '高价值信号 (S≥75)', value: `${enriched.filter(s => s.S >= 75).length} / ${SIGNALS.length}`, cls: 'text-[var(--error)]' },
+        { label: '一手原始证据 (T1)', value: enriched.filter(s => s.cred === 'T1').length, cls: 'text-[var(--success)]' },
+        { label: '持续追踪事件', value: TIMELINE_EVENTS.length, cls: 'text-[var(--link)]' },
+        { label: '待核实线索 (T3)', value: enriched.filter(s => s.cred === 'T3').length, cls: 'text-[var(--warning)]' }
+      ];
+      document.getElementById('kpiStrip').innerHTML = items.map(k => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-3.5 py-2 flex items-center justify-between text-xs">
+          <span class="text-[var(--muted-foreground)]">${esc(k.label)}</span>
+          <span class="text-sm font-bold tabular-nums ${k.cls}">${k.value}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCard(sig) {
+      const S = calcScore(sig);
+      const cred = CRED_META[sig.cred];
+      const fb = feedbackMap[sig.id] || '';
+      const fbBtns = [
+        { k: 'valuable', label: '有价值' }, { k: 'track', label: '跟踪' },
+        { k: 'research', label: '研究' }, { k: 'low', label: '无价值' }
+      ];
+
+      return `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 hover:border-[var(--primary)] transition">
+          <div class="flex items-start gap-3.5">
+            ${renderThumb(sig.image, sig.channel, sig.title, 'w-28 h-20 sm:w-36 sm:h-24 shrink-0')}
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="px-2 py-0.5 rounded-full font-semibold border tabular-nums ${scoreClass(S)}" title="R:${sig.R} N:${sig.N} I:${sig.I} U:${sig.U}">S ${S}</span>
+                <span class="px-2 py-0.5 rounded-full font-medium border ${cred.cls}">${esc(cred.label)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${esc(CHANNEL_NAMES[sig.channel])}</span>
+              </div>
+              <h3 class="text-base font-bold leading-snug">
+                <a href="${esc(sig.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--link)] transition">${esc(sig.title)}</a>
+              </h3>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs leading-relaxed">
+            <div class="p-2.5 rounded-lg panel-soft border-l-2 border-[var(--primary)]">
+              <strong class="text-[var(--foreground)]">信息差分析：</strong>${esc(sig.deltaAnalysis)}
+            </div>
+            <div class="p-2.5 rounded-lg panel-soft border-l-2 border-[var(--chart-2)]">
+              <strong class="text-[var(--foreground)]">影响分析：</strong><span class="text-[var(--muted-foreground)]">${esc(sig.impactAnalysis)}</span>
+            </div>
+            <div class="p-2.5 rounded-lg panel-soft border-l-2 border-[var(--success)]">
+              <strong class="text-[var(--foreground)]">分析判断：</strong><span class="text-[var(--muted-foreground)]">${esc(sig.judgmentLine)}</span>
+            </div>
+          </div>
+
+          ${miniDataVisual(sig.id)}
+
+          <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">来源与核验：</strong>${esc(sig.credLine)}
+            <a href="${esc(sig.url)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline ml-1 whitespace-nowrap">查看原文 →</a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">下一步：</strong>${esc(sig.nextAction)}</span>
+            <div class="flex items-center gap-1">
+              ${fbBtns.map(b => `
+                <button data-fb-id="${sig.id}" data-fb-val="${b.k}" class="fb-btn px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition ${fb === b.k ? 'fb-active' : ''}">
+                  ${b.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function getFilteredSignals(baseList) {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cred = document.getElementById('credFilter').value;
+      const fbF = document.getElementById('fbFilter').value;
+      return baseList.filter(s => {
+        if (cred !== 'all' && s.cred !== cred) return false;
+        if (fbF !== 'all' && (feedbackMap[s.id] || '') !== fbF) return false;
+        if (!q) return true;
+        return JSON.stringify(s).toLowerCase().includes(q);
+      }).sort((a, b) => calcScore(b) - calcScore(a));
+    }
+
+    function renderChannelBanner(title, subtitle, ch) {
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold">${esc(title)}</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">${esc(subtitle)}</p>
+          </div>
+          ${renderThumb(CHANNEL_COVERS[ch], ch, title, 'hidden sm:block w-36 h-20 shrink-0')}
+        </div>
+      `;
+    }
+
+    function renderGitHubChart() {
+      const maxStars = GITHUB_TRENDING[0].stars;
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">GitHub 近 7 日新建高星项目（Visual Rank）</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">2026-12-14 至今</span>
+          </div>
+          <div class="space-y-2.5">
+            ${GITHUB_TRENDING.map(r => {
+              const pct = Math.max(6, Math.round((r.stars / maxStars) * 100));
+              return `
+                <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="block group space-y-1">
+                  <div class="flex items-center justify-between text-xs gap-2">
+                    <span class="font-semibold text-[var(--link)] group-hover:underline truncate">${esc(r.name)} <span class="font-normal text-[var(--muted-foreground)]">· ${esc(r.desc)}</span></span>
+                    <span class="font-mono whitespace-nowrap shrink-0">${r.stars.toLocaleString()} ⭐ · ${esc(r.lang)}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                    <div class="h-full bg-[var(--chart-2)] rounded-full" style="width:${pct}%"></div>
+                  </div>
+                </a>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const container = document.getElementById('viewContainer');
+      document.getElementById('filterBar').classList.toggle('hidden', !['overview','A','B','C','D','radar'].includes(activeTab));
+
+      if (activeTab === 'overview') {
+        const top5 = getFilteredSignals(SIGNALS.filter(s => s.tags.includes('top5')));
+        const rest = getFilteredSignals(SIGNALS.filter(s => !s.tags.includes('top5')));
+        container.innerHTML = `
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${['A','B','C','D'].map(ch => `
+              <button data-jump="${ch}" class="jump-btn text-left bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 hover:border-[var(--primary)] transition overflow-hidden">
+                ${renderThumb(CHANNEL_COVERS[ch], ch, CHANNEL_NAMES[ch], 'h-24 w-full')}
+                <div class="pt-2 px-1 flex items-center justify-between text-xs">
+                  <span class="font-semibold truncate">${esc(CHANNEL_NAMES[ch])}</span>
+                  <span class="text-[var(--muted-foreground)]">${SIGNALS.filter(s => s.channel === ch).length} 条 →</span>
+                </div>
+              </button>
+            `).join('')}
+          </section>
+
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">今日最值得关注的 Top 5 信息差信号</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">按 S 分降序 · 核心判断直读</span>
+            </div>
+            ${top5.length ? top5.map(renderCard).join('') : '<div class="p-8 text-center text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl">无匹配结果</div>'}
+          </section>
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+            <h2 class="text-sm font-bold">今日行动建议（Action Plan）</h2>
+            <div class="grid sm:grid-cols-3 gap-2.5 text-xs leading-relaxed">
+              <div class="p-3 rounded-lg panel-soft border border-[var(--border)]"><div class="font-semibold mb-1 text-[var(--link)]">优先阅读</div><div>Meta Muse Glimmer 1.5 本地推理指南、SemiAnalysis 内蒙古算力报告、WHO DON638 通报。</div></div>
+              <div class="p-3 rounded-lg panel-soft border border-[var(--border)]"><div class="font-semibold mb-1 text-[var(--warning)]">持续跟踪</div><div>日本 66.3 万亿日元安保预算财源审议、12/23 ECB 新利率生效、霍尔木兹油轮事件核实。</div></div>
+              <div class="p-3 rounded-lg panel-soft border border-[var(--border)]"><div class="font-semibold mb-1 text-[var(--success)]">深入研究</div><div>「32GB 本地 Agent」编码基准、「算力并网硬约束」、AI + Lean 形式化验证。</div></div>
+            </div>
+          </section>
+
+          ${rest.length ? `<section class="space-y-3"><h2 class="text-sm font-semibold text-[var(--muted-foreground)]">更多入库信号 (${rest.length})</h2><div class="space-y-3">${rest.map(renderCard).join('')}</div></section>` : ''}
+        `;
+      } else if (['A','B','C','D'].includes(activeTab)) {
+        const subs = {
+          A: '地学、海洋、气候、工程、材料与 AI-for-Science 前沿研究进展',
+          B: '大模型、端侧 Agent、自动化工作流与 GitHub 新建高星开源项目',
+          C: '主要央行利率、通胀预期、权益市场与大宗商品信号',
+          D: '中日亚太动态、能源供应链、全球政策与公共卫生事件'
+        };
+        const list = getFilteredSignals(SIGNALS.filter(s => s.channel === activeTab));
+        container.innerHTML = `${renderChannelBanner(CHANNEL_NAMES[activeTab], subs[activeTab], activeTab)}<div class="space-y-3">${list.length ? list.map(renderCard).join('') : '<div class="p-8 text-center text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl">暂无匹配项</div>'}</div>${activeTab === 'B' ? renderGitHubChart() : ''}`;
+      } else if (activeTab === 'radar') {
+        const list = getFilteredSignals(SIGNALS.filter(s => s.tags.includes('opportunity')));
+        container.innerHTML = `${renderChannelBanner('机会雷达', '尚未被大众充分关注、具备科研/工具/产业杠杆的早期信号', 'B')}<div class="space-y-3">${list.map(renderCard).join('')}</div>`;
+      } else if (activeTab === 'timeline') {
+        container.innerHTML = `${renderChannelBanner('趋势追踪时间线', '同一事件的多日进展自动归并，不再每天从零开始', 'D')}<div class="grid md:grid-cols-2 gap-4">${TIMELINE_EVENTS.map(ev => `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">${esc(ev.title)}</h3>
+              <div class="flex items-center gap-1.5 text-xs"><span class="px-2 py-0.5 rounded-full border ${CRED_META[ev.cred].cls}">${ev.cred}</span><span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] border border-[var(--border)]">${esc(ev.status)}</span></div>
+            </div>
+            <ol class="relative border-l border-[var(--border)] ml-2 space-y-2.5 pl-4 text-xs">
+              ${ev.steps.map(st => `<li class="relative"><span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[var(--primary)] border-2 border-[var(--card)]"></span><div class="font-mono text-[var(--muted-foreground)]">${esc(st.date)}</div><div class="leading-relaxed">${esc(st.text)}</div></li>`).join('')}
+            </ol>
+            <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]"><strong>下一验证节点：</strong>${esc(ev.next)}</div>
+          </div>`).join('')}</div>`;
+      } else if (activeTab === 'research') {
+        container.innerHTML = `${renderChannelBanner('深度研究专题', '将高价值信号转化为持续积累的问题清单与知识沉淀', 'A')}<div class="grid md:grid-cols-3 gap-4">${DEEP_TOPICS.map(t => `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col justify-between">
+            ${renderThumb(CHANNEL_COVERS[t.channel], t.channel, t.title, 'h-28 w-full')}
+            <div class="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+              <div class="space-y-1.5"><span class="px-2 py-0.5 rounded-full text-xs bg-[var(--secondary)] border border-[var(--border)]">${esc(t.status)}</span><h3 class="text-sm font-bold leading-snug pt-1">${esc(t.title)}</h3><p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(t.why)}</p></div>
+              <div class="pt-2 border-t border-[var(--card-border)] space-y-1 text-xs"><div class="font-semibold">待回答的关键问题：</div><ul class="list-disc list-inside space-y-1 text-[var(--muted-foreground)]">${t.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (activeTab === 'weekly') {
+        container.innerHTML = `${renderChannelBanner('每周复盘 · ' + WEEKLY_REVIEW.week, '汇总本周新趋势、判断验证与下周关键节点', 'C')}<div class="grid md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2"><h3 class="text-sm font-bold">本周新趋势</h3><ul class="list-disc list-inside space-y-1.5 text-[var(--muted-foreground)]">${WEEKLY_REVIEW.trends.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2"><h3 class="text-sm font-bold">判断验证与修正</h3><ul class="list-disc list-inside space-y-1.5 text-[var(--muted-foreground)]">${WEEKLY_REVIEW.verifiedOrRevised.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2"><h3 class="text-sm font-bold">下周重点验证节点</h3><ul class="list-disc list-inside space-y-1.5 text-[var(--muted-foreground)]">${WEEKLY_REVIEW.nextWeekWatch.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        </div>`;
+      }
+
+      container.querySelectorAll('.jump-btn').forEach(btn => btn.addEventListener('click', () => {
+        const el = document.querySelector(`#mainTabs .tab-btn[data-tab="${btn.dataset.jump}"]`);
+        if (el) el.click();
+      }));
+
+      container.querySelectorAll('.fb-btn').forEach(btn => btn.addEventListener('click', () => {
+        const { fbId, fbVal } = btn.dataset;
+        if (feedbackMap[fbId] === fbVal) delete feedbackMap[fbId];
+        else feedbackMap[fbId] = fbVal;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbackMap)); } catch (e) {}
+        updateFbCount();
+        renderView();
+      }));
+    }
+
+    document.querySelectorAll('#mainTabs .tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll('#mainTabs .tab-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('tab-active', active);
+        b.classList.toggle('text-[var(--muted-foreground)]', !active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('border-[var(--border)]', active);
+      });
+      renderView();
+    }));
+
+    document.getElementById('searchInput').addEventListener('input', renderView);
+    document.getElementById('credFilter').addEventListener('change', renderView);
+    document.getElementById('fbFilter').addEventListener('change', renderView);
+
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('pid_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.textContent = savedTheme === 'dark' ? '☀ 浅色模式' : '🌙 深色模式';
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('pid_theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀ 浅色模式' : '🌙 深色模式';
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const payload = JSON.stringify({ exported_at: new Date().toISOString(), feedback: feedbackMap }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'intelligence_feedback_2026-12-21.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    updateFbCount();
+    renderKPIs();
+    renderView();
+  </script>
+</body>
+</html>
