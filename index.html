@@ -119,38 +119,39 @@
       <button data-tab="weekly" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-t-lg text-xs font-medium border border-b-0 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">每周复盘</button>
     </nav>
 
+    <!-- Top Search & Filter Bar -->
+    <div id="filterBar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="搜索标题、信息差、分析、来源..."
+          class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
+        />
+        <select id="credFilter" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
+          <option value="all">全部可信度</option>
+          <option value="T1">T1 一手</option>
+          <option value="T2">T2 二手</option>
+          <option value="T3">T3 待核实</option>
+        </select>
+        <select id="fbFilter" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
+          <option value="all">全部反馈</option>
+          <option value="valuable">有价值</option>
+          <option value="track">继续跟踪</option>
+          <option value="research">深入研究</option>
+          <option value="low">无价值</option>
+        </select>
+      </div>
+      <div class="text-xs text-[var(--muted-foreground)] font-mono">
+        S = 0.30R + 0.25N + 0.25I + 0.20U
+      </div>
+    </div>
+
     <!-- Main Dynamic View -->
     <main id="viewContainer" class="space-y-5"></main>
 
-    <!-- Bottom Compact Filter & Stats Strip -->
+    <!-- Bottom Compact Stats Strip -->
     <section class="pt-4 border-t border-[var(--border)] space-y-3">
-      <div id="filterBar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="搜索标题、信息差、分析、来源..."
-            class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
-          />
-          <select id="credFilter" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
-            <option value="all">全部可信度</option>
-            <option value="T1">T1 一手</option>
-            <option value="T2">T2 二手</option>
-            <option value="T3">T3 待核实</option>
-          </select>
-          <select id="fbFilter" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
-            <option value="all">全部反馈</option>
-            <option value="valuable">有价值</option>
-            <option value="track">继续跟踪</option>
-            <option value="research">深入研究</option>
-            <option value="low">无价值</option>
-          </select>
-        </div>
-        <div class="text-xs text-[var(--muted-foreground)] font-mono">
-          S = 0.30R + 0.25N + 0.25I + 0.20U
-        </div>
-      </div>
-
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="kpiStrip"></div>
 
       <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-[var(--muted-foreground)] pt-1">
@@ -392,7 +393,7 @@
       {
         id: 'sig-who-mers-china',
         channel: 'D',
-        image: '',
+        image: 'https://www.globaltimes.cn/Portals/0/attachment/2026/2026-12-18/0fdd7ea0-08df-4b9a-a736-28efe6281e8e.jpeg',
         title: 'WHO 通报中国乌鲁木齐 3 例 MERS 确诊病例（含 1 例死亡）',
         source: 'WHO DON638',
         url: 'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638',
@@ -408,7 +409,7 @@
       {
         id: 'sig-inner-mongolia-dc',
         channel: 'A',
-        image: '',
+        image: 'https://substackcdn.com/image/fetch/$s_!7jJ6!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F630c69aa-6153-4fab-a14d-8882198add26_1671x941.png',
         title: 'SemiAnalysis：内蒙古约 34 GW 承诺 AI 数据中心目前仅交付约 4 GW',
         source: 'SemiAnalysis / AI Weekly',
         url: 'https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias',
@@ -440,7 +441,7 @@
       {
         id: 'sig-ai-math-formal',
         channel: 'A',
-        image: '',
+        image: 'https://kingy.ai/wp-content/uploads/2026/07/kingy-mathematics-science-breakthrough-tracker-hero.png',
         title: 'AI 形式化证明加速：Beal 猜想 Lean 证明获报独立核验',
         source: 'kingy.ai Tracker',
         url: 'https://kingy.ai/mathematics-science-breakthrough-tracker/',
@@ -456,7 +457,7 @@
       {
         id: 'sig-noc-subsea-cable',
         channel: 'A',
-        image: '',
+        image: 'https://www.noc.ac.uk/sites/default/files/2026-11/Existing%20global%20fibre%20routes%20could%20provide%20distributed%20observations..png',
         title: '英国国家海洋中心（NOC）：海底光缆耦合研究打造「自校准海洋观测网」',
         source: 'National Oceanography Centre',
         url: 'https://www.noc.ac.uk/news/new-research-undersea-cables-and-their-interactions-seabed-could-pave-way-self-aware-ocean',
@@ -472,7 +473,7 @@
       {
         id: 'sig-oist-glow',
         channel: 'A',
-        image: '',
+        image: 'https://www.sciencedaily.com/images/1920/organic-glow-in-the-dark-materials.webp',
         title: 'OIST 在 Nature Communications 发表余辉发光材料新机制研究',
         source: 'OIST / ScienceDaily',
         url: 'https://www.sciencedaily.com/releases/2026/12/261218015834.htm',
@@ -488,7 +489,7 @@
       {
         id: 'sig-prime-bun-ai',
         channel: 'B',
-        image: '',
+        image: 'https://static.emergent.sh/news/articles/bun-aot-compiler-claude-code-reports-less-memory-a0fecac170.webp',
         title: 'Agent 工具链降本提速：INTELLECT-4 发布，Bun 1.5 使 Claude Code 内存降 40%',
         source: 'Emergent News Desk',
         url: 'https://emergent.sh/news/bun-aot-compiler-claude-code-reports-less-memory',
@@ -520,7 +521,7 @@
       {
         id: 'sig-nikkei-futures',
         channel: 'C',
-        image: '',
+        image: 'https://indexes.nikkei.co.jp/nkave/topic_info/images/Gateway_800x600.png',
         title: '日经 225 收报 60,482.35（区间 58,600–61,500），美股期货圣诞周小幅走高',
         source: 'Investtech / Admiral Markets / Investing.com',
         url: 'https://www.investtech.com/main/market.php?MarketID=992&product=38',
@@ -552,7 +553,7 @@
       {
         id: 'sig-hormuz-t3',
         channel: 'D',
-        image: '',
+        image: 'https://www.irishtimes.com/resizer/v2/BLN3XZVIGEKDBQY3TOVN62PBKI.jpg?smart=true&auth=451c64fd98b8f76229bc3ab7a7c66d343ba813302837ff886ac5b6c33225e18e&width=1200&height=630',
         title: '伊朗称霍尔木兹海峡 4 艘油轮爆炸起火（暂未获独立核实）',
         source: 'Al Arabiya / Reuters / Xinhua',
         url: 'https://english.alarabiya.net/News/middle-east/2026/12/19/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-iran-state-media-says',
