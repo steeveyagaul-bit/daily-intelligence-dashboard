@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T09:00:00+09:00",
+  "updated_at": "2026-12-22T09:00:00+09:00",
   "scoring_weights": {
     "R": 0.30,
     "N": 0.25,
@@ -9,86 +9,89 @@
   },
   "tracked_events": [
     {
-      "event_id": "evt-jp-security-2026",
-      "title": "日本提前修订国家安全与防卫战略及地区反应",
-      "channel": "D",
-      "status": "持续追踪",
+      "event_id": "evt-ai-math-formal-2026-12",
+      "title": "AI 辅助形式化数学证明浪潮（Beal / BSD / Lean）",
+      "domain": "sci",
+      "status": "待学界评审",
       "credibility": "T2",
-      "score": { "R": 90, "N": 82, "I": 92, "U": 85, "S": 87.9 },
+      "score": { "R": 90, "N": 94, "I": 90, "U": 92, "S": 91.4 },
       "timeline": [
-        { "date": "2026-12-18", "update": "高市早苗内阁提前一年批准修订三份安保核心文件，2027 年 4 月起五年防卫预算 66.3 万亿日元（较 2022 方案增 54%），重点发展 AI 与无人系统。" },
-        { "date": "2026-12-18", "update": "中方批评新战略违背专守防卫原则；此前一日就日台经贸框架协议提出抗议。" },
-        { "date": "2026-12-20", "update": "中方再次正式提出抗议；日本多地民众举行反对修订的集会。" }
+        { "date": "2026-12-15", "update": "OpenAI 的 Beal 猜想 Lean 证明获报通过独立核验。" },
+        { "date": "2026-12-17", "update": "Science 杂志评选「AI 推动数学变革」为 2026 年度科学突破。" },
+        { "date": "2026-12-19", "update": "OpenAI 公布约 896 页自然语言稿与 Lean 形式化证明，宣称证明弱形式 BSD 猜想（椭圆曲线秩部分）。" },
+        { "date": "2026-12-21", "update": "Quanta Magazine 等跟进报道；克雷数学研究所仍将 BSD 列为未解，待正式发表及两年同行审查。" }
       ],
-      "next_checkpoint": "2027 年度防卫预算草案国会审议及周边外交表态"
-    },
-    {
-      "event_id": "evt-central-banks-2026-12",
-      "title": "主要央行 2026 年 12 月偏鹰「收官周」",
-      "channel": "C",
-      "status": "阶段落地",
-      "credibility": "T1",
-      "score": { "R": 88, "N": 75, "I": 95, "U": 80, "S": 84.9 },
-      "timeline": [
-        { "date": "2026-12-09", "update": "美联储加息 25bp 至 4.00%–4.25%（年内第二次），点阵图暗示 2027 年或再加两次。" },
-        { "date": "2026-12-17", "update": "欧洲央行（ECB）年内第三次加息 25bp，存款便利利率升至 2.75%（12/23 生效）；英国央行 5-4 维持 4%。" },
-        { "date": "2026-12-18", "update": "日本央行 7-2 加息 25bp 至 1.50%（1995 年以来新高）；纽约联储主席 Williams 称前景暗示需更高利率。" }
-      ],
-      "next_checkpoint": "12/23 ECB 新利率生效后欧元流动性变化与 2027 年 1 月议息预期"
+      "next_checkpoint": "独立数学家对 Lean 定理陈述等价性与证明全文的核验进展"
     },
     {
       "event_id": "evt-local-agent-wave-2026-12",
-      "title": "端侧大模型与本地编程 Agent 密集开源",
-      "channel": "B",
+      "title": "前沿与端侧 AI 模型/Agent 密集迭代",
+      "domain": "ai",
       "status": "加速演进",
       "credibility": "T1",
-      "score": { "R": 95, "N": 92, "I": 85, "U": 90, "S": 91.0 },
+      "score": { "R": 96, "N": 90, "I": 90, "U": 95, "S": 92.8 },
       "timeline": [
-        { "date": "2026-12-17", "update": "Mistral 发布 Mistral 5 Flash（422B）与 Nano（95B）开源权重预览（Nano 单张 H100 可跑）。" },
-        { "date": "2026-12-18", "update": "Meta 以 Apache 2.0 开源 Muse Glimmer 1.5（29.6B），支持在 32GB 内存本地离线跑 1M 上下文。" },
-        { "date": "2026-12-19", "update": "AMD 宣布 Ryzen AI Max+ PRO 495（192GB）本地跑 DeepSeek V4.1 Flash（32 tok/s）；Google 开源 SpannerCG。" },
-        { "date": "2026-12-20", "update": "Prime Intellect 发布开源 Agent 模型 INTELLECT-4；Bun 1.5 AOT 编译器据报使 Claude Code 内存降 40%。" }
+        { "date": "2026-12-17", "update": "Mistral 发布 Mistral 5 Flash（422B）与 Nano（95B）开源权重预览。" },
+        { "date": "2026-12-18", "update": "Meta 以 Apache 2.0 开源 Muse Glimmer 1.5（29.6B，32GB 内存跑 1M 上下文）。" },
+        { "date": "2026-12-19", "update": "AMD 宣布 Ryzen AI Max+ PRO 495 本地跑 DeepSeek V4.1 Flash（32 tok/s）；Google 开源 SpannerCG。" },
+        { "date": "2026-12-21", "update": "Anthropic 加量不加价发布 Claude Opus 5.6（$4/$20）与 Sonnet 5.6（$2/$10），同步登陆 AWS/GCP/Azure 与 GitHub Copilot；Commontraces 开放 CC0 编码 Agent 轨迹池。" }
       ],
-      "next_checkpoint": "第三方独立基准测试（coding/agent 完成率与本地能耗）"
+      "next_checkpoint": "第三方独立基准测试（coding/agent 实际任务成本与完成率）"
+    },
+    {
+      "event_id": "evt-jp-security-2026",
+      "title": "日本提前修订国家安全与防卫战略及地区反应",
+      "domain": "policy",
+      "status": "持续追踪",
+      "credibility": "T2",
+      "score": { "R": 90, "N": 82, "I": 92, "U": 80, "S": 86.5 },
+      "timeline": [
+        { "date": "2026-12-18", "update": "高市早苗内阁提前一年批准修订三份安保核心文件，2027 年 4 月起五年防卫预算 66.3 万亿日元（增 54%）。" },
+        { "date": "2026-12-18", "update": "中方批评新战略违背专守防卫原则；此前一日就日台经贸框架协议提出抗议。" },
+        { "date": "2026-12-20", "update": "中方再次正式提出抗议；日本多地民众举行反对修订的集会。" }
+      ],
+      "next_checkpoint": "2027 年度防卫预算草案国会审议及财源法案"
     },
     {
       "event_id": "evt-china-mers-2026-12",
       "title": "WHO 通报中国乌鲁木齐 3 例 MERS 确诊病例",
-      "channel": "D",
+      "domain": "society",
       "status": "待核实溯源",
       "credibility": "T1",
-      "score": { "R": 78, "N": 96, "I": 80, "U": 95, "S": 86.4 },
+      "score": { "R": 78, "N": 92, "I": 80, "U": 88, "S": 84.0 },
       "timeline": [
         { "date": "2026-12-18", "update": "国家疾控局向 WHO 通报 3 例实验室确诊 MERS 病例（含 1 例死亡），为 2015 年以来首次。" },
-        { "date": "2026-12-20", "update": "WHO 发布 DON638：三名患者无外出旅行史或骆驼接触史，暂无直接流行病学关联；367 名接触者中 281 人已完成观察无异常。" }
+        { "date": "2026-12-20", "update": "WHO 发布 DON638：三名患者无外出旅行史或骆驼接触史；367 名接触者中 281 人已完成观察无异常。" },
+        { "date": "2026-12-21", "update": "泰国等周边国家开始评估 MERS 输入风险，暂无新增确诊或跨区域传播报告。" }
       ],
       "next_checkpoint": "感染源溯源调查结果与 WHO 风险评估更新"
     },
     {
-      "event_id": "evt-hormuz-tankers-2026-12",
-      "title": "霍尔木兹海峡油轮爆炸起火事件",
-      "channel": "D",
-      "status": "待独立核实",
-      "credibility": "T3",
-      "score": { "R": 70, "N": 88, "I": 88, "U": 92, "S": 83.4 },
+      "event_id": "evt-hormuz-mideast-2026-12",
+      "title": "中东与印太兵力联动及霍尔木兹油轮风险",
+      "domain": "geo",
+      "status": "持续追踪",
+      "credibility": "T2",
+      "score": { "R": 80, "N": 86, "I": 92, "U": 90, "S": 86.5 },
       "timeline": [
-        { "date": "2026-12-19", "update": "伊朗伊斯兰革命卫队海军称当日累计 4 艘违规油轮在船对船原油过驳时爆炸起火；路透社注称暂无法独立核实。" }
+        { "date": "2026-12-19", "update": "伊朗伊斯兰革命卫队海军称累计 4 艘油轮在霍尔木兹海峡爆炸起火；路透社注称暂无法独立核实。" },
+        { "date": "2026-12-21", "update": "美军印太司令部称约 19,000 名印太部队已抽调支援中东行动，引发太平洋战备担忧；克里米亚大桥铁路恢复通车。" }
       ],
-      "next_checkpoint": "独立海事监测机构确认、周一原油开盘跳空幅度与航运保费变化"
+      "next_checkpoint": "独立海事监测核实、中东油价与美军部署后续表态"
     }
   ],
   "weekly_review": {
-    "week": "2026-W51 (12/15–12/21)",
+    "week": "2026-W52 (12/22 滚动更新)",
     "top_trends": [
-      "端侧 Agent 推理门槛急剧下移（32GB 笔记本与 192GB Mini PC 可离线跑 30B–763B MoE 模型）",
-      "主要经济体央行在 2026 年末集体偏鹰（Fed / ECB / BoJ 均加息）",
-      "AI 辅助形式化验证（Lean / AnTT / Rattle）从数学证明向系统软件编译下沉"
+      "Anthropic Opus/Sonnet 5.6 延续「加量不加价」策略，竞争焦点转向每任务总成本与安全护栏",
+      "AI 辅助形式化数学证明密集发布（Beal / BSD / Science 年度突破），但机器可验证≠同行评审通过",
+      "AI 基础设施扩张与资金需求推高全球私募配售发行至 $2,200 亿纪录，同时电网并网仍是硬瓶颈"
     ],
     "next_week_watch": [
-      "12/21 联合国安理会正式确认临时秘书长人选",
-      "12/23 ECB 新存款利率 2.75% 生效",
-      "圣诞缩短交易周内原油与科技股（ANT / SPCX / NVDA）波动",
-      "WHO 对中国乌鲁木齐 MERS 病例溯源的进一步通报"
+      "12/23 美国 PCE、GDP、耐用品订单及 ECB 新存款利率 2.75% 生效",
+      "12/24 美股与伦交所圣诞平安夜提前收盘（美东 13:00 ET）",
+      "OpenAI BSD 猜想 Lean 证明的独立学界检查结论",
+      "WHO 对乌鲁木齐 MERS 病例溯源的进一步通报"
     ]
   }
 }
