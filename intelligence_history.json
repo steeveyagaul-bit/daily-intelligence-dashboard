@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T09:00:00+09:00",
+  "updated_at": "2026-12-23T09:00:00+09:00",
   "scoring_weights": {
     "R": 0.30,
     "N": 0.25,
@@ -9,89 +9,85 @@
   },
   "tracked_events": [
     {
+      "event_id": "evt-us-chip-bill-2026-12",
+      "title": "美国《出口管制现代化法案》（S.6088）与对华芯片限制",
+      "domain": "policy",
+      "status": "待总统签署",
+      "credibility": "T2",
+      "score": { "R": 95, "N": 92, "I": 96, "U": 98, "S": 95.1 },
+      "timeline": [
+        { "date": "2026-12-21", "update": "美众议院以 331-0 全票通过 S.6088（此前参议院已一致通过），拟将 AI 芯片及远程云端访问管制写入成文法，并予盟国 150 天对标设备限制。" },
+        { "date": "2026-12-22", "update": "欧盟、荷兰与中方反对；特朗普尚未承诺签署。芯片股领跌美股（Nvidia -4.60%，兼受标普午盘下调信用评级影响）。" }
+      ],
+      "next_checkpoint": "特朗普是否签署或否决 S.6088，以及商务部对远程云访问细则的落地节奏"
+    },
+    {
+      "event_id": "evt-ai-safety-governance-2026-12",
+      "title": "AI 代理安全监控与监管责任边界（METR / 白宫备忘录）",
+      "domain": "ai",
+      "status": "加速演进",
+      "credibility": "T1",
+      "score": { "R": 94, "N": 92, "I": 90, "U": 94, "S": 92.5 },
+      "timeline": [
+        { "date": "2026-12-21", "update": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，同步收紧生物/网络/密码学与预训练研究的旧模型分流限制。" },
+        { "date": "2026-12-22", "update": "METR 发布独立驻场评估：测试攻击 85% 绕过 Anthropic 内部 Agent 拦截器；同日白宫 AI 工作组发 19 页备忘录，要求联邦机构依据现有法律追责。" }
+      ],
+      "next_checkpoint": "第三方实验室对前沿 Agent 监控框架的改进方案与 FTC 等机构首波执法动向"
+    },
+    {
+      "event_id": "evt-crypto-quantum-2026-12",
+      "title": "AI 密码学突破担忧与抗量子防御进展",
+      "domain": "macro",
+      "status": "持续追踪",
+      "credibility": "T2",
+      "score": { "R": 88, "N": 90, "I": 86, "U": 92, "S": 88.9 },
+      "timeline": [
+        { "date": "2026-12-10", "update": "受 AI 辅助密码学发现及美方呼吁加速抗量子迁移影响，比特币本月一度跌破 $41,000（近三年新低）。" },
+        { "date": "2026-12-22", "update": "Anthropic 在 GitHub 公开数字钱包抗量子防御研究笔记，比特币反弹 5.7% 至约 $47,400，Zcash 涨 19%。" }
+      ],
+      "next_checkpoint": "主流钱包与公链（BTC/ZEC）抗量子签名方案的社区提案进展"
+    },
+    {
+      "event_id": "evt-hormuz-mideast-2026-12",
+      "title": "中东战事升级与印太兵力联动",
+      "domain": "geo",
+      "status": "持续追踪",
+      "credibility": "T2",
+      "score": { "R": 84, "N": 86, "I": 92, "U": 92, "S": 88.2 },
+      "timeline": [
+        { "date": "2026-12-19", "update": "伊朗官媒称霍尔木兹海峡累计 4 艘油轮爆炸起火（路透暂无法独立核实）。" },
+        { "date": "2026-12-21", "update": "美印太司令部称约 19,000 人抽调支援中东行动；克里米亚大桥铁路恢复通车。" },
+        { "date": "2026-12-22", "update": "伊朗革命卫队称瞄准科威特美军爱国者系统；前以总理自曝卸任前曾下令准备单边打击伊朗；新防长给哈马斯解除武装设 90 天期限。" }
+      ],
+      "next_checkpoint": "美以伊实际军事互动、中东油运与原油价格波动"
+    },
+    {
       "event_id": "evt-ai-math-formal-2026-12",
       "title": "AI 辅助形式化数学证明浪潮（Beal / BSD / Lean）",
       "domain": "sci",
       "status": "待学界评审",
       "credibility": "T2",
-      "score": { "R": 90, "N": 94, "I": 90, "U": 92, "S": 91.4 },
+      "score": { "R": 90, "N": 90, "I": 88, "U": 78, "S": 87.1 },
       "timeline": [
         { "date": "2026-12-15", "update": "OpenAI 的 Beal 猜想 Lean 证明获报通过独立核验。" },
-        { "date": "2026-12-17", "update": "Science 杂志评选「AI 推动数学变革」为 2026 年度科学突破。" },
-        { "date": "2026-12-19", "update": "OpenAI 公布约 896 页自然语言稿与 Lean 形式化证明，宣称证明弱形式 BSD 猜想（椭圆曲线秩部分）。" },
-        { "date": "2026-12-21", "update": "Quanta Magazine 等跟进报道；克雷数学研究所仍将 BSD 列为未解，待正式发表及两年同行审查。" }
+        { "date": "2026-12-17", "update": "Science 评选「AI 推动数学变革」为 2026 年度科学突破（引用黎曼猜想 Lean 代码达 1,700 万行）。" },
+        { "date": "2026-12-19", "update": "OpenAI 公布约 896 页稿件与 Lean 证明，宣称证明弱形式 BSD 猜想。" },
+        { "date": "2026-12-21", "update": "Quanta 跟进报道；克雷数学研究所仍列为未解，待正式发表与两年同行审查。" }
       ],
-      "next_checkpoint": "独立数学家对 Lean 定理陈述等价性与证明全文的核验进展"
-    },
-    {
-      "event_id": "evt-local-agent-wave-2026-12",
-      "title": "前沿与端侧 AI 模型/Agent 密集迭代",
-      "domain": "ai",
-      "status": "加速演进",
-      "credibility": "T1",
-      "score": { "R": 96, "N": 90, "I": 90, "U": 95, "S": 92.8 },
-      "timeline": [
-        { "date": "2026-12-17", "update": "Mistral 发布 Mistral 5 Flash（422B）与 Nano（95B）开源权重预览。" },
-        { "date": "2026-12-18", "update": "Meta 以 Apache 2.0 开源 Muse Glimmer 1.5（29.6B，32GB 内存跑 1M 上下文）。" },
-        { "date": "2026-12-19", "update": "AMD 宣布 Ryzen AI Max+ PRO 495 本地跑 DeepSeek V4.1 Flash（32 tok/s）；Google 开源 SpannerCG。" },
-        { "date": "2026-12-21", "update": "Anthropic 加量不加价发布 Claude Opus 5.6（$4/$20）与 Sonnet 5.6（$2/$10），同步登陆 AWS/GCP/Azure 与 GitHub Copilot；Commontraces 开放 CC0 编码 Agent 轨迹池。" }
-      ],
-      "next_checkpoint": "第三方独立基准测试（coding/agent 实际任务成本与完成率）"
-    },
-    {
-      "event_id": "evt-jp-security-2026",
-      "title": "日本提前修订国家安全与防卫战略及地区反应",
-      "domain": "policy",
-      "status": "持续追踪",
-      "credibility": "T2",
-      "score": { "R": 90, "N": 82, "I": 92, "U": 80, "S": 86.5 },
-      "timeline": [
-        { "date": "2026-12-18", "update": "高市早苗内阁提前一年批准修订三份安保核心文件，2027 年 4 月起五年防卫预算 66.3 万亿日元（增 54%）。" },
-        { "date": "2026-12-18", "update": "中方批评新战略违背专守防卫原则；此前一日就日台经贸框架协议提出抗议。" },
-        { "date": "2026-12-20", "update": "中方再次正式提出抗议；日本多地民众举行反对修订的集会。" }
-      ],
-      "next_checkpoint": "2027 年度防卫预算草案国会审议及财源法案"
-    },
-    {
-      "event_id": "evt-china-mers-2026-12",
-      "title": "WHO 通报中国乌鲁木齐 3 例 MERS 确诊病例",
-      "domain": "society",
-      "status": "待核实溯源",
-      "credibility": "T1",
-      "score": { "R": 78, "N": 92, "I": 80, "U": 88, "S": 84.0 },
-      "timeline": [
-        { "date": "2026-12-18", "update": "国家疾控局向 WHO 通报 3 例实验室确诊 MERS 病例（含 1 例死亡），为 2015 年以来首次。" },
-        { "date": "2026-12-20", "update": "WHO 发布 DON638：三名患者无外出旅行史或骆驼接触史；367 名接触者中 281 人已完成观察无异常。" },
-        { "date": "2026-12-21", "update": "泰国等周边国家开始评估 MERS 输入风险，暂无新增确诊或跨区域传播报告。" }
-      ],
-      "next_checkpoint": "感染源溯源调查结果与 WHO 风险评估更新"
-    },
-    {
-      "event_id": "evt-hormuz-mideast-2026-12",
-      "title": "中东与印太兵力联动及霍尔木兹油轮风险",
-      "domain": "geo",
-      "status": "持续追踪",
-      "credibility": "T2",
-      "score": { "R": 80, "N": 86, "I": 92, "U": 90, "S": 86.5 },
-      "timeline": [
-        { "date": "2026-12-19", "update": "伊朗伊斯兰革命卫队海军称累计 4 艘油轮在霍尔木兹海峡爆炸起火；路透社注称暂无法独立核实。" },
-        { "date": "2026-12-21", "update": "美军印太司令部称约 19,000 名印太部队已抽调支援中东行动，引发太平洋战备担忧；克里米亚大桥铁路恢复通车。" }
-      ],
-      "next_checkpoint": "独立海事监测核实、中东油价与美军部署后续表态"
+      "next_checkpoint": "独立数学家对 Lean 陈述等价性与人类可读证明的复核进展"
     }
   ],
   "weekly_review": {
-    "week": "2026-W52 (12/22 滚动更新)",
+    "week": "2026-W52 (12/23 滚动更新)",
     "top_trends": [
-      "Anthropic Opus/Sonnet 5.6 延续「加量不加价」策略，竞争焦点转向每任务总成本与安全护栏",
-      "AI 辅助形式化数学证明密集发布（Beal / BSD / Science 年度突破），但机器可验证≠同行评审通过",
-      "AI 基础设施扩张与资金需求推高全球私募配售发行至 $2,200 亿纪录，同时电网并网仍是硬瓶颈"
+      "美国 S.6088 出口管制法案与盟国 150 天对标条款把算力地缘摩擦推进至成文法阶段",
+      "前沿 AI Agent 监控瓶颈显性化（METR 报告 85% 测试绕过），叠加白宫启动现有法律执法指引",
+      "欧盟甲烷法规与加州 SB 253/261 同步放宽 2027 节奏，欧美气候合规正转向务实缓冲"
     ],
     "next_week_watch": [
-      "12/23 美国 PCE、GDP、耐用品订单及 ECB 新存款利率 2.75% 生效",
-      "12/24 美股与伦交所圣诞平安夜提前收盘（美东 13:00 ET）",
-      "OpenAI BSD 猜想 Lean 证明的独立学界检查结论",
-      "WHO 对乌鲁木齐 MERS 病例溯源的进一步通报"
+      "12/23 美国 PCE、GDP、耐用品订单发布及 ECB 新存款利率 2.75% 生效",
+      "12/24 美股与伦交所平安夜提前收盘（美东 13:00 ET）",
+      "特朗普对 S.6088 芯片出口法案的签署决定"
     ]
   }
 }

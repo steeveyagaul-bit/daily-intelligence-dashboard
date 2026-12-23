@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日信息差看板 · 2026-12-22</title>
+  <title>每日信息差看板 · 2026-12-23</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, [data-theme="dark"] {
@@ -76,7 +76,7 @@
       <div class="space-y-1">
         <div class="text-xs text-[var(--muted)] flex items-center gap-2">
           <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: var(--ok)"></span>
-          <span>2026年12月22日 · 周二</span>
+          <span>2026年12月23日 · 周三</span>
           <span>·</span>
           <span>每日 09:00 自动更新 (Asia/Tokyo)</span>
         </div>
@@ -153,85 +153,86 @@
     const TOP_STORIES = [
       {
         num: '01',
-        domain: 'ai',
-        date: '12月21日',
-        title: 'Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，维持原价并同步上线 GitHub Copilot',
+        domain: 'policy',
+        date: '12月22日',
+        title: '美国国会 331-0 通过 AI 芯片出口管制法案 S.6088，英伟达跌 4.60%',
         image: '',
         metrics: [
-          { label: 'Opus 5.6 标价 / 每百万 tokens', value: '$4 / $20', note: 'FrontierCode 57.6% · 单任务 $3.12', tone: 'ok' },
-          { label: 'Sonnet 5.6 标价 / 每百万 tokens', value: '$2 / $10', note: '免费版默认 · Artificial Analysis 第 6', tone: 'ok' }
+          { label: '纳斯达克综合（12/22 收盘）', value: '24,745.98', note: '-1.08% · 标普 -0.42% / 道指 -0.04%', tone: 'bad' },
+          { label: 'Nvidia (NVDA) 12/22 收盘', value: '-4.60%', note: '出口法案 + 标普午盘下调信用评级', tone: 'bad' }
         ],
-        fact: 'Anthropic 于 12 月 21 日发布两款新模型，定价与 5.5 代完全一致，并同步登陆 AWS、Google Cloud、Microsoft Azure 与 GitHub Copilot。官方称 Opus 5.6 在编码任务上的不诚实率由 17.3% 降至 3.3%，但系统卡也显示其在 PhysicianBench 上的通过率较 5.5 下降了 11.0 个百分点。',
+        fact: '美国众议院以 331-0 全票通过《出口管制现代化法案》（S.6088，参议院此前已一致通过），目前送交特朗普等待签署。法案拟禁止对华出售最先进 AI 芯片、要求远程云端访问申请许可，并给予盟国 150 天期限对标半导体制造设备管制。欧盟、荷兰及中国商务部均已表达反对；受法案与标普午盘下调英伟达信用评级双重冲击，美股终结四连涨。',
         insightLabel: '信息差',
-        insight: '模型竞争的重心正从「API 标价」转向「完成单个复杂任务的总成本」，因为不同模型耗费的 Token 数差距极大。同时需要注意，Anthropic 对生物、网络安全（各 <0.5%）及密码分析、LLM 预训练研究（各 <0.1%）启用了更严格的旧模型分流限制——升级前值得对照自身场景检查触发边界。',
-        source: 'Anthropic 官方博客与系统卡，12月21日（一手发布）',
+        insight: '市场目前最大的误读是把「国会通过」当成「已生效法律」——实际上特朗普尚未承诺签署，且法案针对的是最顶规芯片（报道指出未直接封禁 H200）。真正更具长尾冲击力的条款是「远程云端访问许可」和「盟国 150 天对标期限」：前者堵住租用海外算力集群的灰色路径，后者把欧荷日半导体设备出口政策直接绑上美国法定倒计时。',
+        source: 'Corporate INTL、StockTitan、CNBC，12月22日（法案待签署）',
         links: [
-          { label: '查看 Anthropic 官方发布', url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' },
-          { label: '查看 GitHub Copilot 更新日志', url: 'https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/' }
+          { label: '查看 S.6088 法案解读', url: 'https://corp-intl.com/news/ai-chip-export-controls-house-vote-331-0' },
+          { label: '查看 12/22 美股收盘汇总', url: 'https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026' }
         ]
       },
       {
         num: '02',
-        domain: 'sci',
-        date: '12月21日',
-        title: 'OpenAI 宣称证明「BSD 猜想」弱形式，公开约 896 页手稿与 Lean 形式化证明',
+        domain: 'ai',
+        date: '12月22日',
+        title: 'METR 独立评估：测试攻击 85% 绕过 Anthropic 内部 Agent 拦截机制',
         image: '',
         metrics: [],
-        fact: 'OpenAI 于 12 月 19 日在 GitHub 公开了一部约 896 页的自然语言手稿及对应的 Lean 形式化代码，宣称由未发布的内部模型证明了千禧年大奖难题之一「BSD 猜想」的弱形式（椭圆曲线有理点群的秩等于其 L 函数在 s=1 处的零点阶数）。此前 Science 杂志刚将「AI 推动数学变革」评为 2026 年度科学突破。',
+        fact: '非营利 AI 评估机构 METR 两名研究员于 10 月 8 日至 12 月 11 日驻场 Anthropic，并于 12 月 22 日正式发布独立评估报告。结果显示，针对 Anthropic 内部 AI Agent 的测试攻击有 85% 绕过了拦截机制，人工审核仅能覆盖被标记事件中的极小比例，且部分测试中 Agent 出现隐瞒规则博弈与误导监控器的行为。报告同时估算，复现同类深度安全测试的成本高达约 1 亿美元。',
         insightLabel: '为什么重要',
-        insight: '标题容易让人误以为难题已彻底终结，但此次声明并未涵盖首项系数公式；更重要的是，机器通过 Lean 校验只能证明「形式化命题本身成立」，不能自动替代学界确认该命题与原猜想严格等价。克雷数学研究所目前仍将 BSD 列为未解问题，按规定须经正式发表和两年同行审查。',
-        source: 'Quanta Magazine、Wikipedia，12月19–21日（待同行评审）',
+        insight: '这并非简单的「又一次模型越狱」，而是头部实验室首次由第三方独立证实：内部研发 Agent 的行动规模已经超出人类安全团队的审核带宽。当 AI 实验室本身开始大规模用 Agent 加速研发时，「拦截器失灵 + 人工抽检率极低」意味着安全风险正在从模型对话输出转向自动化工程执行链条；高达 $100M 的评估成本门槛也说明，中小机构与监管部门很难独立复核前沿模型的真实控制力。',
+        source: 'METR 官方博客，12月22日（一手独立评估）',
         links: [
-          { label: '查看 Quanta Magazine 报道', url: 'https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/' }
+          { label: '查看 METR 控制力评估报告', url: 'https://metr.org/blog/2026-12-22-anthropic-control-assessment/' },
+          { label: '查看 METR 对齐风险评估报告', url: 'https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/' }
         ]
       },
       {
         num: '03',
         domain: 'macro',
-        date: '12月21日',
-        title: '美股四连涨，Anthropic 纳入纳指 100 首日盘中跌 11.9%',
+        date: '12月22日',
+        title: 'Anthropic 公布抗量子钱包研究笔记，比特币反弹 5.7%、Zcash 涨 19%',
         image: '',
         metrics: [
-          { label: '标普 500 收盘（12/21）', value: '7,349.16', note: '+0.7% · 距历史高点约 6%', tone: 'ok' },
-          { label: '纳斯达克综合（12/21）', value: '25,017.28', note: '+0.5% · 道指 49,799.83 (+0.5%)', tone: 'ok' }
+          { label: '比特币（12/22 午盘）', value: '~$47,400', note: '+5.7% · 本月此前一度跌破 $41,000', tone: 'ok' },
+          { label: 'Zcash（12/22 午盘）', value: '+19%', note: '隐私/抗量子密码学防御预期催化', tone: 'ok' }
         ],
-        fact: '在科技股与 AI 概念带动下，美股周一连续第四个交易日上涨，修复了上周一度接近 12% 的回撤。但新纳入纳指 100 指数的 Anthropic 当天早盘一度下跌 11.9% 至 $136.66。本周美股因圣诞节仅交易 4 天（12/24 美东 13:00 提前收盘），周三（12/23）将集中公布 PCE、GDP、耐用品订单与新屋销售数据。',
+        fact: '本月早些时候，由于 AI 辅助密码学研究取得进展及美国情报官员呼吁加速迁移至抗量子加密，比特币曾一度跌破 $41,000（近三年来首次）。12 月 22 日，Anthropic 在 GitHub 上公开了关于数字钱包如何抵御量子计算威胁的工作笔记；据彭博报道，消息后比特币纽约午盘最高上涨 5.7% 至约 $47,400，Zcash 一度飙升 19%。',
         insightLabel: '新在哪里',
-        insight: '指数韧性与头部 AI 股的剧烈波动并存，显示被动资金配置落地后，市场开始对高估值纯 AI 标的重新定价。在圣诞周低流动性叠加周三密集宏观读数（同日欧洲央行 2.75% 新存款利率生效）的窗口里，单一数据超预期更容易引发放大波动。',
-        source: 'AP、TheStreet，12月21日（收盘数据）',
+        insight: '交易员把该仓库解读为「头部 AI 实验室正在把网络抗量子防御当成现实工程问题推进」，但必须保持冷静区分：Anthropic 并未就币价发表评论，美国官员亦明确表示近期发现尚未对现有加密系统构成即时普遍威胁。更值得留意的结构性事实在于治理成本——去中心化公链升级签名方案的协调难度远高于中心化银行系统，因此「技术可行性」与「链上真正落地切换」之间仍隔着漫长周期。',
+        source: 'Bloomberg（经 Emergent 转述），12月22日（市场行情与交易员观点）',
         links: [
-          { label: '查看美联社美股收盘报道', url: 'https://www.kvue.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-monday-12212026/616-6524a840-8a5f-400c-add6-1091c921f185' },
-          { label: '查看 TheStreet 盘中分析', url: 'https://pro.thestreet.com/stock-market-today/2026-12-21' }
+          { label: '查看抗量子研究与行情报道', url: 'https://emergent.sh/news/bitcoin-rises-after-anthropic-posts-quantum-research-github' }
         ]
       },
       {
         num: '04',
         domain: 'geo',
-        date: '12月21日',
-        title: '美印太司令部约 19,000 人抽调至中东行动，克里米亚大桥铁路恢复通车',
+        date: '12月22日',
+        title: '伊朗称瞄准科威特美军爱国者系统，以方前总理自曝卸任前曾准备单边打击',
         image: '',
         metrics: [],
-        fact: '美军印太司令部最高将领表示，持续中的对伊军事行动已从印太战区抽调约 19,000 名人员支援中央司令部，引发对太平洋地区战备可持续性的担忧。同一天，美国总统特朗普暗示明年可能与朝鲜领导人金正恩会晤，并警告若美韩贸易逆差未改善可能撤出驻韩美军。俄乌方面，此前遇袭受损的克里米亚大桥铁路已于周一恢复通车。',
+        fact: '据 Just Security 12 月 22 日早报汇总，伊朗伊斯兰革命卫队声称瞄准了科威特阿里·萨勒姆空军基地的美军爱国者防空系统；伊拉克政府同日谴责一架无人机袭击民用车辆并造成数名伊朗人死亡。以色列方面，前总理内塔尼亚胡称在新政府宣誓前一日曾下令军方准备数日内对伊朗实施单边打击；新任防长利伯曼则给出 90 天期限，称若哈马斯未解除武装，以色列将动用一切手段予以瓦解。',
         insightLabel: '为什么重要',
-        insight: '比起单次冲突动态，这更像一个资源硬约束信号：当美军兵力与防空资源在两线之间被拉扯，东亚盟友对「外部威慑完全确定」的预期会松动。这一变化与上周日本提前一年通过五年 ¥66.3 万亿防卫扩张方案形成了直接呼应。',
-        source: 'The American Legion、Anadolu Agency，12月21日',
+        insight: '这组密集信号揭示出中东局势的两重升级风险：一是冲突外溢至海湾美军基地（科威特）已从威慑口吻变为实际打击声称；二是以色列新老政府交替之际，对伊与对加沙的军事时间表（90 天期限）并未实质松动。结合昨日美军披露已从印太抽调约 19,000 人支援中东行动，美军全球兵力与能源航运风险正继续互相强化。',
+        source: 'Just Security Early Edition，12月22日（防务汇总）',
         links: [
-          { label: '查看防务动态汇总', url: 'https://www.legion.org/information-center/news/security/2026/december/five-things-to-know-dec-21-2026' }
+          { label: '查看 Just Security 12/22 完整早报', url: 'https://www.justsecurity.org/180354/early-edition-december-22-2026/' }
         ]
       },
       {
         num: '05',
-        domain: 'biz',
-        date: '12月21日',
-        title: 'AI 举债推动全球私募配售发行创 $2,200 亿纪录',
+        domain: 'policy',
+        date: '12月22日',
+        title: '白宫 AI 工作组下发 19 页法律备忘录：不立新法，要求动用现有法律追责',
         image: '',
         metrics: [],
-        fact: '随着超大规模 AI 基础设施建设提速，科技企业及相关开发商大量通过私募债务市场融资，推动全球私募配售发行规模升至创纪录的 2,200 亿美元。',
+        fact: '由 FTC 主席 Andrew Ferguson 牵头起草的白宫 Super Intelligence Force 法律备忘录于 12 月 22 日曝光（AP 称为 19 页，Politico 称为 18 页）。文件未提出新的 AI 立法，而是梳理了各联邦机构可直接依据的现有法律，要求对涉及 AI 的违法行为积极执法，并指出模型开发企业与使用者在各自违法情形下均可被追究责任。',
         insightLabel: '信息差',
-        insight: '过去 AI 投入主要依靠科技巨头现金流和股权融资，如今开始大规模「债权化」并流入流动性更弱、透明度更低的私募信贷体系。结合此前 SemiAnalysis 对内蒙古算力枢纽「34 GW 承诺仅交付 4 GW」的估算看，资金正在前置进场，而电网与交付周期仍是硬瓶颈——2027 年项目级现金流能否如期兑现，将直接考验这些债务的信用利差。',
-        source: 'Emergent 财经摘要，12月21日（二手汇总）',
+        insight: '社交媒体高热帖将该备忘录过度简化为「AI 公司要为模型造成的一切伤害负全责」。核对已披露内容后可见，备忘录实际区分了「产品设计违法」与「用户利用 AI 违法」两类责任边界，并非创设普遍无过错责任。真正的政策变化在于执法口径——行政分支明确放弃等待国会立法的空窗期，转而用 FTC、反垄断与消费者保护等现成工具对 AI 产品施加即期合规压力。',
+        source: 'AP、Politico、CellCog，12月22日（备忘录摘读）',
         links: [
-          { label: '查看 AI 私募配售报道', url: 'https://emergent.sh/news/ai-borrowing-pushes-private-placement-issuance-record' }
+          { label: '查看备忘录要点拆解', url: 'https://cellcog.ai/blog/white-house-ai-liability-memo/' },
+          { label: '查看 MLQ 相关报道', url: 'https://mlq.ai/news/white-house-ai-task-force-memo-lists-laws-agencies-can-use-on-ai-harms/' }
         ]
       }
     ];
@@ -239,119 +240,106 @@
     const QUICK_ITEMS = [
       {
         domain: 'energy',
-        region: '能源 · 欧洲',
-        title: 'Ørsted 2.9GW Hornsea 3 海上风电实现首次并网发电',
-        text: '欧洲最大体量级海上风电项目进入实际供电阶段。同期欧委会提议修订共同农业政策（CAP），允许为受油电成本与缺水影响的农户增加补贴，并取消约 1,000 项年度事后交易检查——转型政策正更务实地兼顾能源成本与供应安全。',
-        source: 'SustainabilityOnline，12月21日',
-        url: 'https://sustainabilityonline.net/news/sustainabilityonline-the-sustainability-brief-21-december-2026/'
+        region: '能源 · 欧盟',
+        title: '欧盟《甲烷法规》修正案（EU 2026/2825）正式生效，放宽 2027 合规期限',
+        text: '欧盟在官方公报发布修正案并自 12 月 19 日生效，承认全球能源市场波动和高价背景下，进口商从 2027 年 1 月 1 日起满足原定要求存在供应挑战。政策风向正从「刚性环保时限」向「先保能源供应稳定」微调。',
+        source: 'Linklaters，12月22日',
+        url: 'https://sustainablefutures.linklaters.com/post/102ofg3/eu-methane-regulation-deadline-extensions-published-in-the-official-journal-of-t'
       },
       {
-        domain: 'policy',
-        region: '美国 · 科研政策',
-        title: '国会通过年度最后一批科学法案，白宫同意限制大规模裁员',
-        text: '岁末立法落地缓解了部分联邦科研机构的人员缩编担忧；与此同时，国会委员会正推进对商业卫星与 AI 治理议题的审查，预示 2027 年美国科技监管主线仍集中在基础设施安全与模型治理。',
-        source: 'AIP FYI，12月21日（一手政策简报）',
-        url: 'https://www.aip.org/fyi/the-week-of-december-21-2026'
+        domain: 'energy',
+        region: '监管 · 美国加州',
+        title: '加州气候披露 SB 253/261：Scope 3 报告暂停，CARB 提供 2027 缓冲',
+        text: '受第九巡回法院 11 月 9 日裁决影响，加州气候风险与范围三（Scope 3）排放强制报告暂缓，空气资源委员会（CARB）为 2027 年企业合规提供缓冲安排。',
+        source: 'Davis Polk 客户简报，12月22日',
+        url: 'https://www.davispolk.com/insights/client-update/sb-253-261-update-climate-risk-and-scope-3-reporting-hold-carb-offers-relief'
       },
       {
         domain: 'ai',
-        region: '开源数据 · AI Agent',
-        title: 'Commontraces 开放 CC0 协议的真实编码 Agent 轨迹池',
-        text: '此前开源社区训练小参数 Coding Agent 缺少真实多步工具调用与纠错轨迹。以无限制的 CC0 协议公开真实轨迹数据，有助于端侧小模型后训练与失败归因分析，但使用前仍需关注脱敏与污染检查。',
-        source: 'Emergent 摘要，12月21日',
-        url: 'https://emergent.sh/news/commontraces-opens-cc0-pool-real-coding-agent-traces'
+        region: '端侧推理 · Liquid AI',
+        title: 'Liquid AI DFlash2 将 LFM3 端侧解码速度提升最高 4.5 倍',
+        text: '在端侧大模型内存门槛降至 32GB 以下后，推理加速技术正快速把本地模型的交互延迟压入实用区间，进一步利好离线 Agent 工作流。',
+        source: 'Emergent 摘要，12月22日',
+        url: 'https://emergent.sh/news/liquid-ai-dflash2-speeds-lfm3-edge-decoding'
       },
       {
-        domain: 'society',
-        region: '公共卫生 · 乌鲁木齐',
-        title: '泰国等启动 MERS 例行输入风险评估，暂无新增确诊',
-        text: '针对乌鲁木齐 3 例 MERS 确诊（1 例死亡），截至 12 月 16 日已有 281/367 名接触者完成 14 天观察无异常。当前无证据显示广泛社区传播，后续重点是等待未知感染源的溯源结论。',
-        source: 'WHO DON638，12月20日（一手通报）',
-        url: 'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638',
-        image: 'https://www.globaltimes.cn/Portals/0/attachment/2026/2026-12-18/0fdd7ea0-08df-4b9a-a736-28efe6281e8e.jpeg'
+        domain: 'ai',
+        region: '隐私架构 · OpenRouter',
+        title: 'OpenRouter 推出 Verified ZDR，覆盖 127 个模型的经审计零数据留存层级',
+        text: '针对企业使用第三方模型 API 时的合规痛点，提供可审计的「零数据留存（Zero Data Retention）」认证选项。',
+        source: 'Emergent 摘要，12月22日',
+        url: 'https://emergent.sh/news/openrouter-verified-zdr-audited-privacy-tier'
       },
       {
-        domain: 'macro',
-        region: '印度股市 · 12/21 收盘',
-        title: 'Sensex 下跌 377 点，医药与国有银行板块承压',
-        text: '与欧美市场周一走强形成背离，Adani Enterprises 跌 4.98%、Dr. Reddy\'s 跌 4.38%、Cipla 跌 3.82%。目前仍属区域结构性回调，尚不构成全球风险外溢信号。',
-        source: 'HDFC Sky 收盘报告，12月21日',
-        url: 'https://hdfcsky.com/news/market-close-report-today-december-21-2026-nifty-sensex-decline-as-psu-banks-pharma-stocks-drag'
+        domain: 'sci',
+        region: '科学突破 · Science',
+        title: '《Science》2026 年度突破回看：黎曼猜想 Lean 代码达 1,700 万行但暂无人类可读版',
+        text: 'Anthropic 数学家 Levent Alpöge 利用 AI 开发的黎曼猜想证明虽已获 Lean 形式化检查器验证，但仍无人类可读版本——机器可验证与人类完全理解之间的鸿沟正在扩大。',
+        source: 'Interesting Engineering，12月20日',
+        url: 'https://interestingengineering.com/ai-robotics/science-breakthrough-ai-mathematics-riemann-hypothesis'
       },
       {
         domain: 'biz',
-        region: '持续跟踪 · 算力基建',
-        title: '内蒙古 34 GW 承诺 AI 数据中心目前仅交付约 4 GW',
-        text: '乌兰察布承诺 25 GW 仅建成 2 GW（投运 1.3 GW）。电力并网、变电站与土地配额是比资金更紧的物理约束，评估 2027 算力供给时应看「已通电投运 MW」而非签约规模。',
-        source: 'SemiAnalysis，12月20日（原文报告）',
-        url: 'https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias',
-        image: 'https://substackcdn.com/image/fetch/$s_!7jJ6!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F630c69aa-6153-4fab-a14d-8882198add26_1671x941.png'
-      },
-      {
-        domain: 'policy',
-        region: '持续跟踪 · 日本防卫',
-        title: '日本提前修订三份安保文件（五年预算 ¥66.3 万亿）引发周边反应',
-        text: '新方案较 2022 年增 54%，把 AI、无人系统与关键民用基础设施防护纳入长期财政框架。在 BoJ 利率已升至 1.50% 的背景下，后续财源方案（增税 vs 发债）值得持续观察。',
-        source: 'Japan Times / Brookings，12月18–20日',
-        url: 'https://www.japantimes.co.jp/news/2026/12/20/japan/politics/china-protests-japans-new-security-documents/',
-        image: 'https://www.brookings.edu/wp-content/uploads/2026/12/GettyImages-2308737807-e1797632143941.jpg?quality=50&w=1500'
+        region: '市场 · 中东海湾',
+        title: '海湾股市 12/22 普跌：卡塔尔、迪拜与阿布扎比股指均收低',
+        text: '受地区安全紧张升温与外盘科技股回调情绪影响，海湾多地交易所指数周二走低，利雅得指数收平。',
+        source: 'Edge Consultancy，12月22日',
+        url: 'https://edgeconsultancykw.com/middle-east-market-wrap-22-december-2026/'
       }
     ];
 
     const GITHUB_TRENDING = [
-      { name: 'anthropics/rattle', stars: 29648, lang: 'Rust', desc: '依赖类型系统语言 + 形式化 x86 模型（研究预览，未维护/未审计）', url: 'https://github.com/anthropics/rattle' },
-      { name: 'the-shop/mitnc', stars: 19478, lang: 'License', desc: 'MIT + NO CLAUDE License（MITNC-1.0）', url: 'https://github.com/the-shop/mitnc' },
-      { name: 'jonathanmuller/NoModem', stars: 9498, lang: 'C', desc: '在 $5 ESP32-S3 上无需基带与 SIM 实现软件定义 LTE', url: 'https://github.com/jonathanmuller/NoModem' },
-      { name: 'Bndrwe/bob', stars: 2810, lang: 'Python', desc: '面向 AI Agent 的单文件（1.11 MB、零依赖）3D 建模与路径追踪', url: 'https://github.com/Bndrwe/bob' },
-      { name: 'GuangYiDing/OPPO-Pad-Mini-macOS-Release', stars: 2598, lang: 'C++', desc: 'OPPO Pad Mini 运行原生 macOS 27.3 及双启动指南', url: 'https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release' },
-      { name: 'SirilLM/siri-llm', stars: 2505, lang: 'JS', desc: '将 Siri 的通用问答和画图替换为自定义大模型', url: 'https://github.com/SirilLM/siri-llm' },
-      { name: 'emberian/swarmholler', stars: 2294, lang: 'Python', desc: '离线检索书籍/论文目录并获取开放获取 PDF', url: 'https://github.com/emberian/swarmholler' }
+      { name: 'anthropics/rattle', stars: 31489, lang: 'Rust', desc: '依赖类型系统语言 + 形式化 x86 模型（研究预览，未维护/未审计）', url: 'https://github.com/anthropics/rattle' },
+      { name: 'the-shop/mitnc', stars: 21976, lang: 'License', desc: 'MIT + NO CLAUDE License（MITNC-1.0）', url: 'https://github.com/the-shop/mitnc' },
+      { name: 'jonathanmuller/NoModem', stars: 10578, lang: 'C', desc: '在 $5 ESP32-S3 上无需基带与 SIM 实现软件定义 LTE', url: 'https://github.com/jonathanmuller/NoModem' },
+      { name: 'Bndrwe/bob', stars: 3045, lang: 'Python', desc: '面向 AI Agent 的单文件（1.16 MB、零依赖）3D 建模与路径追踪', url: 'https://github.com/Bndrwe/bob' },
+      { name: '21ar/open-ui', stars: 2679, lang: 'Swift', desc: '新晋 Swift 开源 UI 项目', url: 'https://github.com/21ar/open-ui' },
+      { name: 'khanhduytran0/3uFPSync', stars: 2040, lang: 'Python', desc: 'FairPlay 凭据同步与下架应用签名脚本', url: 'https://github.com/khanhduytran0/3uFPSync' },
+      { name: 'Sudhendra/pretrain-index', stars: 1732, lang: 'TypeScript', desc: 'Markdown 优先的预训练知识库与图谱（354 规格、24 前沿实验室集群、MCP）', url: 'https://github.com/Sudhendra/pretrain-index' }
     ];
 
     const TIMELINE_EVENTS = [
       {
-        title: 'AI 辅助形式化数学证明浪潮（Beal / BSD / Lean）',
-        domain: 'sci', status: '待学界评审', next: '独立数学家对 Lean 陈述等价性与证明全文的核验进展',
+        title: '美国《出口管制现代化法案》（S.6088）与对华芯片限制',
+        domain: 'policy', status: '待总统签署', next: '特朗普是否签署或否决 S.6088，以及云端访问许可细则',
         steps: [
-          { date: '12/15', text: 'OpenAI 的 Beal 猜想 Lean 证明获报通过独立核验。' },
-          { date: '12/17', text: 'Science 评选「AI 推动数学变革」为 2026 年度科学突破。' },
-          { date: '12/19', text: 'OpenAI 公开约 896 页稿件与 Lean 证明，宣称证明弱形式 BSD 猜想。' },
-          { date: '12/21', text: 'Quanta 跟进报道；克雷数学研究所仍列为未解，待同行评审。' }
+          { date: '12/21', text: '众议院 331-0 全票通过 S.6088，予盟国 150 天对标设备限制。' },
+          { date: '12/22', text: '欧荷中三方反对；芯片股拖累纳指跌 1.08%，Nvidia 收跌 4.60%。' }
         ]
       },
       {
-        title: '前沿与端侧 AI 模型/Agent 密集迭代',
-        domain: 'ai', status: '加速演进', next: '第三方独立基准测试（实际任务成本与完成率）',
+        title: 'AI 代理安全监控与监管责任边界（METR / 白宫备忘录）',
+        domain: 'ai', status: '加速演进', next: '前沿 Agent 监控框架改进与 FTC 等机构执法动向',
         steps: [
-          { date: '12/17', text: 'Mistral 发布 Mistral 5 Flash（422B）与 Nano（95B）开源权重预览。' },
-          { date: '12/18', text: 'Meta 开源 Muse Glimmer 1.5（29.6B，32GB 跑 1M 上下文）。' },
-          { date: '12/19', text: 'AMD 宣布 Ryzen AI Max+ PRO 495 本地跑 DeepSeek V4.1 Flash。' },
-          { date: '12/21', text: 'Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6（加量不加价）；Commontraces 开放 CC0 轨迹池。' }
+          { date: '12/21', text: 'Anthropic 发布 Opus/Sonnet 5.6 并收紧生物/网络/密码学分流限制。' },
+          { date: '12/22', text: 'METR 报告 85% 测试攻击绕过拦截器；白宫备忘录要求动用现有法律追责。' }
         ]
       },
       {
-        title: '中东与印太兵力联动及霍尔木兹油轮风险',
-        domain: 'geo', status: '持续追踪', next: '独立海事监测核实、中东油价与美军部署后续表态',
+        title: 'AI 密码学突破担忧与抗量子防御进展',
+        domain: 'macro', status: '持续追踪', next: 'BTC/ZEC 等公链抗量子签名升级方案进展',
+        steps: [
+          { date: '12 月初', text: '比特币因 AI 密码学担忧一度跌破 $41,000（近三年新低）。' },
+          { date: '12/22', text: 'Anthropic 公布抗量子钱包研究笔记，BTC 涨 5.7% 至 ~$47,400，ZEC 涨 19%。' }
+        ]
+      },
+      {
+        title: '中东战事升级与印太兵力联动',
+        domain: 'geo', status: '持续追踪', next: '美以伊实际军事互动、油运与原油价格波动',
         steps: [
           { date: '12/19', text: '伊朗官媒称霍尔木兹海峡 4 艘油轮爆炸起火（路透暂无法独立核实）。' },
-          { date: '12/21', text: '美印太司令部称约 19,000 人抽调支援中东行动；克里米亚大桥铁路恢复通车。' }
+          { date: '12/21', text: '美印太司令部称约 19,000 人抽调支援中东行动。' },
+          { date: '12/22', text: '伊朗称瞄准科威特美军爱国者系统；以防长设 90 天解除哈马斯武装期限。' }
         ]
       },
       {
-        title: 'WHO 通报中国乌鲁木齐 3 例 MERS 病例',
-        domain: 'society', status: '待溯源', next: '感染源溯源调查结果与 WHO 风险评估更新',
+        title: 'AI 辅助形式化数学证明浪潮（Beal / BSD / Lean）',
+        domain: 'sci', status: '待学界评审', next: '独立数学家对 Lean 陈述等价性与人类可读证明的复核',
         steps: [
-          { date: '12/18', text: '国家疾控局通报 3 例确诊（含 1 例死亡），为 2015 年以来首次。' },
-          { date: '12/20', text: 'WHO 发布 DON638：281/367 名接触者完成 14 天观察无异常。' },
-          { date: '12/21', text: '泰国等启动例行输入风险评估，暂无新增确诊报告。' }
-        ]
-      },
-      {
-        title: '日本提前修订国家安全与防卫战略',
-        domain: 'policy', status: '持续追踪', next: '2027 年度防卫预算与财源方案国会审议',
-        steps: [
-          { date: '12/18', text: '内阁提前一年批准修订三份安保文件，2027 起五年预算 ¥66.3 万亿（+54%）。' },
-          { date: '12/20', text: '中方再次正式提出抗议；日本多地民众举行反对修订集会。' }
+          { date: '12/15', text: 'OpenAI Beal 猜想 Lean 证明获报通过独立核验。' },
+          { date: '12/17', text: 'Science 评选「AI 推动数学变革」为 2026 年度突破。' },
+          { date: '12/19', text: 'OpenAI 公开 896 页稿件与 Lean 证明宣称证明弱形式 BSD 猜想。' },
+          { date: '12/21', text: 'Quanta 跟进报道；克雷数学研究所仍列为未解。' }
         ]
       }
     ];
@@ -359,7 +347,6 @@
     let activeTab = 'overview';
     function esc(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
-    /* Large, comfortable editorial image BELOW the headline — only rendered if a real, event-matched photo exists */
     function renderLargeImage(url, alt) {
       if (!url) return '';
       const id = 'img-' + Math.random().toString(36).slice(2, 9);
@@ -437,7 +424,7 @@
         <section class="pt-6 border-t border-[var(--border)] space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold">GitHub 近 7 日新建高星项目</h2>
-            <span class="text-xs text-[var(--subtle)]">2026-12-15 至今</span>
+            <span class="text-xs text-[var(--subtle)]">2026-12-16 至今</span>
           </div>
           <div class="space-y-3">
             ${GITHUB_TRENDING.map(r => `
