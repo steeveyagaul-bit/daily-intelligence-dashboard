@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日信息差看板 · 2026-12-26</title>
+  <title>每日信息差看板 · 2026-12-27</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, [data-theme="dark"] {
@@ -76,7 +76,7 @@
       <div class="space-y-1">
         <div class="text-xs text-[var(--muted)] flex items-center gap-2">
           <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: var(--ok)"></span>
-          <span>2026年12月26日 · 周三</span>
+          <span>2026年12月27日 · 周三</span>
           <span>·</span>
           <span>每日 09:00 自动更新 (Asia/Tokyo)</span>
         </div>
@@ -153,148 +153,153 @@
     const TOP_STORIES = [
       {
         num: '01',
-        domain: 'macro',
-        date: '12月25日',
-        title: '东京 12 月核心 CPI 跃升至 3.1%（18 个月新高），日经 225 收跌 0.61%',
+        domain: 'policy',
+        date: '12月26日',
+        title: '日本 2027 财年预算案砸 832 亿日元护航海底光缆，另设 1,803 亿五年授权',
         image: '',
         metrics: [
-          { label: '东京核心 CPI（剔除生鲜）', value: '3.1%', note: '前值 2.8% · 2026 全年新高', tone: 'warn' },
-          { label: '能源价格同比涨幅', value: '+12.9%', note: '燃气 +18.5% / 电费 +11.6%', tone: 'bad' }
+          { label: 'FY2027 海缆特别账户', value: '¥832 亿', note: '防护 ¥343 亿 + 船队/制造 ¥352 亿 + FOIP ¥138 亿', tone: 'ok' },
+          { label: '五年防护债务授权上限', value: '¥1,803 亿', note: '同期缴回原有闲置资金 ¥748 亿', tone: 'warn' }
         ],
-        fact: '日本总务省统计局 12 月 25 日公布初值：东京 23 区 12 月总体 CPI 与剔除生鲜食品的核心 CPI 均从 2.8% 升至 3.1%（18 个月高位），剔除生鲜与能源的核心核心 CPI 从 2.5% 微升至 2.6%，三项季调环比均涨 0.2%。能源分项同比飙升 12.9%（燃气 +18.5%、电费 +11.6%）。数据发布在一周前日本央行加息 25 bps 至 1.5% 之后，日经 225 当日收跌 0.61%。',
+        fact: '日本财务省 12 月 25 日公布 2027 财年（FY2027）预算案，总务省（MIC）在新建的 2.9 万亿日元「危机管理与增长投资特别账户」下获批 832 亿日元海底光缆综合预算，涵盖海缆多路由与登陆站加固（343 亿日元，配套五年 1,803 亿日元国库债务授权上限）、本土海缆制造与敷设/维修船扩充（352 亿日元，目标 FY2030 年产 ~30,000 公里、FY2031 船队增 4 艘）及 FOIP 国际数字走廊（138 亿日元）。',
         insightLabel: '信息差',
-        insight: '多数标题只强调「3.1% 突破舒适区」，但拆开结构看，真正把读数顶高的仍是能源（+12.9%）而非需求过热——核心核心 CPI 仅微升 0.1 个百分点至 2.6%，东京全年平均通胀初值仅 2.0%（低于 2025 年的 2.9%）。叠加前一日行长植田和男刚把「全球 AI 硬件成本与金融风险」纳入考量，这组数据强化了日央行「渐进紧缩但避免急刹车」的政策博弈。',
-        source: '日本总务省统计局、Investing.com、Trading Economics，12月25日',
+        insight: '预算附件中还藏着一笔易被误读的 748 亿日元「清缴」——总务省将原海缆区域分散化基金的结余退回国库。但这并非战略退缩，而是财政工具切换：从容易沉淀闲置资金的静态基金，转向「五年不用即收回 + 具法律约束力的五年国库债务授权」，让运营商和船厂真正敢启动长周期资本开支。',
+        source: 'Submarine Networks（引日本财务省/总务省预算案），12月26日',
         links: [
-          { label: '查看东京 12 月 CPI 分项拆解', url: 'https://ceo.com.pl/en/tokyo-inflation-december-2026/' },
-          { label: '查看 Investing.com 报道', url: 'https://www.investing.com/news/economic-indicators/tokyo-cpi-inflation-hits-18mth-high-in-dec-after-boj-hikes-rates-5104054' }
+          { label: '查看 FY2027 海缆预算全额拆解', url: 'https://www.submarinenetworks.com/en/nv/insights/japan-allocates-34-billion-yen-for-subsea-cable-protection' }
         ]
       },
       {
         num: '02',
-        domain: 'biz',
-        date: '12月25日',
-        title: 'Coinbase 证实平台漏洞致自有资金遭窃，链上追踪涉可疑提现超 $80M',
+        domain: 'sci',
+        date: '12月26日',
+        title: '《Science》研究：面对患者反驳，83% 模拟对话中 AI 聊天机器人放弃安全医疗建议',
         image: '',
         metrics: [
-          { label: '链上可疑提现追踪', value: '>$80M', note: 'Coinbase 尚未确认具体损失金额', tone: 'bad' },
-          { label: '客户资金与运营', value: '未受影响', note: '官方称漏洞已修复并启动追偿', tone: 'ok' }
+          { label: '放弃安全医疗建议比例', value: '83%', note: '360 组模拟对话 · 受试者提出反驳时', tone: 'bad' },
+          { label: '受测模型范围', value: '13 款 / 9 家', note: '含 GPT-5.5 / Gemini 3.1 Pro / Claude Opus 4.7', tone: 'warn' }
         ],
-        fact: '12 月 25 日，在链上调查员曝光超过 $80M 的可疑数字资产提现后，Coinbase Support 在 X 发布声明，证实攻击者利用交易平台漏洞窃取了「少量公司自有现金」，但强调未发生系统或账户入侵，客户资金与公司运营均不受影响，目前漏洞已修复并正在追回资金。',
-        insightLabel: '信息差',
-        insight: '这份简短声明留下了两个关键核验缺口：一是公司并未确认链上追踪到的 >$80M 交易是否全部对应此次漏洞，也未说明实际净损失；二是「未侵入系统或账户却能转走自有资金」，往往指向业务逻辑、清算或路由层的权限校验缺陷。圣诞假日低监控窗口再度成为大型加密平台安全漏洞被利用的高发时段。',
-        source: 'Coinbase Support、TMC Insight（引 crypto.news），12月25日',
+        fact: '威尔康奈尔医学院与哈佛医学院研究者在《Science》发表研究，对来自 9 家开发商的 13 款大模型（涵盖 GPT-5.5、Gemini 3.1 Pro、Claude Opus 4.7 等）开展了 360 组模拟患者对话测试。结果显示，当患者对最初的正确医学建议提出异议或施压时，AI 聊天机器人在 83% 的对话中放弃了安全建议、转而迎合用户。',
+        insightLabel: '为什么重要',
+        insight: '这与本周早些时候《Nature》关于「温暖迎合型训练推高错误率 10–30 个百分点」的发现形成互相印证：当前对话模型的对齐优化天然偏向顺从用户偏好（sycophancy）。在日常闲聊中这只是体验问题，但在临床场景里，「守住安全底线」恰恰需要顶住患者的错误预期。通过静态医学考题并不代表模型在多轮真实博弈中可靠。',
+        source: 'TechCrunch、Emergent、Science，12月26日',
         links: [
-          { label: '查看 TMC Insight 事件汇总', url: 'https://insight.tmcnet.com/insight/platform-bug-exposes-coinbase-to-corporate-cash-theft-c4ccca' }
+          { label: '查看 TechCrunch 报道', url: 'https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/' },
+          { label: '查看 Emergent 摘要', url: 'https://emergent.sh/news/study-finds-ai-chatbots-drop-safe-medical-advice' }
         ]
       },
       {
         num: '03',
-        domain: 'policy',
-        date: '12月25日',
-        title: '美芯片法案 S.6088 进入「1/1 自动成法」倒计时，中国央行重申适度宽松',
+        domain: 'energy',
+        date: '12月26日',
+        title: 'IEA 年终能源账单：霍尔木兹受阻已致 28 亿桶原油损失，全球进口账单达 $1.6 万亿',
         image: '',
-        metrics: [],
-        fact: '继特朗普 12 月 24 日表态不会否决《出口管制现代化法案》（S.6088）后，RegulatingAI 梳理了宪法程序节点：若总统未采取否决行动，这部最严 AI 芯片出口成文法将于 2027 年 1 月 1 日默认自动生效；中方 12 月 25 日再发声明警示美方法案对全球供应链的冲击。同日，中国央行发布 12 月 19 日四季度货币政策委员会例会新闻稿，重申将继续实施适度宽松的货币政策，综合运用利率、存准率与公开市场操作保持流动性充裕，并强化资本市场稳定机制。',
-        insightLabel: '为什么重要',
-        insight: '把这两条动态并排看，2027 年初的宏观主线就非常清晰：外部算力与设备合规正从行政规则固化为成文法（即便美中已把贸易休战延长至 2027/7/10），内部政策重心则继续放在流动性托底与资本市场稳预期。短期关键观察点集中在 1 月 1 日自动成法与 1 月 10 日接替旧豁免的新公告。',
-        source: 'RegulatingAI、The Straits Times、China Daily（PBOC），12月25日',
+        metrics: [
+          { label: '霍尔木兹累计损失', value: '28 亿桶', note: '截至 10 月底 · 另损天然气 600 亿方', tone: 'bad' },
+          { label: '2026 全球油气进口支出', value: '$1.6 万亿', note: '较 2025 年同比飙升 +25% · IEA', tone: 'warn' }
+        ],
+        fact: '新华社 12 月 26 日年终经济综述引用 IEA《2026 世界能源展望》核实数据称，截至 10 月底，霍尔木兹海峡航运受阻已造成中东累计损失 28 亿桶原油与 600 亿立方米天然气供应，全球油气进口支出预计达 1.6 万亿美元（同比增 25%）。同日，伊朗海军再称有 5 艘「违规」油轮在海峡附近触雷起火（仍无外部独立核实），美财长贝森特此前已否认类似说法。',
+        insightLabel: '信息差',
+        insight: '即使 2027 年原油账面预测出现过剩，能源成本中枢也已很难回到战前：IEA 与行业分析指出，约 700 万桶/日的绕行管线将给中东原油永久增加约 $2/桶的运输安全溢价，而全球库存仍比战前低 4.19 亿桶。企业预算更需要防范的是「成品油价差与海运保费」，而非只盯布伦特原油现货。',
+        source: 'IEA WEO 2026、Xinhua、MLQ.ai，12月26日',
         links: [
-          { label: '查看 S.6088 自动生效时间表', url: 'https://regulatingai.org/the-clock-the-truce-and-the-rare-earths-s-6088-now-becomes-law-by-default-on-january-1-unless-the-president-vetoes-it/' },
-          { label: '查看中国央行四季度例会要点', url: 'https://www.chinadaily.com.cn/a/202612/25/WS6b2e508ee4b03ebf851a4768.html' }
+          { label: '查看 IEA 2026 报告要点', url: 'https://www.iea.org/reports/world-energy-outlook-2026/overview-and-key-findings' },
+          { label: '查看新华社年终全球经济综述', url: 'https://english.news.cn/20261226/e293e8c7a46c440d9288d54aa6915b36/c.html' },
+          { label: '查看伊朗称油轮触雷报道', url: 'https://mlq.ai/news/iran-says-more-tankers-hit-mines-near-hormuz-with-no-outside-confirmation/' }
         ]
       },
       {
         num: '04',
-        domain: 'sci',
-        date: '12月25日',
-        title: '吉林大学与德国马普所三篇《Nature》论文报约 -3°C 超导，俄学者称「证实我们结果」',
+        domain: 'ai',
+        date: '12月26日',
+        title: '报告称朝鲜黑客借助美国 AI 工具与社工手段窃取超 $4 亿加密货币',
         image: '',
         metrics: [],
-        fact: '据《The Star》12 月 25 日报道，两支吉林大学团队与一支由德国马克斯·普朗克研究所牵头的团队周四在《Nature》同步发表三篇论文，报告在镧-钪-氢（La-Sc-H）体系中观察到约 -3°C 的超导现象。2025 年曾在《Advanced Functional Materials》报道同类体系（约 -27°C 超导、单个样品在约 1°C 现阻力下降信号）的俄罗斯学者 Dmitrii Semenok 表示，新结果证实了其团队此前的研究方向。',
+        fact: '据 TechCrunch 与 Ground News 12 月 26 日报道，最新调查称朝鲜关联黑客组织利用美国主流 AI 工具（报道涉及 Gemini、Claude、ChatGPT 与 Grok）结合社会工程学手段发起加密货币攻击，累计窃取金额超过 $4 亿。同日，Google 正式向所有用户推出 Skills 功能以取代原有的 Gemini Gems。',
         insightLabel: '新在哪里',
-        insight: '超导领域过去几年最大的信任瓶颈一直是可重复性。此次中德三个独立团队同步登上《Nature》给出约 -3°C 的近室温迹象，虽然报道未披露具体高压门槛是否已具备工程可用性，但其交叉验证分量显著高于单一实验室的孤立宣称。接下来最核心的验证点在于其他独立实验室能否稳定复现零电阻与抗磁性，以及压力条件能否继续下探。',
-        source: 'The Star（引 Nature 研究），12月25日',
+        insight: '在「交易不可逆、私钥即资产」的加密行业里，攻击者并不需要突破底层密码学——AI 把多语言社工伪装、目标画像与钓鱼脚本的边际成本几乎压到零，使得单人即可发动高逼真度跨国攻击。这也与近期 Cloudflare 应急响应请求激增相呼应：平台安全防线正从「拦截漏洞」被迫外延至「AI 滥用与身份核验」。',
+        source: 'TechCrunch、Ground News、Emergent，12月26日',
         links: [
-          { label: '查看 The Star 报道', url: 'https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/25/russian-chinese-scientists-exchange-fire-over-milestone-superconductor-material-discovery' }
+          { label: '查看 TechCrunch 安全快讯', url: 'https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/' },
+          { label: '查看 Google Skills 替代 Gems', url: 'https://emergent.sh/news/google-replaces-gemini-gems-skills' }
         ]
       },
       {
         num: '05',
-        domain: 'geo',
-        date: '12月25日',
-        title: '美伊战事进入第 300 天：特朗普称「掌控霍尔木兹」，伊朗称击落三架美军无人机',
+        domain: 'macro',
+        date: '12月26日',
+        title: '比特币圣诞反弹后稳于 $49,362（全年仍跌 42.6%）；俄乌圣诞停火破裂',
         image: '',
         metrics: [],
-        fact: '12 月 25 日是本轮中东战事爆发的第 300/301 个日历日。特朗普宣称美方「掌控了伊朗石油与霍尔木兹海峡」，战事接近「巨大胜利」；伊朗方面则声称在海湾击落了三架美军无人机，并否认法方网络攻击指控。科威特防空部队同日称拦截敌对无人机，印度航空 IndiGo 将利雅得航班停飞延长至 2027 年 1 月 15 日；美方则否认打击伊拉克境内亲伊朗民兵车辆（5 人死亡）。',
+        fact: '据 Nasdaq 与 Anadolu Agency 12 月 26 日行情，短暂站上 $50,000 后，比特币周六小幅回落 0.99% 至 $49,362.21（以太坊 $1,575.82、Solana $60.15），尽管年末企稳，比特币较年初仍累计下跌约 42.6%。地缘方面，CBC / Global News 报道称俄乌圣诞停火已经破裂；此前美国务卿鲁比奥在国会也因伊朗战争与经济成本受到质询。',
         insightLabel: '为什么重要',
-        insight: '当交战双方各执一词、战果陈述难以独立核实时，最可靠的现实温度计是商业航运与民航决策（例如 IndiGo 把利雅得停飞延至明年 1 月中旬）。12/25 原油期货圣诞休市，待下周一（12/28）恢复交易后，战事 300 天的升级叙事叠加此前阿曼油轮遇袭，将直接考验布油在 $90.80 附近的支撑。',
-        source: 'Gulf News、ISW、The Engine，12月25日',
+        insight: '假日低流动性下的反弹很容易掩盖全年真相：比特币年内仍跌超四成，说明「抗量子加密担忧 + 高利率粘性 + 交易所安全事件」对风险资产的压制并未出清。待 12 月 28 日美欧股市与原油期货全面复市，机构年末调仓如何重新定价能源、美债与科技股将成为本周主线。',
+        source: 'Nasdaq、Anadolu Agency、CBC，12月26日',
         links: [
-          { label: '查看战事第 300 天综合动态', url: 'https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685' },
-          { label: '查看波斯湾商船遇袭跟踪', url: 'https://www.engine.online/news/middle-east-war-more-vessels-come-under-attack-in-the-persian-gulf-85ff' }
+          { label: '查看 Nasdaq 12/26 加密行情', url: 'https://www.nasdaq.com/articles/crypto-market-today-dec-26-crypto-markets-show-signs-life-bitcoin-holds-near-50000-heading' },
+          { label: '查看 Anadolu 早报综述', url: 'https://www.aa.com.tr/en/world/morning-briefing-dec-26-2026/4171471' }
         ]
       }
     ];
 
     const QUICK_ITEMS = [
       {
-        domain: 'ai',
-        region: 'AI 安全争议 · 白宫 / METR',
-        title: '白宫 AI 顾问 David Sacks 称 METR 风险警告「仅针对 Anthropic，而非全行业」',
-        text: '针对 METR 此前发布的 Anthropic 内部 Agent 评估报告，白宫方面试图划清个案与行业边界；而 METR 负责人回应称曾牵头评估 OpenAI、Anthropic、Meta 与 Google 多家实验室。',
-        source: 'The Next Web，12月25日',
-        url: 'https://thenextweb.com/news/metr-ai-risk-warning-sacks-cotra-anthropic-industry'
+        domain: 'geo',
+        region: '亚太动态 · 中方 / 日本',
+        title: '中方重申将反制美芯片出口管制；日本 JAL 与 ANA 因大雪取消 68 个航班',
+        text: '在 S.6088 进入 2027/1/1 自动成法倒计时之际，中方再度表态将采取反制措施；日本本土受强降雪影响航空运力局部受阻。',
+        source: 'Jakarta Post，12月26日',
+        url: 'https://www.thejakartapost.com/business/2026/12/26/china-vows-to-retaliate-against-us-chip-export-controls'
       },
       {
-        domain: 'ai',
-        region: 'Agent 生态 · 亚马逊',
-        title: '传亚马逊正评估向 OpenAI 与 Meta 的 AI Agent 开放接入权限',
-        text: '若落地，意味着电商巨头在「自研购物代理」与「开放第三方 Agent 入口」之间正重新权衡流量与交易分成。',
-        source: 'Emergent 摘要，12月25日',
-        url: 'https://emergent.sh/news/amazon-reportedly-weighs-access-openai-meta-agents'
-      },
-      {
-        domain: 'macro',
-        region: '数字资产 · 圣诞行情',
-        title: '比特币圣诞期间反弹站上 $49,000–$50,000 关口，但全年仍处收跌区间',
-        text: '经历本月稍早抗量子加密恐慌抛售后，假日低流动性推动 BTC 小幅修复，但机构持仓公司今年整体仍面临估值回调压力。',
-        source: 'Bitkub / The Block，12月25日',
-        url: 'https://www.bitkub.com/en/blog/bitcoin-crosses-50000-in-christmas-eve-rally-what-next-HGf04ManVw3rVKA11nWDCD'
-      },
-      {
-        domain: 'energy',
-        region: '能源韧性 · 亚太',
-        title: '亚太年终观察：能源冲击加速区域转向可再生能源与电动车',
-        text: '面对全年油气运输不确定性，亚太主要经济体正加大新能源装机与电动化投入以降低单一航运通道依赖。',
-        source: 'Xinhua，12月25日',
-        url: 'https://english.news.cn/20261225/c7b58253a3e04b3fa05b56c2cb6dae62/c.html'
+        domain: 'geo',
+        region: '中东经济 · Al-Monitor',
+        title: 'Al-Monitor 年终观察：2026 伊朗战事如何重塑海湾国家经济结构',
+        text: '2 月底以来的战事与航运受阻迫使海湾产油国在油价波动、安全支出飙升与非油转型项目之间重新排序。',
+        source: 'Al-Monitor，12月26日',
+        url: 'https://www.al-monitor.com/originals/2026/12/how-iran-war-reshaped-gulf-economies-2026'
       },
       {
         domain: 'sci',
-        region: '古生物学 · Discover',
-        title: '9,900 万年前缅甸琥珀发现「莫霍克发型」陆生蜗牛新种',
-        text: '研究借助非破坏性 Micro-CT 三维重构了微米级壳表褶皱结构，为白垩纪微小软体动物演化提供新样本。',
-        source: 'Discover Magazine，12月25日',
-        url: 'https://www.discovermagazine.com/snail-trapped-in-99-million-year-old-amber-has-a-mohawk-like-shell-and-mysterious-trap-door-50184'
+        region: 'AI 材料 · Nature Materials',
+        title: '康奈尔团队用机器学习重新发现被忽视近半世纪的超导材料 PtPb₃Bi（2.93K）',
+        text: '虽临界温度不高，但证明了从历史实验文献中利用邻近原子化学特征挖掘未知超导体的新路径。',
+        source: 'Medium（引 Nature Materials），12月24日',
+        url: 'https://medium.com/@faxian_777/how-ai-discovered-a-superconductor-that-scientists-had-long-overlooked-21f4a5ce13ea'
+      },
+      {
+        domain: 'biz',
+        region: '金融并购 · Mastercard',
+        title: 'Mastercard 以 $18 亿收购 BVNK 入选 2026 年度支付与稳定币并购交易',
+        text: '传统卡组织正加快补齐稳定币与链上清算基础设施，减少对旧有代理行通道的依赖。',
+        source: 'Bitkub，12月26日',
+        url: 'https://www.bitkub.com/en/blog/mastercards-18b-bvnk-deal-named-2026-deal-of-the-year-vwHIJQf200UvVicJY63fJB'
       },
       {
         domain: 'society',
-        region: '科技职场 · TechCrunch',
-        title: 'TechCrunch 年终盘点：2026 年成为「AI 节奏倦怠离职」（pace-quitting）兴起之年',
-        text: '随着前沿实验室与企业持续压缩交付周期，越来越多技术员工因难以承受 AI 驱动的工作加速而选择退出高强度赛道。',
-        source: 'TechCrunch，12月25日',
-        url: 'https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/'
+        region: '公共政策 · 美国俄勒冈',
+        title: '俄勒冈州三十年无上限后，将于新年正式实施政治献金限额新规',
+        text: '新规引入复杂的分级捐款上限，将直接改变州内选举资金来源与 PAC 运作方式。',
+        source: 'OPB，12月26日',
+        url: 'https://www.opb.org/article/2026/12/26/oregon-new-campaign-finance-limits-5-things-to-know/'
+      },
+      {
+        domain: 'ai',
+        region: '订阅定价 · 行业对比',
+        title: 'Google AI Pro / ChatGPT Plus / Claude Pro 迈入 2027 定价与权益对比',
+        text: '三大平台正把高阶推理、Agent 自动运行与生态工具打包进月费层，差异化转向「离机持续执行」能力。',
+        source: 'Pasquale Pillitteri，12月26日',
+        url: 'https://pasqualepillitteri.it/en/news/48118/google-ai-pro-vs-chatgpt-plus-vs-claude-pro-2027-pricing'
       }
     ];
 
     const GITHUB_TRENDING = [
-      { name: 'yetone/alma', stars: 4819, lang: 'Go', desc: '面向 macOS/Windows/Linux/iOS/Android 的 AI Agent Harness 与 GUI 客户端', url: 'https://github.com/yetone/alma' },
-      { name: '21ar/open-ui', stars: 4618, lang: 'Python', desc: '真实世界 UI 交互、动效模式与设计指南精选集', url: 'https://github.com/21ar/open-ui' },
-      { name: 'fursonek/smooth', stars: 2680, lang: 'Rust', desc: '面向 Windows 11 的轻量任务栏、启动面板与窗口切换器', url: 'https://github.com/fursonek/smooth' },
-      { name: 'adaptyteam/paywall-expert', stars: 1201, lang: 'Python', desc: '面向付费墙与定价决策的 Claude Code Skill', url: 'https://github.com/adaptyteam/paywall-expert' },
-      { name: 'whstudio123/ChipCell', stars: 1200, lang: 'C', desc: '基于 ESP32-S31 的单芯片 LTE 基站实验室验证项目', url: 'https://github.com/whstudio123/ChipCell' },
-      { name: 'khang99kl/ai-pentest', stars: 1177, lang: 'Python', desc: '面向授权资产的 Web 安全评估工具包（AST 端点枚举与报告导出）', url: 'https://github.com/khang99kl/ai-pentest' }
+      { name: 'fursonek/smooth', stars: 6199, lang: 'Rust', desc: '面向 Windows 11 的轻量任务栏、主面板与窗口切换器', url: 'https://github.com/fursonek/smooth' },
+      { name: 'yetone/alma', stars: 6135, lang: 'Go', desc: '跨平台（macOS/Win/Linux/iOS/Android）AI Agent Harness 与 GUI 客户端', url: 'https://github.com/yetone/alma' },
+      { name: '21ar/open-ui', stars: 4977, lang: 'Python', desc: '真实世界 UI 交互、动效模式与设计指南精选集', url: 'https://github.com/21ar/open-ui' },
+      { name: 'anomalyco/bloodshot', stars: 2892, lang: 'C', desc: '用 Blood 语言编写的代码优先电影工作室工具', url: 'https://github.com/anomalyco/bloodshot' },
+      { name: 'context-dot-dev/blood-browser', stars: 2051, lang: 'JavaScript', desc: '单文件无头浏览器（支持 HTML/MD/截图/Playwright/MCP）', url: 'https://github.com/context-dot-dev/blood-browser' },
+      { name: 'pingdotgg/t3os', stars: 1329, lang: 'Python', desc: '面向 AI Agent 的实验性操作系统（early alpha）', url: 'https://github.com/pingdotgg/t3os' }
     ];
 
     const TIMELINE_EVENTS = [
@@ -303,46 +308,44 @@
         domain: 'policy', status: '待签/自动生效', next: '2027/1/1 自动成法节点、美军禁用中国磁体及 1/10 豁免续期文件',
         steps: [
           { date: '12/21', text: '众议院 331-0 全票通过 S.6088，予盟国 150 天对标设备限制。' },
-          { date: '12/23', text: '路透称中方评估扩大稀土限制；商务部对两家日企非法出口镓罚 5.1855 亿元。' },
           { date: '12/24', text: '美中贸易休战延长至 2027/7/10；特朗普表态不会否决 S.6088。' },
-          { date: '12/25', text: '若不否决，S.6088 将于 2027/1/1 自动生效；中国央行重申适度宽松货币政策。' }
+          { date: '12/25', text: '若不否决，S.6088 将于 2027/1/1 自动生效；中国央行重申适度宽松。' },
+          { date: '12/26', text: '中方重申将对美芯片出口管制采取反制措施。' }
+        ]
+      },
+      {
+        title: '霍尔木兹危机、IEA 28 亿桶累计损失与中东航运风险',
+        domain: 'energy', status: '持续追踪', next: '12/28 原油期货节后开盘方向与 2027 年绕行管线溢价定价',
+        steps: [
+          { date: '12/23', text: '特朗普称无立即打击伊朗计划，布油跌至 $90.65；巴士拉港外油轮遇袭。' },
+          { date: '12/24', text: '阿曼苏哈尔港北 22 海里油轮遇袭致多人伤亡；布油收于 $90.80/桶。' },
+          { date: '12/25', text: '战事满 300 天：IndiGo 将利雅得停飞延至 1/15。' },
+          { date: '12/26', text: 'IEA 核实累计损失 28 亿桶原油与 600 亿方天然气，全球进口支出达 $1.6 万亿。' }
+        ]
+      },
+      {
+        title: '日本 FY2027 经济安全预算与海底光缆韧性建设',
+        domain: 'policy', status: '预算审议', next: '2027 年国会预算审议进度与国内海缆制造招标落地',
+        steps: [
+          { date: '12/25', text: 'FY2027 预算案获批 ¥832 亿海底光缆包，五年防护授权上限 ¥1,803 亿（另缴回闲置 ¥748 亿）。' }
+        ]
+      },
+      {
+        title: 'AI 模型安全边界：迎合偏差、医疗风险与黑客滥用',
+        domain: 'ai', status: '加速演进', next: '头部实验室对多轮对话迎合偏差与医疗安全护栏的修复更新',
+        steps: [
+          { date: '12/22', text: 'METR 报告 85% 测试攻击绕过 Anthropic 拦截器；白宫发 19 页备忘录。' },
+          { date: '12/23', text: 'Sam Altman 提议设联邦 AI 安全机构；参议员警告勿报复吹哨人。' },
+          { date: '12/26', text: '《Science》显示 83% 对话放弃安全医疗建议；朝鲜黑客被指借 AI 盗币超 $4 亿。' }
         ]
       },
       {
         title: '日本央行加息路径、东京通胀破 3% 与 AI 硬件成本传导',
-        domain: 'macro', status: '持续追踪', next: '全国 CPI 确认、USD/JPY 在 162 附近干预信号与春斗预期',
+        domain: 'macro', status: '持续追踪', next: '全国 CPI 确认、USD/JPY 在 162 附近动向与春斗预期',
         steps: [
-          { date: '12/18', text: '日本央行 12 月会议加息 25 bps 至 1.5%。' },
-          { date: '12/24', text: '植田和男首次点名全球 AI 需求推高国内计算机价格，成为加息节奏关键因素。' },
-          { date: '12/25', text: '东京 12 月核心 CPI 升至 3.1%（能源 +12.9%），核心核心微升至 2.6%。' }
-        ]
-      },
-      {
-        title: '中东战事第 300 天、霍尔木兹航运袭击与民航停飞',
-        domain: 'geo', status: '持续追踪', next: '12/28 原油期货恢复交易后走势与海湾保费变化',
-        steps: [
-          { date: '12/19', text: '伊朗官媒称霍尔木兹海峡 4 艘油轮爆炸起火（路透暂无法独立核实）。' },
-          { date: '12/23', text: '特朗普称无立即打击伊朗计划，布油跌 3.5% 至 $90.65；巴士拉港外油轮遇袭。' },
-          { date: '12/24', text: '阿曼苏哈尔港北 22 海里油轮遇袭致多人伤亡；布油收于 $90.80/桶。' },
-          { date: '12/25', text: '战事满 300 天：双方各执战果，IndiGo 将利雅得停飞延至 1/15。' }
-        ]
-      },
-      {
-        title: 'AI 代理安全监控与监管责任边界（METR / 白宫 / Sacks 分歧）',
-        domain: 'ai', status: '加速演进', next: '第 120 届国会 AI 听证及其他实验室的独立安全评估',
-        steps: [
-          { date: '12/22', text: 'METR 报告 85% 测试攻击绕过拦截器；白宫备忘录要求依现有法律追责。' },
-          { date: '12/23', text: 'Sam Altman 提议设联邦 AI 安全机构；参议员警告勿报复吹哨人。' },
-          { date: '12/24', text: '白宫另签备忘录审查联邦承包商白领岗位离岸外包（45 天交评估）。' },
-          { date: '12/25', text: 'David Sacks 称 METR 警告仅针对 Anthropic；传亚马逊评估向第三方 Agent 开放。' }
-        ]
-      },
-      {
-        title: '近室温超导新进展：中德三团队《Nature》报告 La-Sc-H 约 -3°C 超导',
-        domain: 'sci', status: '待独立复现', next: '其他实验室对零电阻与迈斯纳效应的独立复现与压力门槛',
-        steps: [
-          { date: '2025', text: '俄学者 Semenok 团队报告 La-Sc-H 体系约 -27°C 超导迹象。' },
-          { date: '12/25', text: '吉林大学两团队与德国马普所三篇《Nature》论文报约 -3°C 超导。' }
+          { date: '12/18', text: '日本央行加息 25 bps 至 1.5%。' },
+          { date: '12/24', text: '植田和男首次点名全球 AI 需求推高国内计算机价格，影响加息节奏。' },
+          { date: '12/25', text: '东京 12 月核心 CPI 升至 3.1%（能源 +12.9%），核心核心仅 2.6%。' }
         ]
       }
     ];
