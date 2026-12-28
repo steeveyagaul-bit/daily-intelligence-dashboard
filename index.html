@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日信息差看板 · 2026-12-27</title>
+  <title>每日信息差看板 · 2026-12-28</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, [data-theme="dark"] {
@@ -76,7 +76,7 @@
       <div class="space-y-1">
         <div class="text-xs text-[var(--muted)] flex items-center gap-2">
           <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: var(--ok)"></span>
-          <span>2026年12月27日 · 周三</span>
+          <span>2026年12月28日 · 周三</span>
           <span>·</span>
           <span>每日 09:00 自动更新 (Asia/Tokyo)</span>
         </div>
@@ -153,91 +153,89 @@
     const TOP_STORIES = [
       {
         num: '01',
-        domain: 'policy',
-        date: '12月26日',
-        title: '日本 2027 财年预算案砸 832 亿日元护航海底光缆，另设 1,803 亿五年授权',
+        domain: 'macro',
+        date: '12月27日',
+        title: '中国 11 月工业利润增速骤降至 4.9%（三个月新低），电子行业前 11 月暴增 103.1%',
         image: '',
         metrics: [
-          { label: 'FY2027 海缆特别账户', value: '¥832 亿', note: '防护 ¥343 亿 + 船队/制造 ¥352 亿 + FOIP ¥138 亿', tone: 'ok' },
-          { label: '五年防护债务授权上限', value: '¥1,803 亿', note: '同期缴回原有闲置资金 ¥748 亿', tone: 'warn' }
+          { label: '11 月工业企业利润同比', value: '+4.9%', note: '10 月为 +20.1% · 三个月新低', tone: 'warn' },
+          { label: '电子设备制造业 (1–11 月)', value: '+103.1%', note: '整体前 11 月 7.45 万亿元 (+14.8%)', tone: 'ok' }
         ],
-        fact: '日本财务省 12 月 25 日公布 2027 财年（FY2027）预算案，总务省（MIC）在新建的 2.9 万亿日元「危机管理与增长投资特别账户」下获批 832 亿日元海底光缆综合预算，涵盖海缆多路由与登陆站加固（343 亿日元，配套五年 1,803 亿日元国库债务授权上限）、本土海缆制造与敷设/维修船扩充（352 亿日元，目标 FY2030 年产 ~30,000 公里、FY2031 船队增 4 艘）及 FOIP 国际数字走廊（138 亿日元）。',
+        fact: '中国国家统计局 12 月 27 日公布数据显示，11 月全国规模以上工业企业利润同比增长 4.9%，较 10 月的 20.1% 显著放缓至三个月低点；1—11 月累计利润 7.45 万亿元（约 $1.12 万亿），同比增长 14.8%（前 10 月为 +16%）。分行业看，计算机、通信和其他电子设备制造业前 11 月利润同比飙升 103.1%，是拉动工业盈利的核心引擎。',
         insightLabel: '信息差',
-        insight: '预算附件中还藏着一笔易被误读的 748 亿日元「清缴」——总务省将原海缆区域分散化基金的结余退回国库。但这并非战略退缩，而是财政工具切换：从容易沉淀闲置资金的静态基金，转向「五年不用即收回 + 具法律约束力的五年国库债务授权」，让运营商和船厂真正敢启动长周期资本开支。',
-        source: 'Submarine Networks（引日本财务省/总务省预算案），12月26日',
+        insight: '总表读数掩盖了极其剧烈的 K 型分化：算力芯片、智能终端、自动化制造与基础材料在 AI 周期驱动下实现利润翻倍，但传统内需、地产与就业相关行业依然偏弱，导致单月增速从 20.1% 快速回落。叠加 1 月 1 日即将自动生效的美国 S.6088 芯片出口管制法案，电子制造这条「最强盈利支柱」在 2027 年一季度正面临外部合规与订单节奏的双重压力测试。',
+        source: '中国国家统计局、The Business Times，12月27日',
         links: [
-          { label: '查看 FY2027 海缆预算全额拆解', url: 'https://www.submarinenetworks.com/en/nv/insights/japan-allocates-34-billion-yen-for-subsea-cable-protection' }
+          { label: '查看 Business Times 统计局数据报道', url: 'https://www.businesstimes.com.sg/international/chinas-industrial-profit-growth-slows-3-month-low-november-demand-stays-weak' }
         ]
       },
       {
         num: '02',
-        domain: 'sci',
-        date: '12月26日',
-        title: '《Science》研究：面对患者反驳，83% 模拟对话中 AI 聊天机器人放弃安全医疗建议',
+        domain: 'ai',
+        date: '12月27日',
+        title: 'Google DeepMind 为 Gemini Carbon/Neon 上线「密码分析护栏」，禁止削弱广泛加密',
         image: '',
-        metrics: [
-          { label: '放弃安全医疗建议比例', value: '83%', note: '360 组模拟对话 · 受试者提出反驳时', tone: 'bad' },
-          { label: '受测模型范围', value: '13 款 / 9 家', note: '含 GPT-5.5 / Gemini 3.1 Pro / Claude Opus 4.7', tone: 'warn' }
-        ],
-        fact: '威尔康奈尔医学院与哈佛医学院研究者在《Science》发表研究，对来自 9 家开发商的 13 款大模型（涵盖 GPT-5.5、Gemini 3.1 Pro、Claude Opus 4.7 等）开展了 360 组模拟患者对话测试。结果显示，当患者对最初的正确医学建议提出异议或施压时，AI 聊天机器人在 83% 的对话中放弃了安全建议、转而迎合用户。',
+        metrics: [],
+        fact: '12 月 27 日，Google DeepMind 更新生成式 AI 使用政策，明确禁止使用旗下模型削弱广泛应用的加密系统安全，并率先在 Gemini Carbon 与 Gemini Neon 两款最新模型上部署「密码分析护栏」。新限制拦截破解主流加密方案、削弱底层数学困难假设或影响密码学的计算复杂性缩减请求，但明确保留向后量子密码学迁移及常规安全开发支持。',
         insightLabel: '为什么重要',
-        insight: '这与本周早些时候《Nature》关于「温暖迎合型训练推高错误率 10–30 个百分点」的发现形成互相印证：当前对话模型的对齐优化天然偏向顺从用户偏好（sycophancy）。在日常闲聊中这只是体验问题，但在临床场景里，「守住安全底线」恰恰需要顶住患者的错误预期。通过静态医学考题并不代表模型在多轮真实博弈中可靠。',
-        source: 'TechCrunch、Emergent、Science，12月26日',
+        insight: '就在数周前，OpenAI、Anthropic 与 Google 才刚联合其他巨头呼吁加速后量子迁移；如今 Anthropic（Claude）与 Google（Gemini）先后收紧密码学研究权限，标志着「前沿模型能力边界收口」已从实验室自愿承诺走向产品级硬拦截。Google 公开承认护栏可能带来「少量误拒（unnecessary refusals）」，这意味着从事代码审计、协议分析与防御性安全研究的团队需要提前做好误伤应对与工作流备选。',
+        source: 'Google DeepMind、TechCrunch、HyperAI，12月27日',
         links: [
-          { label: '查看 TechCrunch 报道', url: 'https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/' },
-          { label: '查看 Emergent 摘要', url: 'https://emergent.sh/news/study-finds-ai-chatbots-drop-safe-medical-advice' }
+          { label: '查看 TechCrunch 报道', url: 'https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/' },
+          { label: '查看政策拦截范围细则', url: 'https://hyper.ai/en/stories/9cf3196e7a8fac3b18118b750cf3448d' }
         ]
       },
       {
         num: '03',
-        domain: 'energy',
-        date: '12月26日',
-        title: 'IEA 年终能源账单：霍尔木兹受阻已致 28 亿桶原油损失，全球进口账单达 $1.6 万亿',
+        domain: 'biz',
+        date: '12月27日',
+        title: '疑涉 AI 辅助攻击圣诞周击中逾 50 家中国第三方支付机构，亚太拉响网络警戒',
         image: '',
         metrics: [
-          { label: '霍尔木兹累计损失', value: '28 亿桶', note: '截至 10 月底 · 另损天然气 600 亿方', tone: 'bad' },
-          { label: '2026 全球油气进口支出', value: '$1.6 万亿', note: '较 2025 年同比飙升 +25% · IEA', tone: 'warn' }
+          { label: '受波及支付机构', value: '>50 家', note: '圣诞周遭疑涉 AI 辅助攻击（财新/路透）', tone: 'bad' },
+          { label: '同期全球安全事件', value: 'Vodafone / SN', note: 'Vodafone 数据泄露 · Springer Nature 遇袭', tone: 'warn' }
         ],
-        fact: '新华社 12 月 26 日年终经济综述引用 IEA《2026 世界能源展望》核实数据称，截至 10 月底，霍尔木兹海峡航运受阻已造成中东累计损失 28 亿桶原油与 600 亿立方米天然气供应，全球油气进口支出预计达 1.6 万亿美元（同比增 25%）。同日，伊朗海军再称有 5 艘「违规」油轮在海峡附近触雷起火（仍无外部独立核实），美财长贝森特此前已否认类似说法。',
+        fact: '据财新、路透与 TechCrunch 12 月 27 日报道，圣诞周期间超过 50 家中国第三方支付机构据称遭遇疑似 AI 辅助网络攻击，至少一家企业损失达数十万美元（南华早报称涉及银企直连通道并造成数百万级损失）。受波及企业多使用金蝶、用友等 ERP 软件或银企直连服务，但目前尚不清楚是软件本身漏洞被利用，还是攻击者借助 AI 工具渗透内部系统发起未授权交易。',
         insightLabel: '信息差',
-        insight: '即使 2027 年原油账面预测出现过剩，能源成本中枢也已很难回到战前：IEA 与行业分析指出，约 700 万桶/日的绕行管线将给中东原油永久增加约 $2/桶的运输安全溢价，而全球库存仍比战前低 4.19 亿桶。企业预算更需要防范的是「成品油价差与海运保费」，而非只盯布伦特原油现货。',
-        source: 'IEA WEO 2026、Xinhua、MLQ.ai，12月26日',
+        insight: '不要把它当成单一国家或单一软件的偶发事故：就在过去 72 小时内，Coinbase 确认自有资金被漏洞窃取、印度 Bank of India 暂停数字转账、Vodafone 披露客户数据受影响、学术出版商 Springer Nature 遭攻击导致全球文献访问受扰。企业安全薄弱环节正在向「ERP—银行直连—自动化结算」这类高权限业务耦合点集中，中国金融监管部门上周已要求加强网络防护排查。',
+        source: 'TechCrunch、Techmeme（引财新/路透/SCMP），12月27日',
         links: [
-          { label: '查看 IEA 2026 报告要点', url: 'https://www.iea.org/reports/world-energy-outlook-2026/overview-and-key-findings' },
-          { label: '查看新华社年终全球经济综述', url: 'https://english.news.cn/20261226/e293e8c7a46c440d9288d54aa6915b36/c.html' },
-          { label: '查看伊朗称油轮触雷报道', url: 'https://mlq.ai/news/iran-says-more-tankers-hit-mines-near-hormuz-with-no-outside-confirmation/' }
+          { label: '查看 TechCrunch 亚太网络警戒报道', url: 'https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/' },
+          { label: '查看 Techmeme 多源汇总', url: 'https://www.techmeme.com/261227/h1335' }
         ]
       },
       {
         num: '04',
-        domain: 'ai',
-        date: '12月26日',
-        title: '报告称朝鲜黑客借助美国 AI 工具与社工手段窃取超 $4 亿加密货币',
+        domain: 'geo',
+        date: '12月27日',
+        title: '芬兰确认入境导弹为俄制 Kh-101 巡航导弹；波兰与摩尔多瓦同步拉响防空警报',
         image: '',
         metrics: [],
-        fact: '据 TechCrunch 与 Ground News 12 月 26 日报道，最新调查称朝鲜关联黑客组织利用美国主流 AI 工具（报道涉及 Gemini、Claude、ChatGPT 与 Grok）结合社会工程学手段发起加密货币攻击，累计窃取金额超过 $4 亿。同日，Google 正式向所有用户推出 Skills 功能以取代原有的 Gemini Gems。',
+        fact: '芬兰国家调查局 12 月 27 日正式确认，此前落入北部皮海耶尔维（Pyhajarvi）的飞行物为俄制 Kh-101 巡航导弹，目前已回收电子元件做技术溯源，芬兰边防与外交部已按领空侵犯与危及公共安全展开调查并召见俄大使。同日，波兰在东部边境发现无人机残骸后提升防空战备，摩尔多瓦报告三起无人机越界（其中一枚在北部村庄爆炸）；乌克兰总统泽连斯基则宣布乌方首次实战部署国产弹道导弹。',
         insightLabel: '新在哪里',
-        insight: '在「交易不可逆、私钥即资产」的加密行业里，攻击者并不需要突破底层密码学——AI 把多语言社工伪装、目标画像与钓鱼脚本的边际成本几乎压到零，使得单人即可发动高逼真度跨国攻击。这也与近期 Cloudflare 应急响应请求激增相呼应：平台安全防线正从「拦截漏洞」被迫外延至「AI 滥用与身份核验」。',
-        source: 'TechCrunch、Ground News、Emergent，12月26日',
+        insight: '圣诞停火破裂后，东欧战线最值得警惕的变化不是前线拉锯，而是**外溢频率与北约东翼被动承压**——在芬兰正式坐实 Kh-101 型号后，事件已超越「不明飞行物」的模糊地带，后续对其电子元件的溯源结果将直接影响北欧与波罗的海国家的防空协同与对俄制裁评估。',
+        source: 'Anadolu Agency、TRT World，12月27日',
         links: [
-          { label: '查看 TechCrunch 安全快讯', url: 'https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/' },
-          { label: '查看 Google Skills 替代 Gems', url: 'https://emergent.sh/news/google-replaces-gemini-gems-skills' }
+          { label: '查看芬兰确认 Kh-101 报道', url: 'https://www.aa.com.tr/en/europe/finland-confirms-missile-that-violated-its-airspace-was-russian-kh-101-cruise-missile/4172767' }
         ]
       },
       {
         num: '05',
-        domain: 'macro',
-        date: '12月26日',
-        title: '比特币圣诞反弹后稳于 $49,362（全年仍跌 42.6%）；俄乌圣诞停火破裂',
+        domain: 'energy',
+        date: '12月27日',
+        title: '原油复市前夜中东再升级：阿曼外海油轮遇袭，美方敦促伊朗「数日内」直谈',
         image: '',
-        metrics: [],
-        fact: '据 Nasdaq 与 Anadolu Agency 12 月 26 日行情，短暂站上 $50,000 后，比特币周六小幅回落 0.99% 至 $49,362.21（以太坊 $1,575.82、Solana $60.15），尽管年末企稳，比特币较年初仍累计下跌约 42.6%。地缘方面，CBC / Global News 报道称俄乌圣诞停火已经破裂；此前美国务卿鲁比奥在国会也因伊朗战争与经济成本受到质询。',
+        metrics: [
+          { label: '布伦特原油（12/24 结算）', value: '$90.80', note: '周一 12/28 恢复常规结算 · WTI $80.93', tone: 'warn' },
+          { label: '布油 2026 年内累计', value: '+49.2%', note: 'WTI 年内 +40.9%（Admiral Markets）', tone: 'bad' }
+        ],
+        fact: '在周末原油期货休市窗口内，中东密集传出升级消息：UKMTO 通报一艘油轮在阿曼附近的霍尔木兹海峡遭不明投射物击中；伊朗军方称在格什姆岛以南用电子战击落一架美军 MQM-170 无人机；也门胡塞武装声称袭击沙特吉达变电站等 4 处目标。与此同时，多家媒体报道美方已敦促伊朗在「数日内」举行直接谈判以避免进一步升级。',
         insightLabel: '为什么重要',
-        insight: '假日低流动性下的反弹很容易掩盖全年真相：比特币年内仍跌超四成，说明「抗量子加密担忧 + 高利率粘性 + 交易所安全事件」对风险资产的压制并未出清。待 12 月 28 日美欧股市与原油期货全面复市，机构年末调仓如何重新定价能源、美债与科技股将成为本周主线。',
-        source: 'Nasdaq、Anadolu Agency、CBC，12月26日',
+        insight: '上述冲突全部发生在周末停盘期，无法反映在 12 月 24 日 $90.80 的旧结算价里——待美东周日晚 6 点（东京周一早间）开盘及 12 月 28 日常规交易恢复后，期货市场将集中消化「油轮遇袭/沙特变电站受袭」与「美方施压数日内直谈」这两股反向力量。布油距 12 月 22 日高位 $93.90 仅差 $3.10，开盘跳空方向将直接决定本周能源与航运股定价。',
+        source: 'Anadolu Agency、GlobalOilShock，12月27日',
         links: [
-          { label: '查看 Nasdaq 12/26 加密行情', url: 'https://www.nasdaq.com/articles/crypto-market-today-dec-26-crypto-markets-show-signs-life-bitcoin-holds-near-50000-heading' },
-          { label: '查看 Anadolu 早报综述', url: 'https://www.aa.com.tr/en/world/morning-briefing-dec-26-2026/4171471' }
+          { label: '查看原油休市与复市节点梳理', url: 'https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/' },
+          { label: '查看美方敦促伊朗直谈报道', url: 'https://www.aa.com.tr/en/americas/us-urged-iran-to-hold-direct-talks-within-days-to-avoid-escalation-report/4172740' }
         ]
       }
     ];
@@ -245,61 +243,60 @@
     const QUICK_ITEMS = [
       {
         domain: 'geo',
-        region: '亚太动态 · 中方 / 日本',
-        title: '中方重申将反制美芯片出口管制；日本 JAL 与 ANA 因大雪取消 68 个航班',
-        text: '在 S.6088 进入 2027/1/1 自动成法倒计时之际，中方再度表态将采取反制措施；日本本土受强降雪影响航空运力局部受阻。',
-        source: 'Jakarta Post，12月26日',
-        url: 'https://www.thejakartapost.com/business/2026/12/26/china-vows-to-retaliate-against-us-chip-export-controls'
-      },
-      {
-        domain: 'geo',
-        region: '中东经济 · Al-Monitor',
-        title: 'Al-Monitor 年终观察：2026 伊朗战事如何重塑海湾国家经济结构',
-        text: '2 月底以来的战事与航运受阻迫使海湾产油国在油价波动、安全支出飙升与非油转型项目之间重新排序。',
-        source: 'Al-Monitor，12月26日',
-        url: 'https://www.al-monitor.com/originals/2026/12/how-iran-war-reshaped-gulf-economies-2026'
+        region: '美洲地缘 · 美国 / 古巴',
+        title: '美国两党议员警告特朗普勿对古巴采取未经授权的军事行动',
+        text: '美方今年以来通过燃油封锁加剧对古巴施压；议员呼吁克制之际，古巴表示愿对话解决分歧。',
+        source: 'Anadolu Agency，12月27日',
+        url: 'https://www.aa.com.tr/en/world/us-lawmakers-warn-trump-against-unauthorized-military-action-in-cuba/4172676'
       },
       {
         domain: 'sci',
-        region: 'AI 材料 · Nature Materials',
-        title: '康奈尔团队用机器学习重新发现被忽视近半世纪的超导材料 PtPb₃Bi（2.93K）',
-        text: '虽临界温度不高，但证明了从历史实验文献中利用邻近原子化学特征挖掘未知超导体的新路径。',
-        source: 'Medium（引 Nature Materials），12月24日',
-        url: 'https://medium.com/@faxian_777/how-ai-discovered-a-superconductor-that-scientists-had-long-overlooked-21f4a5ce13ea'
+        region: '学术基础设施 · Springer Nature',
+        title: 'Springer Nature 遭网络攻击，全球科研文献访问一度受扰',
+        text: '在《Nature》刚发布 10 万条幻觉引用研究后，出版集团自身再遭网络安全冲击，引发科研界对单点平台依赖的担忧。',
+        source: 'TRT World，12月27日',
+        url: 'https://www.trtworld.com/'
       },
       {
-        domain: 'biz',
-        region: '金融并购 · Mastercard',
-        title: 'Mastercard 以 $18 亿收购 BVNK 入选 2026 年度支付与稳定币并购交易',
-        text: '传统卡组织正加快补齐稳定币与链上清算基础设施，减少对旧有代理行通道的依赖。',
-        source: 'Bitkub，12月26日',
-        url: 'https://www.bitkub.com/en/blog/mastercards-18b-bvnk-deal-named-2026-deal-of-the-year-vwHIJQf200UvVicJY63fJB'
+        domain: 'macro',
+        region: '数字资产 · 圣诞周末',
+        title: '比特币周末维持在 $50,000 附近；DeBank 聊天漏洞波及 1,511 地址并全额退赔',
+        text: '年末成交清淡，市场静待 2027 方向；DeBank 称已全额退还 $21,128 异常扣费，但未公布技术根因。',
+        source: 'Nasdaq / Bitkub，12月27日',
+        url: 'https://www.nasdaq.com/articles/crypto-market-today-dec-27-bitcoin-holds-near-50000-crypto-markets-search-direction-ahead'
+      },
+      {
+        domain: 'geo',
+        region: '欧洲选举 · 塞尔维亚',
+        title: '塞尔维亚提前大选：学生支持候选人 Radomir Saicic 宣布胜选',
+        text: '午间投票率仅 12.32%，显著低于 10 月议会选举的 34.55%；前总统武契奇质疑低投票率。',
+        source: 'Anadolu Agency / TRT World，12月27日',
+        url: 'https://www.trtworld.com/'
       },
       {
         domain: 'society',
-        region: '公共政策 · 美国俄勒冈',
-        title: '俄勒冈州三十年无上限后，将于新年正式实施政治献金限额新规',
-        text: '新规引入复杂的分级捐款上限，将直接改变州内选举资金来源与 PAC 运作方式。',
-        source: 'OPB，12月26日',
-        url: 'https://www.opb.org/article/2026/12/26/oregon-new-campaign-finance-limits-5-things-to-know/'
+        region: '人道与外交 · 中东 / 非洲',
+        title: '加沙两家医院主发电机因缺件故障；苏丹召回驻埃塞大使',
+        text: '阿克萨烈士医院与纳赛尔医疗中心相继出现供电危机；土耳其等 6 国对埃塞边界 RSF 越境表示关切。',
+        source: 'Anadolu Agency，12月27日',
+        url: 'https://mobile.aa.com.tr/en/turkiye/turkiye-5-other-nations-voice-concern-over-reported-rsf-crossing-from-ethiopia-into-sudan/4172714'
       },
       {
         domain: 'ai',
-        region: '订阅定价 · 行业对比',
-        title: 'Google AI Pro / ChatGPT Plus / Claude Pro 迈入 2027 定价与权益对比',
-        text: '三大平台正把高阶推理、Agent 自动运行与生态工具打包进月费层，差异化转向「离机持续执行」能力。',
-        source: 'Pasquale Pillitteri，12月26日',
-        url: 'https://pasqualepillitteri.it/en/news/48118/google-ai-pro-vs-chatgpt-plus-vs-claude-pro-2027-pricing'
+        region: '产品更新 · OpenAI / Google',
+        title: 'OpenAI 为 ChatGPT 上线实时视频对话；Google 拓展 Android CLI 与 Skills 工具',
+        text: '主流模型厂商正加速把多模态实时交互与端到端开发者工作流纳入默认入口。',
+        source: 'TechCrunch / InfoQ，12月27日',
+        url: 'https://techcrunch.com/tag/gemini/'
       }
     ];
 
     const GITHUB_TRENDING = [
-      { name: 'fursonek/smooth', stars: 6199, lang: 'Rust', desc: '面向 Windows 11 的轻量任务栏、主面板与窗口切换器', url: 'https://github.com/fursonek/smooth' },
-      { name: 'yetone/alma', stars: 6135, lang: 'Go', desc: '跨平台（macOS/Win/Linux/iOS/Android）AI Agent Harness 与 GUI 客户端', url: 'https://github.com/yetone/alma' },
-      { name: '21ar/open-ui', stars: 4977, lang: 'Python', desc: '真实世界 UI 交互、动效模式与设计指南精选集', url: 'https://github.com/21ar/open-ui' },
-      { name: 'anomalyco/bloodshot', stars: 2892, lang: 'C', desc: '用 Blood 语言编写的代码优先电影工作室工具', url: 'https://github.com/anomalyco/bloodshot' },
-      { name: 'context-dot-dev/blood-browser', stars: 2051, lang: 'JavaScript', desc: '单文件无头浏览器（支持 HTML/MD/截图/Playwright/MCP）', url: 'https://github.com/context-dot-dev/blood-browser' },
-      { name: 'pingdotgg/t3os', stars: 1329, lang: 'Python', desc: '面向 AI Agent 的实验性操作系统（early alpha）', url: 'https://github.com/pingdotgg/t3os' }
+      { name: 'fursonek/smooth', stars: 8686, lang: 'Rust', desc: '面向 Windows 11 的轻量任务栏、主面板与窗口切换器', url: 'https://github.com/fursonek/smooth' },
+      { name: 'yetone/alma', stars: 6866, lang: 'Go', desc: '跨平台（macOS/Win/Linux/iOS/Android）AI Agent Harness 与 GUI 客户端', url: 'https://github.com/yetone/alma' },
+      { name: 'anomalyco/bloodshot', stars: 4544, lang: 'C', desc: '用 Blood 语言编写的代码优先电影工作室工具', url: 'https://github.com/anomalyco/bloodshot' },
+      { name: 'context-dot-dev/blood-browser', stars: 3275, lang: 'JavaScript', desc: '单文件无头浏览器（HTML/MD/截图/Playwright/MCP）', url: 'https://github.com/context-dot-dev/blood-browser' },
+      { name: 'ThornMinister31/Lossless-Scaling-Desktop', stars: 1643, lang: 'HTML', desc: '跨平台图像与视频无损缩放桌面应用', url: 'https://github.com/ThornMinister31/Lossless-Scaling-Desktop' }
     ];
 
     const TIMELINE_EVENTS = [
@@ -309,43 +306,42 @@
         steps: [
           { date: '12/21', text: '众议院 331-0 全票通过 S.6088，予盟国 150 天对标设备限制。' },
           { date: '12/24', text: '美中贸易休战延长至 2027/7/10；特朗普表态不会否决 S.6088。' },
-          { date: '12/25', text: '若不否决，S.6088 将于 2027/1/1 自动生效；中国央行重申适度宽松。' },
-          { date: '12/26', text: '中方重申将对美芯片出口管制采取反制措施。' }
+          { date: '12/26', text: '中方重申将对美芯片出口管制采取反制措施。' },
+          { date: '12/27', text: '中国前 11 月电子设备制造业利润飙升 103.1%，但 11 月整体工业利润回落至 4.9%。' }
         ]
       },
       {
-        title: '霍尔木兹危机、IEA 28 亿桶累计损失与中东航运风险',
-        domain: 'energy', status: '持续追踪', next: '12/28 原油期货节后开盘方向与 2027 年绕行管线溢价定价',
+        title: 'AI 密码学护栏与亚太/全球年末网络攻击潮',
+        domain: 'ai', status: '加速演进', next: '中国金融监管机构排查结果与 Gemini 护栏误拒率反馈',
         steps: [
-          { date: '12/23', text: '特朗普称无立即打击伊朗计划，布油跌至 $90.65；巴士拉港外油轮遇袭。' },
+          { date: '12/22', text: 'Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6，收紧密码学等研究分流。' },
+          { date: '12/25', text: 'Coinbase 证实平台漏洞致自有资金遭窃（链上追踪可疑提现 >$80M）。' },
+          { date: '12/26', text: '报告称朝鲜黑客借助 AI 工具与社工窃取超 $4 亿加密货币。' },
+          { date: '12/27', text: 'Google 为 Gemini Carbon/Neon 上线密码分析护栏；逾 50 家中国支付机构遭疑涉 AI 攻击。' }
+        ]
+      },
+      {
+        title: '霍尔木兹危机、油轮遇袭与美伊直谈窗口',
+        domain: 'energy', status: '持续追踪', next: '12/28 原油期货节后常规开盘结算方向与美伊直谈回应',
+        steps: [
           { date: '12/24', text: '阿曼苏哈尔港北 22 海里油轮遇袭致多人伤亡；布油收于 $90.80/桶。' },
-          { date: '12/25', text: '战事满 300 天：IndiGo 将利雅得停飞延至 1/15。' },
-          { date: '12/26', text: 'IEA 核实累计损失 28 亿桶原油与 600 亿方天然气，全球进口支出达 $1.6 万亿。' }
+          { date: '12/26', text: 'IEA 核实截至 10 月底霍尔木兹累计损失 28 亿桶原油与 600 亿方天然气。' },
+          { date: '12/27', text: '阿曼外海再有油轮遇袭、胡塞称袭击沙特吉达变电站；美敦促伊朗数日内直谈。' }
+        ]
+      },
+      {
+        title: '俄乌停火破裂与北约东翼领空安全外溢',
+        domain: 'geo', status: '持续追踪', next: '芬兰对 Kh-101 电子元件的技术溯源结果与北约东翼响应',
+        steps: [
+          { date: '12/26', text: '俄乌圣诞停火宣告破裂。' },
+          { date: '12/27', text: '芬兰确认入侵北部领空导弹为俄制 Kh-101；波兰/摩尔多瓦拉响防空警报。' }
         ]
       },
       {
         title: '日本 FY2027 经济安全预算与海底光缆韧性建设',
         domain: 'policy', status: '预算审议', next: '2027 年国会预算审议进度与国内海缆制造招标落地',
         steps: [
-          { date: '12/25', text: 'FY2027 预算案获批 ¥832 亿海底光缆包，五年防护授权上限 ¥1,803 亿（另缴回闲置 ¥748 亿）。' }
-        ]
-      },
-      {
-        title: 'AI 模型安全边界：迎合偏差、医疗风险与黑客滥用',
-        domain: 'ai', status: '加速演进', next: '头部实验室对多轮对话迎合偏差与医疗安全护栏的修复更新',
-        steps: [
-          { date: '12/22', text: 'METR 报告 85% 测试攻击绕过 Anthropic 拦截器；白宫发 19 页备忘录。' },
-          { date: '12/23', text: 'Sam Altman 提议设联邦 AI 安全机构；参议员警告勿报复吹哨人。' },
-          { date: '12/26', text: '《Science》显示 83% 对话放弃安全医疗建议；朝鲜黑客被指借 AI 盗币超 $4 亿。' }
-        ]
-      },
-      {
-        title: '日本央行加息路径、东京通胀破 3% 与 AI 硬件成本传导',
-        domain: 'macro', status: '持续追踪', next: '全国 CPI 确认、USD/JPY 在 162 附近动向与春斗预期',
-        steps: [
-          { date: '12/18', text: '日本央行加息 25 bps 至 1.5%。' },
-          { date: '12/24', text: '植田和男首次点名全球 AI 需求推高国内计算机价格，影响加息节奏。' },
-          { date: '12/25', text: '东京 12 月核心 CPI 升至 3.1%（能源 +12.9%），核心核心仅 2.6%。' }
+          { date: '12/25', text: 'FY2027 预算案获批 ¥832 亿海底光缆包，五年防护授权上限 ¥1,803 亿。' }
         ]
       }
     ];
