@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日信息差看板 · 2026-12-28</title>
+  <title>每日信息差看板 · 2026-12-29</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, [data-theme="dark"] {
@@ -76,7 +76,7 @@
       <div class="space-y-1">
         <div class="text-xs text-[var(--muted)] flex items-center gap-2">
           <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: var(--ok)"></span>
-          <span>2026年12月28日 · 周三</span>
+          <span>2026年12月29日 · 周三</span>
           <span>·</span>
           <span>每日 09:00 自动更新 (Asia/Tokyo)</span>
         </div>
@@ -153,89 +153,86 @@
     const TOP_STORIES = [
       {
         num: '01',
-        domain: 'macro',
-        date: '12月27日',
-        title: '中国 11 月工业利润增速骤降至 4.9%（三个月新低），电子行业前 11 月暴增 103.1%',
+        domain: 'geo',
+        date: '12月28日',
+        title: '美军空袭哈瓦那无人机与导弹设施，古巴驱逐美外交官并宣布断交',
         image: '',
-        metrics: [
-          { label: '11 月工业企业利润同比', value: '+4.9%', note: '10 月为 +20.1% · 三个月新低', tone: 'warn' },
-          { label: '电子设备制造业 (1–11 月)', value: '+103.1%', note: '整体前 11 月 7.45 万亿元 (+14.8%)', tone: 'ok' }
-        ],
-        fact: '中国国家统计局 12 月 27 日公布数据显示，11 月全国规模以上工业企业利润同比增长 4.9%，较 10 月的 20.1% 显著放缓至三个月低点；1—11 月累计利润 7.45 万亿元（约 $1.12 万亿），同比增长 14.8%（前 10 月为 +16%）。分行业看，计算机、通信和其他电子设备制造业前 11 月利润同比飙升 103.1%，是拉动工业盈利的核心引擎。',
-        insightLabel: '信息差',
-        insight: '总表读数掩盖了极其剧烈的 K 型分化：算力芯片、智能终端、自动化制造与基础材料在 AI 周期驱动下实现利润翻倍，但传统内需、地产与就业相关行业依然偏弱，导致单月增速从 20.1% 快速回落。叠加 1 月 1 日即将自动生效的美国 S.6088 芯片出口管制法案，电子制造这条「最强盈利支柱」在 2027 年一季度正面临外部合规与订单节奏的双重压力测试。',
-        source: '中国国家统计局、The Business Times，12月27日',
+        metrics: [],
+        fact: '12 月 28 日，美军对古巴首都哈瓦那港口的军事设施与海军船厂发动「精确空袭」，打击所谓无人机与导弹项目（多家报道称美军出动 F-35 投掷 32 枚精确制导武器、摧毁 4 座仓库）。这是 1961 年猪湾事件以来美国对古巴的首次直接军事打击。古巴总统迪亚斯-卡内尔称空袭造成 1 人受伤，古巴外长同日下令美国外交官离境并宣布断绝外交关系。特朗普在海湖庄园称军事目标已达成，并警告古巴「切勿报复」。',
+        insightLabel: '为什么重要',
+        insight: '此次行动打破了冷战结束以来西半球最敏感的军事红线，也直接叠加在美方今年初以来对古巴实施的燃油封锁之上。在伊朗战事已满 300 天、俄乌东翼导弹越界之际，美军开辟第三条地缘摩擦线已引发俄罗斯强烈谴责，并将迫使加勒比与拉美航运、航空及旅游保险重新计入战争风险溢价。',
+        source: 'CNN、The Guardian、PBS、OPB，12月28日',
         links: [
-          { label: '查看 Business Times 统计局数据报道', url: 'https://www.businesstimes.com.sg/international/chinas-industrial-profit-growth-slows-3-month-low-november-demand-stays-weak' }
+          { label: '查看 CNN 空袭详情汇总', url: 'https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk' },
+          { label: '查看 The Guardian 报道', url: 'https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration' },
+          { label: '查看美古断交与外交官驱逐报道', url: 'https://www.opb.org/article/2026/12/28/us-strikes-cuba-in-a-major-escalation-after-threatening-the-island-for-months/' }
         ]
       },
       {
         num: '02',
-        domain: 'ai',
-        date: '12月27日',
-        title: 'Google DeepMind 为 Gemini Carbon/Neon 上线「密码分析护栏」，禁止削弱广泛加密',
+        domain: 'policy',
+        date: '12月28日',
+        title: '特朗普反转：拒绝签字，但放行 S.6088 芯片出口管制法案不经签署自动成法',
         image: '',
         metrics: [],
-        fact: '12 月 27 日，Google DeepMind 更新生成式 AI 使用政策，明确禁止使用旗下模型削弱广泛应用的加密系统安全，并率先在 Gemini Carbon 与 Gemini Neon 两款最新模型上部署「密码分析护栏」。新限制拦截破解主流加密方案、削弱底层数学困难假设或影响密码学的计算复杂性缩减请求，但明确保留向后量子密码学迁移及常规安全开发支持。',
-        insightLabel: '为什么重要',
-        insight: '就在数周前，OpenAI、Anthropic 与 Google 才刚联合其他巨头呼吁加速后量子迁移；如今 Anthropic（Claude）与 Google（Gemini）先后收紧密码学研究权限，标志着「前沿模型能力边界收口」已从实验室自愿承诺走向产品级硬拦截。Google 公开承认护栏可能带来「少量误拒（unnecessary refusals）」，这意味着从事代码审计、协议分析与防御性安全研究的团队需要提前做好误伤应对与工作流备选。',
-        source: 'Google DeepMind、TechCrunch、HyperAI，12月27日',
+        fact: '12 月 28 日，特朗普在 Truth Social 上反转表态，宣布「不会签署」国会全票通过的《出口管制现代化法案》（S.6088），称其「没有必要且严重损害对华关系」，但明确表示会「放行这项立法推进」。此前他曾在 12 月 24 日向媒体表示将会签署。在没有行使否决权的情况下，S.6088 将不经总统签字自动成为法律，正式把高阶 AI 芯片、远程云端访问、盟国 150 天对标设备限制以及 10 年追诉时效（原为 5 年）固化为成文法。',
+        insightLabel: '信息差',
+        insight: '不要被「拒签」标题误导——由于参众两院全票通过（众议院 331-0，远超推翻否决所需的 2/3 门槛），特朗普的「拒签但放行」本质上是用政治姿态安抚中方与市场情绪，法律约束力与签字生效毫无差别。真正的观察焦点从「签不签」彻底转向 2027 年商务部 BIS 的执法尺度、10 年追诉期对企业与高校合规成本的影响，以及 1 月 10 日美中贸易休战新豁免文件的落地细节。',
+        source: 'AP、Legis1、Snell & Wilmer，12月28日',
         links: [
-          { label: '查看 TechCrunch 报道', url: 'https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/' },
-          { label: '查看政策拦截范围细则', url: 'https://hyper.ai/en/stories/9cf3196e7a8fac3b18118b750cf3448d' }
+          { label: '查看 Legis1 报道', url: 'https://legis1.com/news/ai-chip-export-bill-trump-wont-sign-but-it-will' },
+          { label: '查看律所对 10 年追诉期的解读', url: 'https://www.swlaw.com/publication/new-export-control-law-doubles-statute-of-limitations-and-increases-penalties-implications-for-companies-and-ma-practitioners/' }
         ]
       },
       {
         num: '03',
-        domain: 'biz',
-        date: '12月27日',
-        title: '疑涉 AI 辅助攻击圣诞周击中逾 50 家中国第三方支付机构，亚太拉响网络警戒',
+        domain: 'ai',
+        date: '12月28日',
+        title: '法庭文件曝光：7 名 OpenAI / Anthropic 研究员宣誓指控公司为发版降低安全标准',
         image: '',
-        metrics: [
-          { label: '受波及支付机构', value: '>50 家', note: '圣诞周遭疑涉 AI 辅助攻击（财新/路透）', tone: 'bad' },
-          { label: '同期全球安全事件', value: 'Vodafone / SN', note: 'Vodafone 数据泄露 · Springer Nature 遇袭', tone: 'warn' }
-        ],
-        fact: '据财新、路透与 TechCrunch 12 月 27 日报道，圣诞周期间超过 50 家中国第三方支付机构据称遭遇疑似 AI 辅助网络攻击，至少一家企业损失达数十万美元（南华早报称涉及银企直连通道并造成数百万级损失）。受波及企业多使用金蝶、用友等 ERP 软件或银企直连服务，但目前尚不清楚是软件本身漏洞被利用，还是攻击者借助 AI 工具渗透内部系统发起未授权交易。',
-        insightLabel: '信息差',
-        insight: '不要把它当成单一国家或单一软件的偶发事故：就在过去 72 小时内，Coinbase 确认自有资金被漏洞窃取、印度 Bank of India 暂停数字转账、Vodafone 披露客户数据受影响、学术出版商 Springer Nature 遭攻击导致全球文献访问受扰。企业安全薄弱环节正在向「ERP—银行直连—自动化结算」这类高权限业务耦合点集中，中国金融监管部门上周已要求加强网络防护排查。',
-        source: 'TechCrunch、Techmeme（引财新/路透/SCMP），12月27日',
+        metrics: [],
+        fact: '据路透社 12 月 28 日援引法庭文件报道，在美国四州总检察长 12 月 16 日起诉大型 AI 企业的诉讼中，7 名 OpenAI 与 Anthropic 的现任或前任研究员提交了宣誓声明（sworn declarations），指控公司为赶新品发布而削弱安全标准。其中 4 份声明点名 OpenAI 对齐负责人 Mia Glaese，一位前 Anthropic 研究员则称 CEO Dario Amodei 曾形容某内部安全标准「靠发夹和胶带勉强拼凑」。OpenAI CEO Sam Altman 力挺 Glaese；Anthropic 发言人否认相关指控，但表态支持法律强制的独立评估。',
+        insightLabel: '新在哪里',
+        insight: '过去一年关于 AI 实验室内部安全的争议大多停留在匿名爆料或辞职信，而这次第一次以具法律约束力的宣誓证词进入司法证据开示（discovery）。这为四个州检察长争取「法庭强制发版前独立审查」提供了首批内部书面抓手；接下来的核心节点在于法院是否会批准针对前沿模型发布的初步禁令（preliminary injunction）。',
+        source: 'Reuters、PYMNTS、AI Weekly，12月28日',
         links: [
-          { label: '查看 TechCrunch 亚太网络警戒报道', url: 'https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/' },
-          { label: '查看 Techmeme 多源汇总', url: 'https://www.techmeme.com/261227/h1335' }
+          { label: '查看 PYMNTS 法庭文件综述', url: 'https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/' },
+          { label: '查看 AI Weekly 关键细节拆解', url: 'https://aiweekly.co/alerts/openai-anthropic-researchers-allege-safety-cuts-in-court-filings' }
         ]
       },
       {
         num: '04',
-        domain: 'geo',
-        date: '12月27日',
-        title: '芬兰确认入境导弹为俄制 Kh-101 巡航导弹；波兰与摩尔多瓦同步拉响防空警报',
+        domain: 'macro',
+        date: '12月28日',
+        title: '空袭古巴与科技股回调拖累美股微跌；布油回落至 $90.43 附近',
         image: '',
-        metrics: [],
-        fact: '芬兰国家调查局 12 月 27 日正式确认，此前落入北部皮海耶尔维（Pyhajarvi）的飞行物为俄制 Kh-101 巡航导弹，目前已回收电子元件做技术溯源，芬兰边防与外交部已按领空侵犯与危及公共安全展开调查并召见俄大使。同日，波兰在东部边境发现无人机残骸后提升防空战备，摩尔多瓦报告三起无人机越界（其中一枚在北部村庄爆炸）；乌克兰总统泽连斯基则宣布乌方首次实战部署国产弹道导弹。',
-        insightLabel: '新在哪里',
-        insight: '圣诞停火破裂后，东欧战线最值得警惕的变化不是前线拉锯，而是**外溢频率与北约东翼被动承压**——在芬兰正式坐实 Kh-101 型号后，事件已超越「不明飞行物」的模糊地带，后续对其电子元件的溯源结果将直接影响北欧与波罗的海国家的防空协同与对俄制裁评估。',
-        source: 'Anadolu Agency、TRT World，12月27日',
+        metrics: [
+          { label: '标普 500（12/28 收盘）', value: '7,418.97', note: '-0.16% · 纳指 25,090.63 (-0.38%)', tone: 'warn' },
+          { label: '布伦特原油现货/期货', value: '$90.43', note: '-0.41% · WTI 跌至 $80.15/桶', tone: 'warn' }
+        ],
+        fact: '12 月 28 日圣诞节后首个常规交易日，受美军空袭古巴压低旅游股及芯片出口法案拖累大型科技股影响，美股温和收跌：标普 500 跌 11.96 点（-0.16%）至 7,418.97，道指跌 57.23 点（-0.1%）至 50,481.92，纳指跌 96.52 点（-0.38%）至 25,090.63，罗素 2000 跌 0.3%。能源方面，美元走强与美伊直谈预期抵消了空袭与油轮遇袭消息，布油小幅回落至 $90.43/桶附近，WTI 跌至 $80.15。',
+        insightLabel: '信息差',
+        insight: '在发生 1961 年以来首次对古巴直接打击、且芯片管制法案确认不经签字自动成法的当天，标普 500 仅微跌 0.16%、布油反而收低——这体现了年末低成交量以及三大美股指数全年仍录得 5%–8.4% 正收益带来的防御惯性。真正的宏观风险定价测试通常会延后到 1 月机构资金重新建仓时显现。',
+        source: 'AP News、LA Times、Trading Economics，12月28日',
         links: [
-          { label: '查看芬兰确认 Kh-101 报道', url: 'https://www.aa.com.tr/en/europe/finland-confirms-missile-that-violated-its-airspace-was-russian-kh-101-cruise-missile/4172767' }
+          { label: '查看 AP 美股收盘数据', url: 'https://www.10tv.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-monday-12282026/616-bf0364df-fbd1-4e0d-acad-fd63995496d4' },
+          { label: '查看国际油价复市走势', url: 'https://ukrmedia.news/en/economics/world-oil-prices-december-28-2026-brent-wti/' }
         ]
       },
       {
         num: '05',
-        domain: 'energy',
-        date: '12月27日',
-        title: '原油复市前夜中东再升级：阿曼外海油轮遇袭，美方敦促伊朗「数日内」直谈',
+        domain: 'sci',
+        date: '12月28日',
+        title: 'Springer Nature 遭网络攻击停摆四天，Nature 与 SpringerLink 本周分阶段恢复',
         image: '',
-        metrics: [
-          { label: '布伦特原油（12/24 结算）', value: '$90.80', note: '周一 12/28 恢复常规结算 · WTI $80.93', tone: 'warn' },
-          { label: '布油 2026 年内累计', value: '+49.2%', note: 'WTI 年内 +40.9%（Admiral Markets）', tone: 'bad' }
-        ],
-        fact: '在周末原油期货休市窗口内，中东密集传出升级消息：UKMTO 通报一艘油轮在阿曼附近的霍尔木兹海峡遭不明投射物击中；伊朗军方称在格什姆岛以南用电子战击落一架美军 MQM-170 无人机；也门胡塞武装声称袭击沙特吉达变电站等 4 处目标。与此同时，多家媒体报道美方已敦促伊朗在「数日内」举行直接谈判以避免进一步升级。',
+        metrics: [],
+        fact: '自 12 月 24 日发现网络安全事件以来，全球学术出版巨头 Springer Nature 旗下 Nature、SpringerLink、投稿审稿系统 SNAPP 及部分 DOI 解析持续离线至 12 月 28 日。公司宣布计划于 12 月 28 日当周分阶段恢复平台访问，但暂未给出全面恢复时间表，并称目前无证据显示底层研究记录受损。',
         insightLabel: '为什么重要',
-        insight: '上述冲突全部发生在周末停盘期，无法反映在 12 月 24 日 $90.80 的旧结算价里——待美东周日晚 6 点（东京周一早间）开盘及 12 月 28 日常规交易恢复后，期货市场将集中消化「油轮遇袭/沙特变电站受袭」与「美方施压数日内直谈」这两股反向力量。布油距 12 月 22 日高位 $93.90 仅差 $3.10，开盘跳空方向将直接决定本周能源与航运股定价。',
-        source: 'Anadolu Agency、GlobalOilShock，12月27日',
+        insight: '这起停摆直接影响了全球科研人员的文献查阅、稿件提交与同行评议节奏。结合过去一周逾 50 家中国支付机构遭袭、Coinbase 自有资金漏洞及 Vodafone 数据泄露，年末欧美长假窗口正成为攻击者针对高依赖度公共与商业基础设施集中发难的高发期，学术基础设施的离线冗余与备份机制面临重新审视。',
+        source: 'TMC Insight、AroundPrague、KBY，12月27–28日',
         links: [
-          { label: '查看原油休市与复市节点梳理', url: 'https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/' },
-          { label: '查看美方敦促伊朗直谈报道', url: 'https://www.aa.com.tr/en/americas/us-urged-iran-to-hold-direct-talks-within-days-to-avoid-escalation-report/4172740' }
+          { label: '查看 Springer Nature 恢复计划', url: 'https://insight.tmcnet.com/insight/cyber-outage-springer-nature-plans-phased-return-to-access-0f8581' },
+          { label: '查看 Nature 与 SNAPP 停摆影响', url: 'https://www.kbytechnologies.com/news-security/springer-nature-cyberattack-nature-springerlink-offline-december-2026' }
         ]
       }
     ];
@@ -243,105 +240,107 @@
     const QUICK_ITEMS = [
       {
         domain: 'geo',
-        region: '美洲地缘 · 美国 / 古巴',
-        title: '美国两党议员警告特朗普勿对古巴采取未经授权的军事行动',
-        text: '美方今年以来通过燃油封锁加剧对古巴施压；议员呼吁克制之际，古巴表示愿对话解决分歧。',
-        source: 'Anadolu Agency，12月27日',
-        url: 'https://www.aa.com.tr/en/world/us-lawmakers-warn-trump-against-unauthorized-military-action-in-cuba/4172676'
-      },
-      {
-        domain: 'sci',
-        region: '学术基础设施 · Springer Nature',
-        title: 'Springer Nature 遭网络攻击，全球科研文献访问一度受扰',
-        text: '在《Nature》刚发布 10 万条幻觉引用研究后，出版集团自身再遭网络安全冲击，引发科研界对单点平台依赖的担忧。',
-        source: 'TRT World，12月27日',
-        url: 'https://www.trtworld.com/'
-      },
-      {
-        domain: 'macro',
-        region: '数字资产 · 圣诞周末',
-        title: '比特币周末维持在 $50,000 附近；DeBank 聊天漏洞波及 1,511 地址并全额退赔',
-        text: '年末成交清淡，市场静待 2027 方向；DeBank 称已全额退还 $21,128 异常扣费，但未公布技术根因。',
-        source: 'Nasdaq / Bitkub，12月27日',
-        url: 'https://www.nasdaq.com/articles/crypto-market-today-dec-27-bitcoin-holds-near-50000-crypto-markets-search-direction-ahead'
-      },
-      {
-        domain: 'geo',
-        region: '欧洲选举 · 塞尔维亚',
-        title: '塞尔维亚提前大选：学生支持候选人 Radomir Saicic 宣布胜选',
-        text: '午间投票率仅 12.32%，显著低于 10 月议会选举的 34.55%；前总统武契奇质疑低投票率。',
-        source: 'Anadolu Agency / TRT World，12月27日',
-        url: 'https://www.trtworld.com/'
-      },
-      {
-        domain: 'society',
-        region: '人道与外交 · 中东 / 非洲',
-        title: '加沙两家医院主发电机因缺件故障；苏丹召回驻埃塞大使',
-        text: '阿克萨烈士医院与纳赛尔医疗中心相继出现供电危机；土耳其等 6 国对埃塞边界 RSF 越境表示关切。',
-        source: 'Anadolu Agency，12月27日',
-        url: 'https://mobile.aa.com.tr/en/turkiye/turkiye-5-other-nations-voice-concern-over-reported-rsf-crossing-from-ethiopia-into-sudan/4172714'
+        region: '亚太观察 · 日本 / 中国',
+        title: '日本新版防卫战略与创纪录 FY2027 预算引区域热议；CNA 盘点中国 2026 外交布局',
+        text: 'Asia Times 分析日本防卫扩张中的现实约束；CNA 梳理中方在 APEC 深圳峰会与多边博弈中的外交进展。',
+        source: 'Asia Times / CNA，12月28日',
+        url: 'https://asiatimes.com/2026/12/japans-new-defense-strategy-full-of-muscle-and-contradiction/'
       },
       {
         domain: 'ai',
-        region: '产品更新 · OpenAI / Google',
-        title: 'OpenAI 为 ChatGPT 上线实时视频对话；Google 拓展 Android CLI 与 Skills 工具',
-        text: '主流模型厂商正加速把多模态实时交互与端到端开发者工作流纳入默认入口。',
-        source: 'TechCrunch / InfoQ，12月27日',
-        url: 'https://techcrunch.com/tag/gemini/'
+        region: '安全趋势 · TechCrunch',
+        title: 'TechCrunch：2027 年 AI 给职场人带来的「礼物」可能是更多待修补的安全漏洞',
+        text: '随着 AI 辅助编码加速软件产出、同时降低漏洞挖掘门槛，企业安全团队在 2027 年将面临更大的修复积压。',
+        source: 'TechCrunch，12月28日',
+        url: 'https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/'
+      },
+      {
+        domain: 'ai',
+        region: '安全机制 · OpenAI',
+        title: 'OpenAI 探索用困惑度（perplexity）给 AI 研发「限速」，研究者指出明显盲点',
+        text: '该指标试图衡量模型预测与研发进度的失控风险，但学者认为它难以覆盖复杂多步 Agent 的隐蔽策略行为。',
+        source: 'TechCrunch，12月28日',
+        url: 'https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/'
+      },
+      {
+        domain: 'biz',
+        region: '资本市场 · 量子安全',
+        title: '量子安全基础设施公司 EigenQ 完成 SPAC 合并并在纳斯达克挂牌（EIGQ）',
+        text: '借近期后量子迁移热度升温，应用量子技术与网络安全交叉赛道迎来年末上市标的。',
+        source: 'PR Newswire，12月28日',
+        url: 'https://www.prnewswire.com/news-releases/eigenq-completes-business-combination-with-silicon-valley-acquisition-corp-announces-nasdaq-trading-commencement-302975456.html'
+      },
+      {
+        domain: 'sci',
+        region: '天体物理 · 香港大学',
+        title: '港大团队模拟揭示波动性暗物质如何扭曲宇宙光线，或助揭开暗物质面纱',
+        text: '研究展示了引力透镜光弧中的精细畸变特征，为下一代望远镜检验超轻暗物质模型提供了可观测判据。',
+        source: 'ScienceDaily，12月28日',
+        url: 'https://www.sciencedaily.com/releases/2026/12/261222065127.htm'
+      },
+      {
+        domain: 'policy',
+        region: '金融监管 · 美国 OCC',
+        title: '美国货币监理署（OCC）更新《社区再投资法》（CRA）小型银行资产门槛',
+        text: '年度通胀调整正式落地，影响 2027 年全美中小银行的社区信贷合规考核归类。',
+        source: 'OCC 官方公告，12月28日',
+        url: 'https://www.occ.treas.gov/news-issuances/bulletins/2026/bulletin-2026-68.html'
       }
     ];
 
     const GITHUB_TRENDING = [
-      { name: 'fursonek/smooth', stars: 8686, lang: 'Rust', desc: '面向 Windows 11 的轻量任务栏、主面板与窗口切换器', url: 'https://github.com/fursonek/smooth' },
-      { name: 'yetone/alma', stars: 6866, lang: 'Go', desc: '跨平台（macOS/Win/Linux/iOS/Android）AI Agent Harness 与 GUI 客户端', url: 'https://github.com/yetone/alma' },
-      { name: 'anomalyco/bloodshot', stars: 4544, lang: 'C', desc: '用 Blood 语言编写的代码优先电影工作室工具', url: 'https://github.com/anomalyco/bloodshot' },
-      { name: 'context-dot-dev/blood-browser', stars: 3275, lang: 'JavaScript', desc: '单文件无头浏览器（HTML/MD/截图/Playwright/MCP）', url: 'https://github.com/context-dot-dev/blood-browser' },
-      { name: 'ThornMinister31/Lossless-Scaling-Desktop', stars: 1643, lang: 'HTML', desc: '跨平台图像与视频无损缩放桌面应用', url: 'https://github.com/ThornMinister31/Lossless-Scaling-Desktop' }
+      { name: 'fursonek/smooth', stars: 10611, lang: 'Rust', desc: '面向 Windows 11 的轻量任务栏、主面板与窗口切换器', url: 'https://github.com/fursonek/smooth' },
+      { name: 'yetone/alma', stars: 7665, lang: 'Go', desc: '跨平台（macOS/Win/Linux/iOS/Android）AI Agent Harness 与 GUI 客户端', url: 'https://github.com/yetone/alma' },
+      { name: 'anomalyco/bloodshot', stars: 5874, lang: 'C', desc: '用 Blood 语言编写的代码优先电影工作室工具', url: 'https://github.com/anomalyco/bloodshot' },
+      { name: 'context-dot-dev/blood-browser', stars: 4251, lang: 'JavaScript', desc: '单文件无头浏览器（HTML/MD/截图/Playwright/MCP）', url: 'https://github.com/context-dot-dev/blood-browser' },
+      { name: 'canaone-ca/canada-one', stars: 1960, lang: 'JavaScript', desc: '加拿大生活服务迷你应用合集（交通/天气/本地指南）', url: 'https://github.com/canaone-ca/canada-one' },
+      { name: 'rysana-os/ftlc', stars: 1916, lang: 'C++', desc: '开源 C 与 C++ 编译器实现', url: 'https://github.com/rysana-os/ftlc' }
     ];
 
     const TIMELINE_EVENTS = [
       {
-        title: '美中贸易休战延期与《出口管制现代化法案》（S.6088）1/1 自动成法倒计时',
-        domain: 'policy', status: '待签/自动生效', next: '2027/1/1 自动成法节点、美军禁用中国磁体及 1/10 豁免续期文件',
+        title: '美军空袭哈瓦那无人机与导弹设施，古巴驱逐美外交官并断交',
+        domain: 'geo', status: '重大升级', next: '拉美多边组织回应、国会战争权力审议及航运/旅游保险变动',
         steps: [
-          { date: '12/21', text: '众议院 331-0 全票通过 S.6088，予盟国 150 天对标设备限制。' },
-          { date: '12/24', text: '美中贸易休战延长至 2027/7/10；特朗普表态不会否决 S.6088。' },
-          { date: '12/26', text: '中方重申将对美芯片出口管制采取反制措施。' },
-          { date: '12/27', text: '中国前 11 月电子设备制造业利润飙升 103.1%，但 11 月整体工业利润回落至 4.9%。' }
+          { date: '12/27', text: '美国两党议员警告勿对古巴采取未经授权的军事行动。' },
+          { date: '12/28', text: '美军精确空袭哈瓦那军事设施（1961 年以来首次）；古巴宣布驱逐美外交官并断交。' }
         ]
       },
       {
-        title: 'AI 密码学护栏与亚太/全球年末网络攻击潮',
-        domain: 'ai', status: '加速演进', next: '中国金融监管机构排查结果与 Gemini 护栏误拒率反馈',
+        title: '《出口管制现代化法案》（S.6088）拒签但自动成法',
+        domain: 'policy', status: '自动成法中', next: '商务部 BIS 执法细则、1/1 磁体禁令节点与 1/10 休战豁免新公告',
         steps: [
-          { date: '12/22', text: 'Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6，收紧密码学等研究分流。' },
-          { date: '12/25', text: 'Coinbase 证实平台漏洞致自有资金遭窃（链上追踪可疑提现 >$80M）。' },
-          { date: '12/26', text: '报告称朝鲜黑客借助 AI 工具与社工窃取超 $4 亿加密货币。' },
-          { date: '12/27', text: 'Google 为 Gemini Carbon/Neon 上线密码分析护栏；逾 50 家中国支付机构遭疑涉 AI 攻击。' }
+          { date: '12/21', text: '众议院 331-0 全票通过 S.6088，将追诉时效从 5 年翻倍至 10 年。' },
+          { date: '12/24', text: '美中贸易休战延长至 2027/7/10；特朗普当时称将会签署。' },
+          { date: '12/28', text: '特朗普反转称拒签但放行推进——法案将不经签字自动成法。' }
         ]
       },
       {
-        title: '霍尔木兹危机、油轮遇袭与美伊直谈窗口',
-        domain: 'energy', status: '持续追踪', next: '12/28 原油期货节后常规开盘结算方向与美伊直谈回应',
+        title: 'AI 安全治理进入司法证据阶段（四州诉讼 / 7 名研究员宣誓证词）',
+        domain: 'ai', status: '加速演进', next: '法院是否批准初步禁令及后续证据开示范围',
         steps: [
-          { date: '12/24', text: '阿曼苏哈尔港北 22 海里油轮遇袭致多人伤亡；布油收于 $90.80/桶。' },
-          { date: '12/26', text: 'IEA 核实截至 10 月底霍尔木兹累计损失 28 亿桶原油与 600 亿方天然气。' },
-          { date: '12/27', text: '阿曼外海再有油轮遇袭、胡塞称袭击沙特吉达变电站；美敦促伊朗数日内直谈。' }
+          { date: '12/16', text: '美国四个州总检察长联合起诉 OpenAI、Anthropic、Google、Meta 等。' },
+          { date: '12/22', text: 'METR 称 85% 测试攻击绕过 Anthropic 拦截器；Google 随后上线加密护栏。' },
+          { date: '12/28', text: '路透曝光 7 名 OpenAI/Anthropic 研究员提交宣誓证词指控降低安全标准。' }
         ]
       },
       {
-        title: '俄乌停火破裂与北约东翼领空安全外溢',
-        domain: 'geo', status: '持续追踪', next: '芬兰对 Kh-101 电子元件的技术溯源结果与北约东翼响应',
+        title: '2026 年末全球/亚太网络攻击潮（支付机构 / Springer Nature / Coinbase）',
+        domain: 'sci', status: '持续处置', next: 'Nature/SpringerLink 全面恢复时间与银企直连排查结果',
         steps: [
-          { date: '12/26', text: '俄乌圣诞停火宣告破裂。' },
-          { date: '12/27', text: '芬兰确认入侵北部领空导弹为俄制 Kh-101；波兰/摩尔多瓦拉响防空警报。' }
+          { date: '12/24', text: 'Springer Nature 发现安全事件，Nature 与 SpringerLink 随后下线。' },
+          { date: '12/25', text: 'Coinbase 证实平台漏洞致自有资金遭窃（链上可疑提现 >$80M）。' },
+          { date: '12/27', text: '逾 50 家中国第三方支付机构据报遭疑涉 AI 辅助攻击。' },
+          { date: '12/28', text: 'Springer Nature 宣布本周分阶段恢复访问。' }
         ]
       },
       {
-        title: '日本 FY2027 经济安全预算与海底光缆韧性建设',
-        domain: 'policy', status: '预算审议', next: '2027 年国会预算审议进度与国内海缆制造招标落地',
+        title: '霍尔木兹危机、原油 $90 关口拉锯与美伊直谈窗口',
+        domain: 'energy', status: '持续追踪', next: '伊朗对美方直谈要求的回应与 2027 年初机构原油持仓变化',
         steps: [
-          { date: '12/25', text: 'FY2027 预算案获批 ¥832 亿海底光缆包，五年防护授权上限 ¥1,803 亿。' }
+          { date: '12/26', text: 'IEA 核实截至 10 月底累计损失 28 亿桶原油与 600 亿方天然气。' },
+          { date: '12/27', text: '阿曼外海油轮遇袭、胡塞称袭击沙特吉达变电站；美敦促伊朗数日内直谈。' },
+          { date: '12/28', text: '美元走强与直谈预期压制油价，布油回落至 $90.43 附近，WTI 跌至 $80.15。' }
         ]
       }
     ];
