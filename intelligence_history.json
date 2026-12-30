@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29T09:00:00+09:00",
+  "updated_at": "2026-12-30T09:00:00+09:00",
   "scoring_weights": {
     "R": 0.30,
     "N": 0.25,
@@ -9,17 +9,60 @@
   },
   "tracked_events": [
     {
-      "event_id": "evt-us-cuba-strike-2026-12",
-      "title": "美军空袭哈瓦那无人机与导弹设施，古巴驱逐美外交官并断交",
-      "domain": "geo",
-      "status": "重大升级",
+      "event_id": "evt-ai-safety-governance-2026-12",
+      "title": "AI 安全治理进入司法与国会问责阶段（2/9 五巨头 CEO 听证）",
+      "domain": "ai",
+      "status": "重大节点已定",
       "credibility": "T1",
-      "score": { "R": 90, "N": 98, "I": 96, "U": 99, "S": 95.3 },
+      "score": { "R": 97, "N": 96, "I": 96, "U": 97, "S": 96.5 },
       "timeline": [
-        { "date": "2026-12-27", "update": "美国两党议员警告特朗普勿对古巴采取未经授权的军事行动；古巴称愿对话化解分歧。" },
-        { "date": "2026-12-28", "update": "美军对哈瓦那军事设施与海军船厂发动精确空袭（1961 年猪湾事件以来首次），古巴称 1 人受伤并下令美外交官离境、宣布断交；俄罗斯强烈谴责。" }
+        { "date": "2026-12-16", "update": "美国四个州总检察长联合起诉 OpenAI、Anthropic、Google、Meta 等大型 AI 企业。" },
+        { "date": "2026-12-28", "update": "路透曝光 7 名 OpenAI/Anthropic 现任与前任研究员提交宣誓证词，指控公司为抢发产品降低安全标准。" },
+        { "date": "2026-12-29", "update": "美众议院能源与商务委员会宣布：Altman、Amodei、Pichai、Zuckerberg、Musk 五位 CEO 将于 2027/2/9 出席 AI 安全听证会。" }
       ],
-      "next_checkpoint": "古巴与地区多边组织回应、美国国会关于战争权力授权的审议动向及航运/旅游保险变化"
+      "next_checkpoint": "2027/2/9 国会听证会及四州诉讼初步禁令（preliminary injunction）裁定"
+    },
+    {
+      "event_id": "evt-us-cuba-strike-2026-12",
+      "title": "美军空袭哈瓦那引发美古断交与联合国交锋",
+      "domain": "geo",
+      "status": "持续升级",
+      "credibility": "T1",
+      "score": { "R": 90, "N": 95, "I": 96, "U": 96, "S": 94.0 },
+      "timeline": [
+        { "date": "2026-12-28", "update": "美军对哈瓦那军事设施与海军船厂发动精确空袭（1961 年猪湾事件以来首次），古巴驱逐美外交官并宣布断交。" },
+        { "date": "2026-12-29", "update": "美方在联合国就空袭面临多国批评，中方警告勿走「危险道路」；特朗普仍强硬回应称空袭「完全正确」。" }
+      ],
+      "next_checkpoint": "拉美地区组织联合声明、美国国会战争权力审议及后续港口封锁动态"
+    },
+    {
+      "event_id": "evt-global-cyber-wave-2026-12",
+      "title": "年末学术与公共数字基础设施连环遭袭（Springer Nature / WoS / RISS）",
+      "domain": "sci",
+      "status": "持续处置",
+      "credibility": "T1",
+      "score": { "R": 96, "N": 95, "I": 93, "U": 96, "S": 95.0 },
+      "timeline": [
+        { "date": "2026-12-24", "update": "Springer Nature 发现安全事件，Nature 与 SpringerLink 下线。" },
+        { "date": "2026-12-25", "update": "Coinbase 证实平台漏洞致自有资金遭窃（链上可疑提现 >$80M）。" },
+        { "date": "2026-12-27", "update": "财新/路透报道逾 50 家中国第三方支付机构圣诞周遭疑涉 AI 辅助攻击。" },
+        { "date": "2026-12-29", "update": "韩国论文库 RISS 确认 55 万账户泄露，韩国签证门户 35.2 万申请曝光；Clarivate 旗下 Web of Science 因安全原因暂停新内容导入；台湾 MyData 疑 45.9 万户记录外泄。" }
+      ],
+      "next_checkpoint": "Nature / SpringerLink 全面恢复时间与 Web of Science 安全评估通报"
+    },
+    {
+      "event_id": "evt-hormuz-mideast-2026-12",
+      "title": "霍尔木兹危机、布油失守 $90 与美伊直谈拉锯",
+      "domain": "energy",
+      "status": "持续追踪",
+      "credibility": "T1",
+      "score": { "R": 90, "N": 86, "I": 94, "U": 92, "S": 90.4 },
+      "timeline": [
+        { "date": "2026-12-26", "update": "IEA WEO 2026 核实截至 10 月底霍尔木兹累计损失 28 亿桶原油与 600 亿方天然气。" },
+        { "date": "2026-12-28", "update": "节后复市布油回落至 $90.43/桶，WTI 跌至 $80.15。" },
+        { "date": "2026-12-29", "update": "尽管油轮袭扰未绝，美元走强与实物流仍存压制油价，布油跌破 $90 至 $88.96/桶，WTI 跌至 $78.70/桶；伊朗称解除制裁与封锁前拒绝直谈。" }
+      ],
+      "next_checkpoint": "12/30 EIA 美国周度原油库存数据与 2027 年初机构持仓方向"
     },
     {
       "event_id": "evt-us-chip-bill-2026-12",
@@ -27,69 +70,25 @@
       "domain": "policy",
       "status": "自动成法中",
       "credibility": "T1",
-      "score": { "R": 98, "N": 95, "I": 98, "U": 98, "S": 97.3 },
+      "score": { "R": 97, "N": 92, "I": 98, "U": 95, "S": 95.6 },
       "timeline": [
-        { "date": "2026-12-21", "update": "美众议院以 331-0 全票通过 S.6088，将 AI 芯片、远程云访问与盟国 150 天对标设备限制写入成文法，追诉期 5→10 年。" },
-        { "date": "2026-12-24", "update": "美中宣布贸易休战延长至 2027/7/10；特朗普当时表示将签署该法案。" },
-        { "date": "2026-12-28", "update": "特朗普在 Truth Social 反转称「不会签字，但放行法案推进」——无否决情况下 S.6088 将不经签字自动成法。" }
+        { "date": "2026-12-21", "update": "美众议院以 331-0 全票通过 S.6088，将追诉期从 5 年拉长至 10 年。" },
+        { "date": "2026-12-28", "update": "特朗普反转称「不会签字，但放行法案推进」——无否决情况下法案自动成法。" }
       ],
-      "next_checkpoint": "商务部 BIS 执法细则、1/1 美军禁用中国磁体节点，及接替 1/10 到期豁免的新公告"
-    },
-    {
-      "event_id": "evt-ai-safety-governance-2026-12",
-      "title": "AI 安全治理进入司法证据阶段（四州诉讼 / 7 名研究员宣誓证词）",
-      "domain": "ai",
-      "status": "加速演进",
-      "credibility": "T1",
-      "score": { "R": 96, "N": 96, "I": 94, "U": 95, "S": 95.3 },
-      "timeline": [
-        { "date": "2026-12-16", "update": "美国四个州总检察长联合起诉 OpenAI、Anthropic、Google、Meta 等大型 AI 企业。" },
-        { "date": "2026-12-22", "update": "METR 发布评估称 85% 测试攻击绕过 Anthropic 内部 Agent 拦截器；Google 随后上线 Gemini 密码分析护栏。" },
-        { "date": "2026-12-28", "update": "路透曝光 7 名 OpenAI/Anthropic 现任与前任研究员提交宣誓证词，指控公司为抢发产品降低安全标准。" }
-      ],
-      "next_checkpoint": "法院是否批准针对前沿模型发布的初步禁令（preliminary injunction）与后续证据开示"
-    },
-    {
-      "event_id": "evt-global-cyber-wave-2026-12",
-      "title": "2026 年末全球/亚太网络攻击潮（支付机构 / Springer Nature / Coinbase）",
-      "domain": "sci",
-      "status": "持续处置",
-      "credibility": "T1",
-      "score": { "R": 94, "N": 92, "I": 91, "U": 94, "S": 92.8 },
-      "timeline": [
-        { "date": "2026-12-24", "update": "全球学术出版商 Springer Nature 发现网络安全事件，Nature 与 SpringerLink 随后下线。" },
-        { "date": "2026-12-25", "update": "Coinbase 证实平台漏洞致自有资金遭窃（链上追踪涉可疑提现 >$80M）。" },
-        { "date": "2026-12-27", "update": "财新/路透报道逾 50 家中国第三方支付机构圣诞周遭疑涉 AI 辅助攻击。" },
-        { "date": "2026-12-28", "update": "Springer Nature 仍离线并宣布本周分阶段恢复（称暂未见研究记录受损）。" }
-      ],
-      "next_checkpoint": "Nature / SpringerLink 全面恢复时间与银企直连/ERP 排查结果"
-    },
-    {
-      "event_id": "evt-hormuz-mideast-2026-12",
-      "title": "霍尔木兹危机、原油 $90 关口拉锯与美伊直谈窗口",
-      "domain": "energy",
-      "status": "持续追踪",
-      "credibility": "T1",
-      "score": { "R": 90, "N": 86, "I": 94, "U": 92, "S": 90.4 },
-      "timeline": [
-        { "date": "2026-12-26", "update": "IEA WEO 2026 核实截至 10 月底霍尔木兹累计损失 28 亿桶原油与 600 亿方天然气。" },
-        { "date": "2026-12-27", "update": "阿曼外海再有油轮遇袭、胡塞称袭击沙特吉达变电站；美敦促伊朗「数日内」直谈。" },
-        { "date": "2026-12-28", "update": "节后首个常规交易日，美元走强与直谈预期压制油价，布油回落至 $90.43/桶附近，WTI 跌至 $80.15。" }
-      ],
-      "next_checkpoint": "伊朗对美方直接谈判要求的官方回应与 2027 年初机构原油持仓变化"
+      "next_checkpoint": "2027/1/1 美军禁用中国磁体节点、商务部 BIS 细则及 1/10 贸易休战豁免续期文件"
     }
   ],
   "weekly_review": {
-    "week": "2026-W53 (12/29 滚动更新)",
+    "week": "2026-W53 (12/30 滚动更新)",
     "top_trends": [
-      "美军空袭哈瓦那引发美古断交，西半球地缘风险与中东/东欧战线并列",
-      "特朗普「拒签但放行」S.6088，芯片出口长臂管制与 10 年追诉期正式固化为成文法",
-      "7 名研究员宣誓证词把 AI 安全争论首次推入司法强制审查与证据开示轨道"
+      "五大 AI 巨头 CEO 锁定 2027/2/9 众议院听证，美国 AI 安全问责从司法诉讼升级至国会立法线",
+      "年末全球学术基础设施遭受连环安全冲击（Springer Nature / Web of Science / RISS 55 万账户）",
+      "中国控光伏锂电产能 + 美国 $48 亿地热贷款要约，能源重心共同转向可控基荷电力与反内卷"
     ],
     "next_week_watch": [
-      "美古断交后续外交连锁反应与美国国会战争权力讨论",
-      "Springer Nature 旗下 Nature/SpringerLink 分阶段恢复访问进度",
-      "2027/1/1 美军禁用中国磁体节点与 1/10 美中贸易休战新豁免文件"
+      "12/30 EIA 原油库存报告与美股 2026 年最后两个交易日收官",
+      "2027/1/1 美军禁用中国磁体生效及 S.6088 自动成法法律节点确认",
+      "2027/1/10 美中贸易休战现行豁免通知到期及接替文件发布"
     ]
   }
 }
