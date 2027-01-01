@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-30T09:00:00+09:00",
+  "updated_at": "2027-01-01T09:00:00+09:00",
   "scoring_weights": {
     "R": 0.30,
     "N": 0.25,
@@ -9,86 +9,86 @@
   },
   "tracked_events": [
     {
+      "event_id": "evt-us-chip-bill-2026-12",
+      "title": "《出口管制现代化法案》（S.6088）与美军禁用中国磁体 1/1 节点落地",
+      "domain": "policy",
+      "status": "重大节点生效",
+      "credibility": "T1",
+      "score": { "R": 98, "N": 94, "I": 98, "U": 98, "S": 97.1 },
+      "timeline": [
+        { "date": "2026-12-21", "update": "美众议院以 331-0 全票通过 S.6088，将追诉期从 5 年拉长至 10 年。" },
+        { "date": "2026-12-28", "update": "特朗普反转称「不会签字，但放行法案推进」——无否决情况下法案自动成法。" },
+        { "date": "2026-12-31", "update": "特朗普签署 H.R. 8730《2026 年联网汽车安全法案》，锁定对华等四国联网汽车及技术 15 年禁令（至 2041/12/30）；同日宣布自 2027/1/1 起对精炼铜征收 15% 进口关税（2028 年升至 30%）。" },
+        { "date": "2027-01-01", "update": "美军 DFARS 禁用中国稀土磁体（及钽/钨）新合同规则与 S.6088 自动成法节点同步抵达。" }
+      ],
+      "next_checkpoint": "2027/1/10 中国稀土出口管制暂停期到期及美中贸易休战接替文件"
+    },
+    {
+      "event_id": "evt-hormuz-mideast-2026-12",
+      "title": "霍尔木兹危机与布油年末重返 $90（全年 +48.4%）",
+      "domain": "energy",
+      "status": "高度紧张",
+      "credibility": "T1",
+      "score": { "R": 92, "N": 91, "I": 96, "U": 97, "S": 93.8 },
+      "timeline": [
+        { "date": "2026-12-26", "update": "IEA WEO 2026 核实截至 10 月底霍尔木兹累计损失 28 亿桶原油与 600 亿方天然气。" },
+        { "date": "2026-12-29", "update": "美元走强压制油价，布油跌破 $90 至 $88.96/桶，WTI 跌至 $78.70/桶。" },
+        { "date": "2026-12-31", "update": "受《纽约时报》称特朗普权衡对伊新打击及伊朗声称霍尔木兹油轮触雷起火（未获独立核实）推动，布油单日暴涨 7.13% 收报 $90.33/桶（全年 +48.4%），WTI 收 $80.87/桶（全年 +40.8%）。" }
+      ],
+      "next_checkpoint": "白宫是否就对伊新打击作出决定及 2027 年初航运/保险费率变动"
+    },
+    {
+      "event_id": "evt-global-cyber-wave-2026-12",
+      "title": "年末全球关键基础设施连环网络袭击（Woolworths 损失 $6.47 亿 / Springer Nature）",
+      "domain": "biz",
+      "status": "持续处置",
+      "credibility": "T1",
+      "score": { "R": 96, "N": 95, "I": 94, "U": 95, "S": 95.1 },
+      "timeline": [
+        { "date": "2026-12-24", "update": "Springer Nature 发现安全事件，Nature 与 SpringerLink 下线。" },
+        { "date": "2026-12-29", "update": "Springer Nature 恢复 nature.com 与 SpringerLink 阅读下载（投稿系统待恢复）；韩国 RISS 确认 55 万账户泄露，Web of Science 暂停新内容导入。" },
+        { "date": "2026-12-31", "update": "澳洲最大超市 Woolworths 在 ASX 公告中确认 12/8–30 期间因网络攻击损失约 A$10 亿（US$6.47 亿）销售额，1,400 万客户记录受波及，预计 1 月恢复线上服务。" }
+      ],
+      "next_checkpoint": "Woolworths 线上业务 1 月恢复节点与 Springer Nature 投稿系统重开公告"
+    },
+    {
       "event_id": "evt-ai-safety-governance-2026-12",
       "title": "AI 安全治理进入司法与国会问责阶段（2/9 五巨头 CEO 听证）",
       "domain": "ai",
       "status": "重大节点已定",
       "credibility": "T1",
-      "score": { "R": 97, "N": 96, "I": 96, "U": 97, "S": 96.5 },
+      "score": { "R": 97, "N": 96, "I": 96, "U": 92, "S": 95.5 },
       "timeline": [
         { "date": "2026-12-16", "update": "美国四个州总检察长联合起诉 OpenAI、Anthropic、Google、Meta 等大型 AI 企业。" },
-        { "date": "2026-12-28", "update": "路透曝光 7 名 OpenAI/Anthropic 现任与前任研究员提交宣誓证词，指控公司为抢发产品降低安全标准。" },
-        { "date": "2026-12-29", "update": "美众议院能源与商务委员会宣布：Altman、Amodei、Pichai、Zuckerberg、Musk 五位 CEO 将于 2027/2/9 出席 AI 安全听证会。" }
+        { "date": "2026-12-29", "update": "美众议院能源与商务委员会宣布：Altman、Amodei、Pichai、Zuckerberg、Musk 五位 CEO 将于 2027/2/9 出席 AI 安全听证会。" },
+        { "date": "2027-01-01", "update": "主流 AI API 一月退场/调价潮启动（Gemini 3.8/3.6 Flash 促销今日结束，OpenAI GPT-4o 1/14 关停，Claude Opus 4.5 1/22 退役）。" }
       ],
-      "next_checkpoint": "2027/2/9 国会听证会及四州诉讼初步禁令（preliminary injunction）裁定"
+      "next_checkpoint": "2027/1/14 GPT-4o API 关停与 2027/2/9 国会听证会"
     },
     {
-      "event_id": "evt-us-cuba-strike-2026-12",
-      "title": "美军空袭哈瓦那引发美古断交与联合国交锋",
+      "event_id": "evt-russia-ukraine-truce-2026-12",
+      "title": "俄乌开启 48 小时新年停火并交换 700 名战俘",
       "domain": "geo",
-      "status": "持续升级",
+      "status": "短期观察",
       "credibility": "T1",
-      "score": { "R": 90, "N": 95, "I": 96, "U": 96, "S": 94.0 },
+      "score": { "R": 88, "N": 89, "I": 91, "U": 94, "S": 90.2 },
       "timeline": [
-        { "date": "2026-12-28", "update": "美军对哈瓦那军事设施与海军船厂发动精确空袭（1961 年猪湾事件以来首次），古巴驱逐美外交官并宣布断交。" },
-        { "date": "2026-12-29", "update": "美方在联合国就空袭面临多国批评，中方警告勿走「危险道路」；特朗普仍强硬回应称空袭「完全正确」。" }
+        { "date": "2026-12-31", "update": "俄乌在完成 700 名战俘交换后启动 48 小时新年停火，美方特使希望借此建立互信。" }
       ],
-      "next_checkpoint": "拉美地区组织联合声明、美国国会战争权力审议及后续港口封锁动态"
-    },
-    {
-      "event_id": "evt-global-cyber-wave-2026-12",
-      "title": "年末学术与公共数字基础设施连环遭袭（Springer Nature / WoS / RISS）",
-      "domain": "sci",
-      "status": "持续处置",
-      "credibility": "T1",
-      "score": { "R": 96, "N": 95, "I": 93, "U": 96, "S": 95.0 },
-      "timeline": [
-        { "date": "2026-12-24", "update": "Springer Nature 发现安全事件，Nature 与 SpringerLink 下线。" },
-        { "date": "2026-12-25", "update": "Coinbase 证实平台漏洞致自有资金遭窃（链上可疑提现 >$80M）。" },
-        { "date": "2026-12-27", "update": "财新/路透报道逾 50 家中国第三方支付机构圣诞周遭疑涉 AI 辅助攻击。" },
-        { "date": "2026-12-29", "update": "韩国论文库 RISS 确认 55 万账户泄露，韩国签证门户 35.2 万申请曝光；Clarivate 旗下 Web of Science 因安全原因暂停新内容导入；台湾 MyData 疑 45.9 万户记录外泄。" }
-      ],
-      "next_checkpoint": "Nature / SpringerLink 全面恢复时间与 Web of Science 安全评估通报"
-    },
-    {
-      "event_id": "evt-hormuz-mideast-2026-12",
-      "title": "霍尔木兹危机、布油失守 $90 与美伊直谈拉锯",
-      "domain": "energy",
-      "status": "持续追踪",
-      "credibility": "T1",
-      "score": { "R": 90, "N": 86, "I": 94, "U": 92, "S": 90.4 },
-      "timeline": [
-        { "date": "2026-12-26", "update": "IEA WEO 2026 核实截至 10 月底霍尔木兹累计损失 28 亿桶原油与 600 亿方天然气。" },
-        { "date": "2026-12-28", "update": "节后复市布油回落至 $90.43/桶，WTI 跌至 $80.15。" },
-        { "date": "2026-12-29", "update": "尽管油轮袭扰未绝，美元走强与实物流仍存压制油价，布油跌破 $90 至 $88.96/桶，WTI 跌至 $78.70/桶；伊朗称解除制裁与封锁前拒绝直谈。" }
-      ],
-      "next_checkpoint": "12/30 EIA 美国周度原油库存数据与 2027 年初机构持仓方向"
-    },
-    {
-      "event_id": "evt-us-chip-bill-2026-12",
-      "title": "《出口管制现代化法案》（S.6088）拒签但自动成法",
-      "domain": "policy",
-      "status": "自动成法中",
-      "credibility": "T1",
-      "score": { "R": 97, "N": 92, "I": 98, "U": 95, "S": 95.6 },
-      "timeline": [
-        { "date": "2026-12-21", "update": "美众议院以 331-0 全票通过 S.6088，将追诉期从 5 年拉长至 10 年。" },
-        { "date": "2026-12-28", "update": "特朗普反转称「不会签字，但放行法案推进」——无否决情况下法案自动成法。" }
-      ],
-      "next_checkpoint": "2027/1/1 美军禁用中国磁体节点、商务部 BIS 细则及 1/10 贸易休战豁免续期文件"
+      "next_checkpoint": "1/2 停火期满后前线是否恢复交火及后续换俘谈判"
     }
   ],
   "weekly_review": {
-    "week": "2026-W53 (12/30 滚动更新)",
+    "week": "2027-W01 (1/1 元旦更新)",
     "top_trends": [
-      "五大 AI 巨头 CEO 锁定 2027/2/9 众议院听证，美国 AI 安全问责从司法诉讼升级至国会立法线",
-      "年末全球学术基础设施遭受连环安全冲击（Springer Nature / Web of Science / RISS 55 万账户）",
-      "中国控光伏锂电产能 + 美国 $48 亿地热贷款要约，能源重心共同转向可控基荷电力与反内卷"
+      "美国对华经贸与供应链限制在岁末密集落地：15 年联网汽车禁令、15% 精炼铜关税、军用稀土磁体禁令与 S.6088 节点叠加",
+      "中东霍尔木兹风险年末再度推高布油至 $90.33（全年 +48.4%），美股以四连跌收官但全年维持正收益（标普 +6.14%）",
+      "澳洲 Woolworths $6.47 亿销售损失凸显年末网络攻击波已从学术与加密机构外溢至民生零售核心链条"
     ],
     "next_week_watch": [
-      "12/30 EIA 原油库存报告与美股 2026 年最后两个交易日收官",
-      "2027/1/1 美军禁用中国磁体生效及 S.6088 自动成法法律节点确认",
-      "2027/1/10 美中贸易休战现行豁免通知到期及接替文件发布"
+      "2027/1/2 俄乌 48 小时新年停火期满后的战局走向",
+      "2027/1/10 中国稀土出口管制暂停期到期及美中贸易休战接替文件",
+      "2027/1/14 OpenAI GPT-4o API 关停与开发者迁移进展"
     ]
   }
 }
