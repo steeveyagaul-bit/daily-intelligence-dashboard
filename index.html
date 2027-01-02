@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日信息差看板 · 2027-01-01</title>
+  <title>每日信息差看板 · 2027-01-02</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, [data-theme="dark"] {
@@ -76,7 +76,7 @@
       <div class="space-y-1">
         <div class="text-xs text-[var(--muted)] flex items-center gap-2">
           <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: var(--ok)"></span>
-          <span>2027年1月1日 · 周五</span>
+          <span>2027年1月2日 · 周六</span>
           <span>·</span>
           <span>每日 09:00 自动更新 (Asia/Tokyo)</span>
         </div>
@@ -153,175 +153,179 @@
     const TOP_STORIES = [
       {
             "num": "01",
-            "domain": "policy",
-            "date": "12月31日",
-            "title": "特朗普签署 H.R. 8730：锁定对华等四国联网汽车及技术 15 年禁令",
+            "domain": "ai",
+            "date": "1月1日",
+            "title": "纽约州《RAISE 法案》元旦生效：六大 AI 巨头须在 72 小时内上报重大安全事件",
             "image": "",
             "metrics": [
                   {
-                        "label": "主禁令到期日",
-                        "value": "2041/12/30",
-                        "note": "期满后可按 5 年周期无限续期",
-                        "tone": "bad"
+                        "label": "首批强制登记厂商",
+                        "value": "6 家巨头",
+                        "note": "OpenAI / Anthropic / Google / Meta / MSFT / SpaceX SI",
+                        "tone": "warn"
                   },
                   {
-                        "label": "覆盖范围",
-                        "value": "中俄伊朝 4 国",
-                        "note": "整车 + AI/无线通信/电池电子",
-                        "tone": "warn"
+                        "label": "事件上报时限 / 最高罚金",
+                        "value": "72 小时 / $300 万",
+                        "note": "首违最高 $100 万 · 后续每次 $300 万",
+                        "tone": "bad"
                   }
             ],
-            "fact": "白宫 12 月 31 日确认，特朗普已签署国会通过的 H.R. 8730《2026 年联网汽车安全法案》（Connected Vehicle Security Act of 2026），在联邦法律层面禁止与中国、俄罗斯、伊朗和朝鲜相关的联网汽车及关键软件硬件进入美国市场。主要禁令有效期至 2041 年 12 月 30 日，美国商务部长在国家安全评估、通报国会及公众咨询后可每次延长 5 年。中国外交部同日指责美方「将贸易武器化」。",
+            "fact": "2027 年 1 月 1 日，纽约州《负责任 AI 安全与教育法案》（RAISE Act）正式生效（伊利诺伊州同类法规亦同步落地）。州金融服务部下属 DIGIT 的公开登记册首批纳入 6 家「大型前沿开发者」（训练算力超 10²⁶ FLOPS 且上年总营收超 5 亿美元）：Anthropic、Google、Meta、Microsoft、OpenAI 以及埃隆·马斯克旗下 SpaceX Super Intelligence（原 xAI）。法规要求发布安全框架、透明度报告与季度灾难性风险摘要，并在确认发生重大安全事件后 72 小时内上报，由纽约州总检察长 ASSET 部门执法。",
             "insightLabel": "为什么重要",
-            "insight": "不同于此前可通过行政令随时调整的关税或 BIS 规则，H.R. 8730 把汽车与车端 AI/通信/BMS 电子供应链限制直接写入 15 年法定周期，即便跨党派政府更迭也难以逆转。更重要的是，法案虽对 Volvo/Polestar 等存在部分过渡安排，但全球跨国车企与 Tier-1 供应商必须在 2030 年代前完成面向北美市场的底层软件栈与电芯控制电子「去风险」剥离。",
-            "source": "Forbes、Al Jazeera、Axios、Anadolu Agency，12月31日",
+            "insight": "这是美国首个把「72 小时强制通报」写入州法的前沿模型监管机制。不同于联邦层面仍在博弈的 2/9 国会听证，RAISE Act 的合规义务虽仅直接绑定基础模型厂商，却会迅速通过新版 API 服务条款（异常行为报告、日志留存、模型监控与停用权）向下游应用团队传导；同时叠加 Anthropic 近期数据隐私审计风波，2027 年企业客户在闭源云端 API 与本地部署开源权重之间的架构权衡将明显加快。",
+            "source": "Fortune、Financial Times、The Straits Times、Times of India，1月1日",
             "links": [
                   {
-                        "label": "查看 Forbes 法案签署报道",
-                        "url": "https://www.forbes.com/sites/zacharyfolk/2026/12/31/trump-signs-chinese-car-ban-into-law/"
+                        "label": "查看 Fortune 报道",
+                        "url": "https://fortune.com/article/hochul-raise-act-ai-safety-72-hours-openai-google-spacex/"
                   },
                   {
-                        "label": "查看 Al Jazeera 报道",
-                        "url": "https://www.aljazeera.com/economy/2026/12/31/trump-signs-law-targeting-chinese-vehicle-technology-over-us-security-fears"
+                        "label": "查看 Financial Times 报道",
+                        "url": "https://www.ft.com/content/470ddea8-5ff0-41c5-9807-4b1a2f30723d?syn-25a6b1a6=1"
                   },
                   {
-                        "label": "查看中方回应（AA）",
-                        "url": "https://www.aa.com.tr/en/economy/china-accuses-us-of-weaponizing-trade-after-trump-signs-15-year-ban-on-chinese-cars/4176680"
+                        "label": "查看 The Straits Times 报道",
+                        "url": "https://www.straitstimes.com/world/united-states/new-yorks-new-ai-safety-law-requires-developers-to-report-critical-incidents-within-72-hours"
                   }
             ]
       },
       {
             "num": "02",
-            "domain": "macro",
-            "date": "12月31日",
-            "title": "特朗普宣布 1/1 起对精炼铜征 15% 关税；美股四连跌收官，标普全年涨 6.14%",
+            "domain": "policy",
+            "date": "1月1日",
+            "title": "美国五州密集宣布「网络紧急状态」，弗吉尼亚拨款 1,200 万美元应对 AI 驱动攻击",
             "image": "",
             "metrics": [
                   {
-                        "label": "标普 500（12/31 / 全年）",
-                        "value": "7,267 / +6.14%",
-                        "note": "单日 -0.90% · 纳指 24,493 (+5.38%)",
-                        "tone": "warn"
+                        "label": "宣布紧急状态的美国州",
+                        "value": "5 个州",
+                        "note": "MD / MO / KS / WY / VA · 45 天紧急期",
+                        "tone": "bad"
                   },
                   {
-                        "label": "精炼铜新关税（2027/1/1）",
-                        "value": "15% → 30%",
-                        "note": "2028 年翻倍 · FCX 单日大涨 +12.53%",
-                        "tone": "bad"
+                        "label": "Cloudflare 应急响应增幅",
+                        "value": "+3,000%",
+                        "note": "自 2026/12/1 以来 · 弗州批 $1,200 万",
+                        "tone": "warn"
                   }
             ],
-            "fact": "白宫公告宣布，自 2027 年 1 月 1 日起对进口精炼铜征收 15% 关税，并于 2028 年升至 30%，叠加对伊朗新打击担忧推高油价，冲击 2026 年最后一个交易日。12 月 31 日收盘：标普 500 跌 0.90% 至 7,267，道指跌 0.88% 至 49,521，纳指跌 0.96% 至 24,493；黄金涨 1.49% 至 $3,586.20，10 年期美债收益率 5.06%。美国本土铜企 Freeport-McMoRan（FCX）大涨 12.53%，航空股 JetBlue 重挫 13.13%。全年来看，三大股指均录得 2022 年以来最弱年度涨幅（标普 +6.14%、道指 +3.03%、纳指 +5.38%），个股分化剧烈——Moderna 暴涨 765%，而英伟达因 CEO 相关丑闻全年收跌 28%。",
+            "fact": "继马里兰、密苏里、堪萨斯与怀俄明四州之后，弗吉尼亚州州长 Abigail Spanberger 于 12 月 31 日签署第 27 号行政令宣布为期 45 天的网络紧急状态，动用最高 1,200 万美元应急资金、召集国民警卫队并暂时豁免常规政府采购规则。行政令援引 Cloudflare 数据称自 12 月 1 日以来应急响应求助激增 3,000%。1 月 1 日，弗州社会服务部证实其 TANF 救济金发放因袭击推迟 1 天，SNAP 粮食券（含 EBT 卡信息）数据亦遭访问。同日欧洲亦现同类事件：意大利托斯卡纳大区政府遭袭，导致医疗处方被迫改由手工处理、气象预报与文档系统停摆逾 24 小时。",
             "insightLabel": "信息差",
-            "insight": "市场在岁末同时消化「能源成本抬升 + 工业金属关税 + 5% 以上无风险利率」三重再通胀压力。铜价与精炼铜关税不仅利好美国本土矿企，更直接推高 AI 数据中心配电、电网改造与新能源制造的边际资本开支——2027 年企业盈利能否跑赢上游原材料与能源成本传导，将成为压制高估值科技股的关键变量。",
-            "source": "White House、CNN、Motley Fool、Mining.com，12月31日",
+            "insight": "市场过去一周多将年末安全事件视为 Springer Nature 或澳洲 Woolworths 等单点事故，但五州接连动用「州级紧急状态 + 国民警卫队 + 豁免常规采购」，标志着 AI 代理赋能的自动化攻击已正式冲击社保发放与地方医疗等民生公共底座。临时豁免采购流程是一个高度具体的业务信号：美国地方政府与公共卫生机构的应急安全预算与托管防御采购将在 2027 年一季度显著前置。",
+            "source": "The Guardian、Business Insider、Mashable、13News Now、TMC Insight，1月1日",
             "links": [
                   {
-                        "label": "查看白宫铜关税公告",
-                        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/"
+                        "label": "查看 The Guardian 报道",
+                        "url": "https://www.theguardian.com/us-news/2027/jan/01/virginia-state-of-emergency-cyber-threats"
                   },
                   {
-                        "label": "查看 CNN 2026 美股年度复盘",
-                        "url": "https://www.cnn.com/2026/12/31/investing/us-stock-market-2026"
+                        "label": "查看 Business Insider 报道",
+                        "url": "https://www.businessinsider.com/ai-cyberattack-state-of-emergency-virginia-2027-1"
                   },
                   {
-                        "label": "查看 12/31 收盘与个股明细",
-                        "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
+                        "label": "查看意大利托斯卡纳袭击报道",
+                        "url": "https://insight.tmcnet.com/insight/cyberattack-disrupts-health-and-weather-services-in-tuscany-dd16a3"
                   }
             ]
       },
       {
             "num": "03",
-            "domain": "energy",
-            "date": "12月31日",
-            "title": "布油年末单日暴涨 7.13% 重返 $90.33（全年 +48.4%），霍尔木兹危机持续发酵",
+            "domain": "geo",
+            "date": "1月1日",
+            "title": "美情报主管致信国会披露古巴无人机项目细节，但承认「无紧迫袭击证据」",
             "image": "",
-            "metrics": [
-                  {
-                        "label": "布伦特原油（12/31 结算）",
-                        "value": "$90.33/桶",
-                        "note": "单日 +7.13% · 较 2025 年底 +48.4%",
-                        "tone": "bad"
-                  },
-                  {
-                        "label": "WTI 原油（12/31 结算）",
-                        "value": "$80.87/桶",
-                        "note": "全年 +40.8% · 12 月至少 22 艘船遇袭",
-                        "tone": "warn"
-                  }
-            ],
-            "fact": "在 2026 年最后一个交易日，受《纽约时报》报道特朗普正权衡对伊朗发动新一轮打击、以及伊朗国家媒体宣称霍尔木兹海峡多艘油轮触雷起火（路透注：美方此前曾质疑类似说法，本轮消息暂未获独立核实）双重刺激，布伦特原油期货结算价暴涨 $6.01（+7.13%）至 $90.33/桶，全年较 2025 年底（$60.85）大涨 48.4%（年度最高收盘价为 3 月 31 日的 $118.35）；WTI 收于 $80.87/桶，全年涨 40.8%。联合海事信息中心（JMIC）将霍尔木兹威胁维持在「危急」级别，并记录 12 月至少发生 22 起船只遇袭事件。",
+            "metrics": [],
+            "fact": "1 月 1 日公开的一封日期为 2026 年 12 月 31 日的联合信函显示，四名美国情报负责人向国会详述了古巴无人机与导弹项目扩张及与中国、俄罗斯、伊朗的技术关联，但评估中未提供哈瓦那正准备对美发动「紧迫袭击」的证据。信函公布之际，特朗普在 NBC 采访中仍表示正权衡对古巴和伊朗发动进一步军事打击。新一届国会众议院民主党人 Jim Himes 预告下周将听取闭门简报，并计划推动战争权力表决。",
             "insightLabel": "为什么重要",
-            "insight": "仅隔两天（12/29 布油刚失守 $90 至 $88.96），一条白宫权衡新打击的消息就瞬间抹平回调，说明 $85–$90 区间内市场对霍尔木兹中枢中断风险仍保留极高的地缘溢价。值得注意的是，能源炼化企业（如 Valero、Marathon Petroleum）全年涨幅达 133%，远超原油本身，反映出「中东供应缺口 + 航线绕行」对成品油裂解价差的放大效应仍在持续。",
-            "source": "Clash Report、Anadolu Agency、CBC News、CEO Economy，12月31日",
+            "insight": "这封书面评估直接暴露了 12 月 28 日美军空袭哈瓦那船厂的法理裂缝——白宫此前援引「消除对美本土直接威胁」定性行动，但情报界并未背书存在紧迫攻击意图。随着新一届民主党掌控两院的国会履职，下周的闭门简报与战争权力投票不仅关乎美古关系，更将成为能否给特朗普在霍尔木兹海峡与加勒比海同时推进军事升级画上政治红线的首次实战检验。",
+            "source": "RFE/RL、Storm Media、Clash Report，1月1日",
             "links": [
                   {
-                        "label": "查看布油 2026 全年复盘",
-                        "url": "https://clashreport.com/focus/articles/brent-s-war-year-iran-conflict-drives-oil-to-a-118-35-closing-high-in-2026-g6qzx4a2ssa"
+                        "label": "查看 RFE/RL 情报信函报道",
+                        "url": "https://www.rferl.org/a/cuba-attack-russia-iran-china-drone-intelligence/33931807.html"
                   },
                   {
-                        "label": "查看 CBC 伊朗战事警告报道",
-                        "url": "https://www.cbc.ca/news/world/iran-war-trump-strikes-9.7477890"
+                        "label": "查看 Storm Media 详细梳理",
+                        "url": "https://world.storm.mg/articles/1196734"
+                  },
+                  {
+                        "label": "查看 NBC 打击表态摘要",
+                        "url": "https://clashreport.com/world/articles/trump-tells-nbc-news-he-is-considering-further-strikes-on-cuba-and-iran-hfx15dkmeq9"
                   }
             ]
       },
       {
             "num": "04",
-            "domain": "geo",
-            "date": "12月31日–1月1日",
-            "title": "俄乌交换 700 名战俘开启 48 小时新年停火；美军禁用中国稀土磁体今日生效",
+            "domain": "biz",
+            "date": "1月1日",
+            "title": "比亚迪 2026 全年销量 460.6 万辆几近持平（+0.07%），海外出口首破 185 万辆",
             "image": "",
-            "metrics": [],
-            "fact": "地缘方面呈现冷暖交错：东欧线，俄乌在 12 月 31 日完成 700 名战俘交换后进入 48 小时新年停火，美方特使希望借短暂停火建立后续谈判互信。美中科技与资源线，1 月 1 日迎来双重法定节点：五角大楼依据 DFARS 新规正式禁止新签国防合同使用中国来源稀土磁体（及钽、钨），同时众议院此前 331-0 通过、特朗普放行不否决的《出口管制现代化法案》（S.6088）同步步入自动成法窗口。",
+            "metrics": [
+                  {
+                        "label": "2026 全年总销量 / 同比",
+                        "value": "460.6 万 / +0.07%",
+                        "note": "较 2025 年仅多 3,338 辆 · 6 年最慢",
+                        "tone": "warn"
+                  },
+                  {
+                        "label": "海外乘用车及皮卡销量",
+                        "value": "185.3 万辆",
+                        "note": "同比 +76.5%（上年 +150.7%）· 占总销量约 40%",
+                        "tone": "ok"
+                  }
+            ],
+            "fact": "比亚迪 1 月 1 日公布数据显示，2026 年全年新能源汽车总销量为 4,605,774 辆，仅较 2025 年增加 3,338 辆（+0.07%），创 6 年来最慢年度增速。其中海外销量达 1,852,552 辆（12 月单月 172,662 辆），首次突破 180 万辆并占总销量约 40%，但出口增速从上一年的 150.7% 大幅放缓至 76.5%。背景是 2026 年前 11 个月中国汽车市场整体下滑 22%，乘联会（PCA）预计 2027 年国内市场仅温和复苏 3%。",
             "insightLabel": "信息差",
-            "insight": "中国掌握全球约 94% 的永磁体产能，而多家防务供应商坦言新建非中国稀土矿山与冶炼产线周期长达数年——因此五角大楼 1 月 1 日禁令落地后，短期内仍大概率依赖个案豁免（waiver）来避免导弹与发动机断供。真正更紧迫的博弈时钟在 9 天后：中国针对 7 种稀土与永磁体的出口管制暂停期将于 2027 年 1 月 10 日到期，届时中方如何回应 S.6088 与汽车禁令将直接决定一季度关键矿产价格。",
-            "source": "CBC News、AP、CSIS、Baker McKenzie、Investing.com，12月29日–31日",
+            "insight": "标题上「海外出口首破 185 万」很亮眼，但拆解口径后暴露出「国内失速 + 出口增速近乎腰斩」的双重减速。在美方刚签署有效期至 2041 年底的 15 年联网汽车禁令、欧盟壁垒高企的夹击下，比亚迪 2027 年若要冲刺路透报道的「250 万辆以上出口目标」，关键变量已从整车海运转向欧洲本地化产能落地与智驾软件溢价。紧随其后的特斯拉 Q4 交付报告（一致预期约 47.7 万辆，高盛看 51 万辆）将是对比全球电车冷暖的下一个关键指标。",
+            "source": "Forbes Middle East、CarNewsChina、CnEVPost、Briefs Finance，1月1日",
             "links": [
                   {
-                        "label": "查看 CBC 俄乌新年停火报道",
-                        "url": "https://www.cbc.ca/news/world/russia-ukraine-war-new-year-ceasefire-prisoner-swap-9.7477906"
+                        "label": "查看 Forbes ME 销量数据",
+                        "url": "https://forbesmiddleeast.com/industry/automotive-and-ev/byd-overseas-sales-rise-765-to-top-18m-for-first-time-total-holds-at-46m"
                   },
                   {
-                        "label": "查看 CSIS 芯片与矿产分析",
-                        "url": "https://www.csis.org/analysis/chips-and-minerals-limits-us-china-economic-statecraft"
-                  },
-                  {
-                        "label": "查看 S.6088 法案要点（Baker McKenzie）",
-                        "url": "https://sanctionsnews.bakermckenzie.com/the-export-controls-modernization-act-passes-congress-tighter-ai-chip-controls-chip-security-requirements-and-more/"
+                        "label": "查看 CarNewsChina 出口分析",
+                        "url": "https://carnewschina.com/2027/01/01/byd-sold-nearly-1-9-million-vehicles-outside-china-in-2026-up-from-50000-in-2022/"
                   }
             ]
       },
       {
             "num": "05",
-            "domain": "biz",
-            "date": "12月31日",
-            "title": "澳洲超市巨头 Woolworths 披露：12 月网络攻击致损失 A$10 亿（$6.47 亿）销售额",
+            "domain": "policy",
+            "date": "1月1日",
+            "title": "《出口管制现代化法案》（S.6088）步入落地：罚款翻四倍、追诉期拉长至 10 年",
             "image": "",
             "metrics": [
                   {
-                        "label": "预估销售损失（12/8–30）",
-                        "value": "A$10 亿 / $6.47 亿",
-                        "note": "圣诞购物季核心窗口遭中断",
+                        "label": "最高民事罚金",
+                        "value": "$120 万 / 4 倍",
+                        "note": "每起违规或交易额 4 倍（取较高者）",
                         "tone": "bad"
                   },
                   {
-                        "label": "受波及客户数据",
-                        "value": "约 1,400 万人",
-                        "note": "占澳洲总人口半数 · 支付信息未泄露",
+                        "label": "追诉期 / BIS 细则期限",
+                        "value": "10 年 / 60 天",
+                        "note": "云端远程访问受限芯片须申领许可",
                         "tone": "warn"
                   }
             ],
-            "fact": "澳大利亚最大连锁超市集团 Woolworths Group 在 12 月 31 日向澳交所（ASX）提交的公告中披露，12 月 4 日与 8 日遭遇的黑客攻击导致圣诞旺季供应链与线上系统严重瘫痪、部分门店货架清空，12 月 8 日至 30 日期间累计减少约 10 亿澳元（6.47 亿美元）销售额。攻击曝光了约 1,400 万名澳洲客户（占全国人口一半）的姓名、地址、联系方式与出生日期，但支付信息未被窃取。集团预计 1 月恢复线上购物与配送服务。",
-            "insightLabel": "新在哪里",
-            "insight": "过去一周我们持续追踪了 Springer Nature、Web of Science 与韩国 RISS 的学术基础设施遭袭，Woolworths 的 ASX 量化披露则证明，2026 年末的这一轮网络冲击波已直接兑现为数亿美元级的实体零售营收蒸发。单月损失 6.47 亿美元且波及半数国民数据，将迫使亚太零售、物流与关键消费企业全面上调 2027 年 IT 灾备与网络保险预算。",
-            "source": "AP / Food Manufacturing、Channel NewsAsia、Anadolu Agency，12月31日",
+            "fact": "继参议院 12 月 20 日一致通过、众议院 12 月 21 日以 331-0 全票通过后，S.6088《2026 年出口管制现代化法案》在无总统否决情况下于 1 月 1 日前后自动成法。Troutman 等律所梳理要点：对《2018 年出口管制改革法》的违规最高民事罚款跃升至每起 120 万美元或交易额 4 倍；民事与刑事追诉期统一延至 10 年（适用于全部出口管制品类，不限于半导体）；美国商务部 BIS 须在 60 天内出台最终规则，对「受关注国家」实体通过互联网或云计算远程访问受限算力芯片实施许可管制。同日《亚洲时报》报道，日本制造业进入 2027 年仍未摆脱中国稀土出口管制挤压。",
+            "insightLabel": "为什么重要",
+            "insight": "过去数周舆论焦点集中在「禁止高端芯片出口」，却普遍低估了 S.6088 最具杀伤力的两根执法杠杆：10 年追诉期大幅拉长了全球转口商、代工厂与跨国云厂商的合规追溯敞口，而「60 天内出台远程算力访问许可细则」则直接封堵了通过海外云租赁进行离岸 AI 训练的灰色路径。接下来 9 天后的 1 月 10 日（中国稀土出口管制暂停期到期）将是美中科技博弈的下一道硬节点。",
+            "source": "Troutman Pepper Locke、CBS News、HKTDC Research、Asia Times，12月30日–1月1日",
             "links": [
                   {
-                        "label": "查看 AP 详细报道",
-                        "url": "https://www.foodmanufacturing.com/safety/news/22980657/australian-supermarket-chain-expects-to-resume-online-services-in-january-after-cyberattacks"
+                        "label": "查看 Troutman 条款精解",
+                        "url": "https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/"
                   },
                   {
-                        "label": "查看 CNA 报道",
-                        "url": "https://www.channelnewsasia.com/world/australia-woolworths-losses-sales-cyberattacks-millions-6743896"
+                        "label": "查看 CBS News 报道",
+                        "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
+                  },
+                  {
+                        "label": "查看日本稀土承压报道",
+                        "url": "https://asiatimes.com/2027/01/japan-enters-2027-with-no-relief-from-chinas-rare-earths-squeeze/"
                   }
             ]
       }
@@ -330,184 +334,120 @@
     const QUICK_ITEMS = [
       {
             "domain": "geo",
-            "region": "日本 · 中日关系",
-            "title": "《日本时报》：高市早苗政府扩充防卫部署令改善中日关系承压",
-            "text": "报道梳理日本首相高市早苗执政一年多以来防卫预算与战略推进对双边经贸及外交回暖节奏的影响。",
-            "source": "The Japan Times，12月31日",
-            "url": "https://www.japantimes.co.jp/news/2026/12/31/japan/politics/china-japan-relations-defense-takaichi/"
+            "region": "亚太 · 台海",
+            "title": "习近平新年贺词呼吁推进两岸和平关系；赖清德发表 2027 新年谈话",
+            "text": "《日本时报》关注特朗普涉台言论引发的地区关切背景下，两岸新年表态所释放的政策基调。",
+            "source": "The Japan Times / 台湾地区领导人办公室，1月1日",
+            "url": "https://www.japantimes.co.jp/news/2027/01/01/asia-pacific/politics/xi-jinping-china-taiwan-new-year/"
       },
       {
-            "domain": "policy",
-            "region": "中国 · 汽车消费政策",
-            "title": "发改委/财政部明确 2027 年以旧换新细则：新能源最高补 2 万元，停补燃油车与手机",
-            "text": "1897 号文规定报废换新能源补车价 12%（上限 2 万元），置换补 8%（上限 1.5 万元），资金由超长期特别国债支持；燃油车与智能手机补贴退出。",
-            "source": "ESG News / Electrek，12月30–31日",
-            "url": "https://esgnews.com/china-ev-trade-in-2027/"
+            "domain": "geo",
+            "region": "亚太 · 越南",
+            "title": "越南领导人苏林发表 APEC 2027 主办国新年致辞",
+            "text": "2027 年越南将接棒主办亚太经合组织（APEC）峰会，聚焦区域贸易互联与供应链韧性。",
+            "source": "VnEconomy，1月1日",
+            "url": "https://en.vneconomy.vn/national-message-by-party-general-secretary-and-president-to-lam-on-vietnams-hosting-of-apec-2027.htm"
+      },
+      {
+            "domain": "macro",
+            "region": "欧洲 · 乌克兰财政",
+            "title": "IntelliNews：乌克兰 2027 年 750 亿美元资金缺口仅获不到一成承诺",
+            "text": "进入新的一年，外部援助到位节奏仍是制约乌克兰财政与战后重建的核心硬约束。",
+            "source": "IntelliNews，1月1日",
+            "url": "https://www.intellinews.com/ukraine-enters-2027-with-less-than-a-tenth-of-its-75bn-funding-gap-pledged/"
+      },
+      {
+            "domain": "macro",
+            "region": "美国 · 关税与监管",
+            "title": "美进口橱柜与浴室柜关税 1/1 升至 50%；预测平台 Kalshi 被裁定藐视法庭",
+            "text": "法官对 Kalshi 处以 12.5 万美元罚金及每日 12 万美元滞纳罚款；同期阿波罗、KKR、摩根大通与高盛 8 位高管解锁 32 亿美元奖励。",
+            "source": "Briefs Finance，1月1日",
+            "url": "https://www.briefs.co/news/new-york-s-raise-forces-ai-labs-to-report-safety-incidents-w/"
+      },
+      {
+            "domain": "ai",
+            "region": "开源模型 · 生态",
+            "title": "Nvidia 免费模型 Nemotron 4 引热议，Anthropic 隐私审计助推本地开源 AI",
+            "text": "Tom's Hardware 指出，云端头部模型近期的隐私争议正使 2027 年成为「开源权重 vs 闭源云端」正面对决的一年。",
+            "source": "Tom's Hardware / FXLeaders，1月1日",
+            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ongoing-privacy-firestorm-tests-the-case-for-locally-run-ai-2027-sets-the-stage-for-a-fierce-battle-between-open-weights-and-cloud-models"
       },
       {
             "domain": "sci",
-            "region": "学术基础设施 · 恢复进展",
-            "title": "Springer Nature 恢复 nature.com 与 SpringerLink 阅读下载，新投稿系统仍待重开",
-            "text": "经历 12 月 24 日安全事件停摆 5 天后已于 12 月 29 日恢复检索阅读，本周起陆续恢复论文出版，暂未见研究记录遭篡改证据。",
-            "source": "PlayCISO / CASRAI，12月30日",
-            "url": "https://playciso.com/blog/springer-nature-cyberattack-nature-com-back-online"
-      },
-      {
-            "domain": "ai",
-            "region": "开发者生态 · API 迁移",
-            "title": "1 月 AI 模型退场/调价潮今日开启：Gemini 促销结束，GPT-4o 将于 1/14 关停",
-            "text": "1/1 Gemini 3.8/3.6 Flash 促销价结束；1/6 OpenAI 旧版 TTS 停用；1/14 GPT-4o API 关停（推荐迁移至 gpt-6-luna）；1/22 Claude Opus 4.5 退役。",
-            "source": "FlyingCaps / CloudInsight，12月核验",
-            "url": "https://flyingcaps.com/blog/ai-model-shutdowns-dec-2026-jan-2027"
-      },
-      {
-            "domain": "ai",
-            "region": "AI 创投 · 行业出清",
-            "title": "TechCrunch 盘点 2026 年「AI 墓地」：中小应用与套壳初创并购关停加速",
-            "text": "随着基础模型巨头全面下场集成原生工作流，年底多笔资产处置与退出交易集中在 12 月 31 日前后收官。",
-            "source": "TechCrunch，12月31日",
-            "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/"
+            "region": "太空与天文 · 2027",
+            "title": "NASA Artemis III 夏季载人绕地领衔 2027 年 12 大航天任务；G1 地磁暴预警",
+            "text": "12 月 29 日太阳暗条喷发的 1,144 km/s 日冕物质抛射（CME）预计元旦前后擦过地球。",
+            "source": "Space.com / MapMyTimes，12月30日–1月1日",
+            "url": "https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027"
       },
       {
             "domain": "energy",
-            "region": "欧洲 · 碳关税",
-            "title": "欧盟谈判代表同意将碳边境调节机制（CBAM）延伸至下游产品",
-            "text": "随着 2026 年末欧美电网瓶颈加剧，新兴市场正成为清洁技术部署的主要增长引擎。",
-            "source": "Gibson Dunn / Japan Times，12月31日",
-            "url": "https://www.gibsondunn.com/gibson-dunn-esg-quarterly-update-december-2026/"
-      },
-      {
-            "domain": "society",
-            "region": "公共安全 · 美古风波",
-            "title": "全球主要城市加强跨年安保；美古断交后滞留古巴美国公民引发关注",
-            "text": "12 月 28 日美军空袭哈瓦那引发断交后，跨年期间领事撤离与在古公民安全成为美国舆论焦点。",
-            "source": "NBC News，12月31日",
-            "url": "https://www.youtube.com/watch?v=vyZ7LeHBecM"
+            "region": "美国 · 能源与算力",
+            "title": "美众议院民主党提出 2027 气候能源议程：要求数据中心表后电源配建绿电储能",
+            "text": "议程还包括拟对油气行业征收暴利税建立能源可负担性储备，以及减少甲烷泄漏浪费。",
+            "source": "Inside Climate News，1月1日",
+            "url": "https://insideclimatenews.org/news/01012027/house-democrats-2027-bipartisan-climate-agenda/"
       }
 ];
 
     const GITHUB_TRENDING = [
       {
             "name": "zhinea/tinydroid",
-            "stars": "4,364",
+            "stars": "5,326",
             "lang": "Rust",
             "desc": "仅需 50MB 内存的 Android 11 模拟器，无需虚拟机单进程运行于 Win/Linux/浏览器。",
             "url": "https://github.com/zhinea/tinydroid"
       },
       {
-            "name": "everettjf/PocketNT",
-            "stars": "4,292",
-            "lang": "C++",
-            "desc": "在 Android 上免虚拟机运行 Windows 程序的用户态 NT 内核（ARM64 原生 + x64/x86 转译）。",
-            "url": "https://github.com/everettjf/PocketNT"
-      },
-      {
             "name": "DeadInternetStudios/wet-pixels",
-            "stars": "3,831",
+            "stars": "5,248",
             "lang": "Python",
             "desc": "面向 AI Agent 与游戏引擎的动态光照像素艺术工具包，支持 Godot 实时 3D 光影天气。",
             "url": "https://github.com/DeadInternetStudios/wet-pixels"
       },
       {
             "name": "NarYuki/Droidmony",
-            "stars": "3,257",
+            "stars": "3,631",
             "lang": "Kotlin",
             "desc": "无需 Root 与虚拟机，在 arm64 安卓手机上以普通应用方式运行 HarmonyOS。",
             "url": "https://github.com/NarYuki/Droidmony"
       },
       {
             "name": "constantterm/gln",
-            "stars": "2,972",
+            "stars": "3,141",
             "lang": "Lean",
-            "desc": "基于 Lean 形式化证明语言的高星新开源项目（近 7 日星标增速居前）。",
+            "desc": "基于 Lean 形式化证明语言的高星新开源项目（近 7 日星标持续攀升）。",
             "url": "https://github.com/constantterm/gln"
       },
       {
+            "name": "colombo-77/Trapman",
+            "stars": "2,382",
+            "lang": "JavaScript",
+            "desc": "专为消耗与诱捕 AI 自动化攻击代理设计的无尽蜜罐迷宫（较昨日星标翻近一倍）。",
+            "url": "https://github.com/colombo-77/Trapman"
+      },
+      {
             "name": "andrew-babo/gflow4ai",
-            "stars": "2,157",
+            "stars": "2,173",
             "lang": "TypeScript",
             "desc": "开源 Windows 工作台，支持 Claude/ChatGPT/Cursor 通过 MCP/REST 调用 Google Flow 生成图视频。",
             "url": "https://github.com/andrew-babo/gflow4ai"
       },
       {
-            "name": "colombo-77/Trapman",
-            "stars": "1,321",
-            "lang": "JavaScript",
-            "desc": "专为消耗与诱捕 AI 自动化攻击代理设计的无尽蜜罐迷宫。",
-            "url": "https://github.com/colombo-77/Trapman"
+            "name": "anomalyco/bleed",
+            "stars": "2,079",
+            "lang": "Web",
+            "desc": "浏览器端设计与代码一体化画布，支持排版、修图、实时 Shader，面向人与 Agent。",
+            "url": "https://github.com/anomalyco/bleed"
       }
 ];
 
     const TIMELINE_EVENTS = [
       {
-            "title": "《出口管制现代化法案》（S.6088）与美军禁用中国磁体 1/1 节点落地",
-            "domain": "policy",
-            "status": "重大节点生效",
-            "next": "2027/1/10 中国稀土出口管制暂停期到期及美中贸易休战接替文件",
-            "steps": [
-                  {
-                        "date": "2026-12-21",
-                        "update": "美众议院以 331-0 全票通过 S.6088，将追诉期从 5 年拉长至 10 年。"
-                  },
-                  {
-                        "date": "2026-12-28",
-                        "update": "特朗普反转称「不会签字，但放行法案推进」——无否决情况下法案自动成法。"
-                  },
-                  {
-                        "date": "2026-12-31",
-                        "update": "特朗普签署 H.R. 8730《2026 年联网汽车安全法案》，锁定对华等四国联网汽车及技术 15 年禁令（至 2041/12/30）；同日宣布自 2027/1/1 起对精炼铜征收 15% 进口关税（2028 年升至 30%）。"
-                  },
-                  {
-                        "date": "2027-01-01",
-                        "update": "美军 DFARS 禁用中国稀土磁体（及钽/钨）新合同规则与 S.6088 自动成法节点同步抵达。"
-                  }
-            ]
-      },
-      {
-            "title": "霍尔木兹危机与布油年末重返 $90（全年 +48.4%）",
-            "domain": "energy",
-            "status": "高度紧张",
-            "next": "白宫是否就对伊新打击作出决定及 2027 年初航运/保险费率变动",
-            "steps": [
-                  {
-                        "date": "2026-12-26",
-                        "update": "IEA WEO 2026 核实截至 10 月底霍尔木兹累计损失 28 亿桶原油与 600 亿方天然气。"
-                  },
-                  {
-                        "date": "2026-12-29",
-                        "update": "美元走强压制油价，布油跌破 $90 至 $88.96/桶，WTI 跌至 $78.70/桶。"
-                  },
-                  {
-                        "date": "2026-12-31",
-                        "update": "受《纽约时报》称特朗普权衡对伊新打击及伊朗声称霍尔木兹油轮触雷起火（未获独立核实）推动，布油单日暴涨 7.13% 收报 $90.33/桶（全年 +48.4%），WTI 收 $80.87/桶（全年 +40.8%）。"
-                  }
-            ]
-      },
-      {
-            "title": "年末全球关键基础设施连环网络袭击（Woolworths 损失 $6.47 亿 / Springer Nature）",
-            "domain": "biz",
-            "status": "持续处置",
-            "next": "Woolworths 线上业务 1 月恢复节点与 Springer Nature 投稿系统重开公告",
-            "steps": [
-                  {
-                        "date": "2026-12-24",
-                        "update": "Springer Nature 发现安全事件，Nature 与 SpringerLink 下线。"
-                  },
-                  {
-                        "date": "2026-12-29",
-                        "update": "Springer Nature 恢复 nature.com 与 SpringerLink 阅读下载（投稿系统待恢复）；韩国 RISS 确认 55 万账户泄露，Web of Science 暂停新内容导入。"
-                  },
-                  {
-                        "date": "2026-12-31",
-                        "update": "澳洲最大超市 Woolworths 在 ASX 公告中确认 12/8–30 期间因网络攻击损失约 A$10 亿（US$6.47 亿）销售额，1,400 万客户记录受波及，预计 1 月恢复线上服务。"
-                  }
-            ]
-      },
-      {
-            "title": "AI 安全治理进入司法与国会问责阶段（2/9 五巨头 CEO 听证）",
+            "title": "AI 安全监管落地：纽约 RAISE Act 72 小时通报生效 + 2/9 国会听证",
             "domain": "ai",
-            "status": "重大节点已定",
-            "next": "2027/1/14 GPT-4o API 关停与 2027/2/9 国会听证会",
+            "status": "法规已生效",
+            "next": "2027/1/14 GPT-4o API 关停与 2027/2/9 美国国会五巨头 CEO 听证会",
             "steps": [
                   {
                         "date": "2026-12-16",
@@ -519,19 +459,83 @@
                   },
                   {
                         "date": "2027-01-01",
-                        "update": "主流 AI API 一月退场/调价潮启动（Gemini 3.8/3.6 Flash 促销今日结束，OpenAI GPT-4o 1/14 关停，Claude Opus 4.5 1/22 退役）。"
+                        "update": "纽约州 RAISE Act 正式生效，Anthropic、Google、Meta、Microsoft、OpenAI 与 SpaceX Super Intelligence 首批登记，须 72 小时内上报重大安全事件（首次最高罚 $100 万，后续 $300 万）。"
                   }
             ]
       },
       {
-            "title": "俄乌开启 48 小时新年停火并交换 700 名战俘",
-            "domain": "geo",
-            "status": "短期观察",
-            "next": "1/2 停火期满后前线是否恢复交火及后续换俘谈判",
+            "title": "AI 驱动网络攻击波外溢至美国五州与欧洲公共服务",
+            "domain": "policy",
+            "status": "紧急响应中",
+            "next": "弗州 SNAP 数据核查通报、托斯卡纳系统恢复及 Woolworths 1 月线上重启",
             "steps": [
                   {
+                        "date": "2026-12-24",
+                        "update": "Springer Nature 发现安全事件，Nature 与 SpringerLink 停摆 5 天后于 12/29 恢复阅读。"
+                  },
+                  {
                         "date": "2026-12-31",
-                        "update": "俄乌在完成 700 名战俘交换后启动 48 小时新年停火，美方特使希望借此建立互信。"
+                        "update": "澳洲超市巨头 Woolworths 确认 12 月袭击致 A$10 亿（$6.47 亿）销售损失；弗吉尼亚州成为 12 月第 5 个宣布网络紧急状态的美国州（动用 $1,200 万并召集国民警卫队）。"
+                  },
+                  {
+                        "date": "2027-01-01",
+                        "update": "弗州社会服务部 TANF 发放推迟 1 天，SNAP 数据遭访问；意大利托斯卡纳大区政府遭袭致医疗处方改手工处理、气象与文档系统停摆逾 24 小时。"
+                  }
+            ]
+      },
+      {
+            "title": "S.6088《出口管制现代化法案》步入执行：10 年追诉期与远程算力管制",
+            "domain": "policy",
+            "status": "正式落地中",
+            "next": "2027/1/10 中国稀土出口管制暂停期到期及 3 月初 BIS 远程算力最终规则",
+            "steps": [
+                  {
+                        "date": "2026-12-21",
+                        "update": "美众议院以 331-0 全票通过 S.6088。"
+                  },
+                  {
+                        "date": "2026-12-31",
+                        "update": "特朗普签署 H.R. 8730（对华等四国联网汽车 15 年禁令）并宣布 1/1 起对精炼铜征 15% 关税。"
+                  },
+                  {
+                        "date": "2027-01-01",
+                        "update": "S.6088 步入自动成法窗口（最高罚 $120 万或交易额 4 倍、追诉期 10 年、BIS 须 60 天内出台远程算力许可规则）；美军禁用中国磁体新合同规则生效；日企仍面临中国稀土管制挤压。"
+                  }
+            ]
+      },
+      {
+            "title": "美古空袭与美伊战事升级博弈（白宫权衡新打击 vs 国会战争权力）",
+            "domain": "geo",
+            "status": "持续升级",
+            "next": "下周新一届美国国会情报简报与民主党推动的战争权力表决",
+            "steps": [
+                  {
+                        "date": "2026-12-28",
+                        "update": "美军空袭哈瓦那船厂引发美古断交。"
+                  },
+                  {
+                        "date": "2026-12-31",
+                        "update": "受对伊新打击传闻与霍尔木兹油轮遇袭声称推动，布油单日暴涨 7.13% 收 $90.33（全年 +48.4%）。"
+                  },
+                  {
+                        "date": "2027-01-01",
+                        "update": "四名美情报主管公开信函详述古巴无人机与中俄伊关联，但未提供「紧迫袭击」证据；特朗普向 NBC 表示正权衡对古巴与伊朗发动进一步打击。"
+                  }
+            ]
+      },
+      {
+            "title": "全球电车格局切换：比亚迪出口首破 185 万但总增速降至 0.07%",
+            "domain": "biz",
+            "status": "新数据追踪",
+            "next": "1/2 特斯拉 Q4 2026 交付量发布（市场一致预期约 47.7 万辆）",
+            "steps": [
+                  {
+                        "date": "2026-12-30",
+                        "update": "中国发改委/财政部发布 2027 以旧换新细则（新能源报废补 12% 上限 2 万元，停补燃油车）。"
+                  },
+                  {
+                        "date": "2027-01-01",
+                        "update": "比亚迪公布 2026 总销量 460.6 万辆（+0.07%，6 年最慢），海外销量 185.3 万辆（+76.5%，较上年 150.7% 增速近腰斩）。"
                   }
             ]
       }
